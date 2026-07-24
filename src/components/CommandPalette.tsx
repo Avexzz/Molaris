@@ -7,7 +7,7 @@ type Command = {
   label: string;
   hint: string;
   to: string;
-  action?: "navigate" | "focus-formula" | "focus-equation";
+  action?: "navigate" | "focus-formula" | "focus-equation" | "open-stoichiometry";
 };
 
 const COMMANDS: Command[] = [
@@ -20,9 +20,16 @@ const COMMANDS: Command[] = [
     action: "navigate",
   },
   {
+    id: "stoichiometry",
+    label: "Stoichiometry Bench",
+    hint: "Limiting reagent, excess and yield",
+    to: "/calculators",
+    action: "open-stoichiometry",
+  },
+  {
     id: "calc",
     label: "Calculators",
-    hint: "Molar mass, dilution, stoichiometry",
+    hint: "Molar mass, stoichiometry and planned instruments",
     to: "/calculators",
   },
   {
@@ -111,6 +118,12 @@ export function CommandPalette() {
           'input[aria-label="Chemical equation"]',
         );
         input?.focus();
+      }, 100);
+    } else if (c.action === "open-stoichiometry") {
+      navigate({ to: c.to });
+      setTimeout(() => {
+        window.dispatchEvent(new CustomEvent("molaris:open-stoichiometry"));
+        window.dispatchEvent(new CustomEvent("molaris:focus-stoichiometry"));
       }, 100);
     } else {
       navigate({ to: c.to });

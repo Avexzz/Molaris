@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Beaker, FlaskConical, Sigma, Thermometer, Lock } from "lucide-react";
 import { ArcanePanel, ModuleBadge, PageHeader } from "@/components/ArcanePanel";
 import { InstrumentScreen } from "@/components/InstrumentScreen";
 import { MolarMassCalculator } from "@/components/MolarMassCalculator";
+import { StoichiometryWorkbench } from "@/components/StoichiometryWorkbench";
 
 export const Route = createFileRoute("/calculators")({
   head: () => ({
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/calculators")({
       { title: "Calculators — Molaris" },
       {
         name: "description",
-        content: "Chemistry calculators: molar mass, dilution, stoichiometry and more.",
+        content: "Offline chemistry calculators for molar mass and stoichiometry.",
       },
     ],
   }),
@@ -29,21 +30,21 @@ const TOOLS = [
     status: "ready" as const,
   },
   {
-    key: "dil",
+    key: "stoich",
     module: "M-02",
+    name: "Stoichiometry",
+    desc: "Limiting reagents, excess and yield.",
+    formula: "ξ = min(nᵢ/νᵢ)",
+    icon: Sigma,
+    status: "ready" as const,
+  },
+  {
+    key: "dil",
+    module: "M-03",
     name: "Dilution",
     desc: "Solve C1V1 = C2V2 for any variable.",
     formula: "C1V1 = C2V2",
     icon: FlaskConical,
-    status: "planned" as const,
-  },
-  {
-    key: "stoich",
-    module: "M-03",
-    name: "Stoichiometry",
-    desc: "Mole ratios and limiting reagent.",
-    formula: "n = m / MW",
-    icon: Sigma,
     status: "planned" as const,
   },
   {
@@ -59,6 +60,12 @@ const TOOLS = [
 
 function CalculatorsPage() {
   const [active, setActive] = useState<string | null>("molar");
+
+  useEffect(() => {
+    const openStoichiometry = () => setActive("stoich");
+    window.addEventListener("molaris:open-stoichiometry", openStoichiometry);
+    return () => window.removeEventListener("molaris:open-stoichiometry", openStoichiometry);
+  }, []);
 
   return (
     <>
@@ -147,8 +154,9 @@ function CalculatorsPage() {
 
       {/* Active instrument */}
       {active === "molar" && <MolarMassCalculator />}
+      {active === "stoich" && <StoichiometryWorkbench />}
 
-      {active !== "molar" && (
+      {active !== "molar" && active !== "stoich" && (
         <ArcanePanel title="BENCH" hint="preview · engine not wired yet" className="mt-4">
           <InstrumentScreen label="CALC-ENGINE" className="p-4">
             <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr] md:items-end">
