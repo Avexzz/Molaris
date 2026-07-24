@@ -1,10 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Sigma, Scale } from "lucide-react";
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Sigma, AlertTriangle, Trash2, Copy, ArrowRight } from "lucide-react";
 import { ArcanePanel, ModuleBadge, PageHeader } from "@/components/ArcanePanel";
 import { InstrumentScreen } from "@/components/InstrumentScreen";
-import { ResearchLedger, LedgerRow } from "@/components/ResearchLedger";
-import { PixelButton } from "@/components/PixelButton";
+import { balanceEquation, type BalancedResult } from "@/lib/chemistry/equation-balancer";
 
 export const Route = createFileRoute("/equations")({
   head: () => ({
@@ -16,19 +15,128 @@ export const Route = createFileRoute("/equations")({
   component: EquationsPage,
 });
 
-const HISTORY = [
-  { eq: "2 H2 + O2 -> 2 H2O", tag: "combustion" },
-  { eq: "CH4 + 2 O2 -> CO2 + 2 H2O", tag: "combustion" },
-  { eq: "N2 + 3 H2 -> 2 NH3", tag: "synthesis" },
+type HistoryItem = {
+  id: string;
+  original: string;
+  normalized: string;
+  coefficients: number[];
+  timestamp: string;
+  warnings: string[];
+};
+
+const HISTORY_KEY = "molaris.equations.history.v1";
+const MAX_HISTORY = 20;
+
+const EXAMPLES = [
+  { label: "Water formation", formula: "H2 + O2 -> H2O" },
+  { label: "Methane combustion", formula: "CH4 + O2 -> CO2 + H2O" },
+  { label: "Iron oxide formation", formula: "Fe + O2 -> Fe2O3" },
+  { label: "Aluminum + HCl", formula: "Al + HCl -> AlCl3 + H2" },
+  { label: "Calcium phosphate", formula: "Ca(OH)2 + H3PO4 -> Ca3(PO4)2 + H2O" },
+  { label: "Hydrate decomposition", formula: "CuSO4*5H2O -> CuSO4 + H2O" },
 ];
+
+function loadHistory(): HistoryItem[] {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.slice(0, MAX_HISTORY);
+  } catch {
+    return [];
+  }
+}
+
+function saveHistory(items: HistoryItem[]): void {
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(items));
+  } catch {
+    /* noop */
+  }
+}
 
 function EquationsPage() {
   const [value, setValue] = useState("");
-  const inputRef = useRef<HTMLInputElement | null>(null);
+  const [result, setResult] = useState<BalancedResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [history, setHistory] = useState<HistoryItem[]>(loadHistory);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const reset = () => {
-    setValue("");
+  useEffect(() => {
     inputRef.current?.focus();
+  }, []);
+
+  const balance = useCallback((input: string) => {
+    const trimmed = input.trim();
+    if (!trimmed) {
+      setResult(null);
+      setError(null);
+      return;
+    }
+    const r = balanceEquation(trimmed);
+    if ("message" in r) {
+      setResult(null);
+      setError(r.message);
+      return;
+    }
+    setResult(r);
+    setError(null);
+
+    const item: HistoryItem = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      original: r.original,
+      normalized: r.normalized,
+      coefficients: r.coefficients,
+      timestamp: new Date().toLocaleString(),
+      warnings: r.warnings,
+    };
+    setHistory((prev) => {
+      const next = [item, ...prev.filter((h) => h.original !== r.original)].slice(0, MAX_HISTORY);
+      saveHistory(next);
+      return next;
+    });
+  }, []);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    balance(value);
+  };
+
+  const handleClear = () => {
+    setValue("");
+    setResult(null);
+    setError(null);
+    inputRef.current?.focus();
+  };
+
+  const handleExample = (f: string) => {
+    setValue(f);
+    balance(f);
+  };
+
+  const handleReuse = (f: string) => {
+    setValue(f);
+    balance(f);
+  };
+
+  const handleCopyResult = (r: BalancedResult) => {
+    navigator.clipboard?.writeText(r.normalized);
+  };
+
+  const handleDeleteHistory = (idx: number) => {
+    setHistory((prev) => {
+      const next = prev.filter((_, i) => i !== idx);
+      saveHistory(next);
+      return next;
+    });
+  };
+
+  const handleClearHistory = () => {
+    if (window.confirm("Clear all equation history?")) {
+      setHistory([]);
+      saveHistory([]);
+    }
   };
 
   return (
@@ -37,132 +145,276 @@ function EquationsPage() {
         title="Equations"
         description="Balance reactions and inspect stoichiometric ratios. Nothing leaves this device."
         actions={
-          <PixelButton variant="copper" onClick={reset}>
+          <button
+            type="button"
+            onClick={handleClear}
+            className="density-control flex items-center gap-1.5 border border-copper/40 bg-copper/10 px-3 text-xs text-copper transition-colors hover:bg-copper/20"
+          >
             <Sigma className="h-3.5 w-3.5" /> New equation
-          </PixelButton>
+          </button>
         }
       />
 
       <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
         {/* Main balancer area */}
-        <ArcanePanel title="BALANCER" hint="input free-form reaction">
-          <InstrumentScreen label="EQN-ENGINE" className="p-4">
-            <label className="block">
-              <span className="mb-1 block font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
-                REACTION
-              </span>
-              <input
-                ref={inputRef}
-                value={value}
-                onChange={(e) => setValue(e.target.value)}
-                placeholder="H2 + O2 -> H2O"
-                className="density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground/40 focus:border-cyan focus:outline-none"
-              />
-            </label>
-
-            {/* Reaction arrow */}
-            <div className="my-4 flex items-center gap-3">
-              <div className="h-px flex-1 bg-copper/20" />
-              <div className="flex items-center gap-1.5 text-copper/40">
-                <div className="h-px w-4 bg-copper/40" />
-                <svg width="16" height="10" viewBox="0 0 16 10" className="text-copper/50">
-                  <path
-                    d="M0 5h12M10 1l4 4-4 4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1"
+        <div className="space-y-4">
+          <ArcanePanel title="BALANCER" hint="input free-form reaction">
+            <InstrumentScreen label="EQN-ENGINE" className="p-4">
+              <form onSubmit={handleSubmit}>
+                <label className="block">
+                  <span className="mb-1 block font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+                    REACTION
+                  </span>
+                  <input
+                    ref={inputRef}
+                    value={value}
+                    onChange={(e) => setValue(e.target.value)}
+                    placeholder="H2 + O2 -> H2O"
+                    aria-label="Chemical equation"
+                    aria-describedby={error ? "equation-error" : undefined}
+                    aria-invalid={!!error}
+                    className="density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground/40 focus:border-cyan focus:outline-none"
                   />
-                </svg>
-                <div className="h-px w-4 bg-copper/40" />
-              </div>
-              <div className="h-px flex-1 bg-copper/20" />
-            </div>
+                </label>
 
-            {/* Empty state with molecular diagram */}
-            <div className="grid place-items-center border border-dashed border-border bg-panel-inner/50 px-4 py-10">
-              <AlchemicalDiagram />
-              <p className="mt-3 max-w-sm text-center text-[11px] text-muted-foreground">
-                The balancer engine arrives in the next milestone.
-              </p>
-              <p className="mt-1 text-center text-[10px] text-muted-foreground/50">
-                Your input stays local until then.
-              </p>
-              <div className="mt-3">
-                <ModuleBadge tone="planned">ENGINE PLANNED</ModuleBadge>
+                <div className="mt-3 flex items-center gap-2">
+                  <button
+                    type="submit"
+                    className="density-control border border-copper/40 bg-copper/10 px-4 text-xs text-copper transition-colors hover:bg-copper/20"
+                  >
+                    Balance equation
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleClear}
+                    className="density-control border border-border px-3 text-xs text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    Clear
+                  </button>
+                </div>
+              </form>
+
+              {/* Error */}
+              {error && (
+                <div
+                  id="equation-error"
+                  role="alert"
+                  aria-live="assertive"
+                  className="mt-3 flex items-start gap-2 border border-danger/30 bg-danger/5 px-3 py-2 text-xs text-danger"
+                >
+                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                  <span>{error}</span>
+                </div>
+              )}
+
+              {/* Examples */}
+              {!result && !error && (
+                <div className="mt-3">
+                  <span className="font-mono text-[8px] tracking-[0.2em] text-muted-foreground/50">
+                    EXAMPLES
+                  </span>
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {EXAMPLES.map((ex) => (
+                      <button
+                        key={ex.formula}
+                        type="button"
+                        onClick={() => handleExample(ex.formula)}
+                        className="border border-border bg-panel-elevated px-2 py-1 font-mono text-[10px] text-muted-foreground transition-colors hover:border-cyan/40 hover:text-cyan"
+                      >
+                        {ex.label} <span className="text-muted-foreground/50">{ex.formula}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </InstrumentScreen>
+          </ArcanePanel>
+
+          {/* Result */}
+          {result && (
+            <ArcanePanel title="RESULT" hint={result.normalized}>
+              <div className="density-panel">
+                {/* Balanced equation */}
+                <div className="mb-3 border border-border bg-panel-inner px-3 py-3">
+                  <span className="font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+                    BALANCED
+                  </span>
+                  <div className="mt-1 flex items-center gap-2 font-mono text-sm">
+                    {result.reagents.map((r, i) => {
+                      const coeff = result.coefficients[i];
+                      return (
+                        <span key={`r-${i}`} className="flex items-center gap-1">
+                          {i > 0 && <span className="text-muted-foreground/40">+</span>}
+                          {coeff > 1 && <span className="font-semibold text-copper">{coeff}</span>}
+                          <span className="text-foreground">{r}</span>
+                        </span>
+                      );
+                    })}
+                    <ArrowRight className="h-4 w-4 text-copper/60" />
+                    {result.products.map((p, i) => {
+                      const idx = result.reagents.length + i;
+                      const coeff = result.coefficients[idx];
+                      return (
+                        <span key={`p-${i}`} className="flex items-center gap-1">
+                          {i > 0 && <span className="text-muted-foreground/40">+</span>}
+                          {coeff > 1 && <span className="font-semibold text-copper">{coeff}</span>}
+                          <span className="text-cyan">{p}</span>
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Actions */}
+                <div className="mb-3 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleCopyResult(result)}
+                    className="flex items-center gap-1 border border-border px-2 py-1 font-mono text-[10px] text-muted-foreground transition-colors hover:text-cyan"
+                  >
+                    <Copy className="h-3 w-3" /> Copy result
+                  </button>
+                  {result.warnings.length > 0 && (
+                    <ModuleBadge tone="planned">{result.warnings.length} warning(s)</ModuleBadge>
+                  )}
+                </div>
+
+                {/* Conservation table */}
+                <div className="border border-border bg-panel-inner">
+                  <div className="border-b border-border px-3 py-1.5">
+                    <span className="font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+                      ELEMENT CONSERVATION
+                    </span>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full border-collapse text-left">
+                      <thead>
+                        <tr className="border-b border-border">
+                          <th className="px-3 py-1.5 font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+                            ELEMENT
+                          </th>
+                          <th className="px-3 py-1.5 text-right font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+                            REACTANTS
+                          </th>
+                          <th className="px-3 py-1.5 text-right font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+                            PRODUCTS
+                          </th>
+                          <th className="px-3 py-1.5 text-right font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+                            STATUS
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {result.elements.map((el) => {
+                          const left = result.leftCounts.get(el) ?? 0;
+                          const right = result.rightCounts.get(el) ?? 0;
+                          const ok = left === right;
+                          return (
+                            <tr key={el} className="border-b border-border/50">
+                              <td className="px-3 py-1.5 font-mono text-xs font-semibold text-foreground">
+                                {el}
+                              </td>
+                              <td className="px-3 py-1.5 text-right font-mono text-[11px] text-foreground">
+                                {left}
+                              </td>
+                              <td className="px-3 py-1.5 text-right font-mono text-[11px] text-foreground">
+                                {right}
+                              </td>
+                              <td className="px-3 py-1.5 text-right">
+                                {ok ? (
+                                  <span className="font-mono text-[9px] text-positive">OK</span>
+                                ) : (
+                                  <span className="font-mono text-[9px] text-danger">MISMATCH</span>
+                                )}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="border-t border-border px-3 py-1.5">
+                    {result.isConserved ? (
+                      <span className="font-mono text-[9px] text-positive">
+                        All elements conserved
+                      </span>
+                    ) : (
+                      <span className="font-mono text-[9px] text-danger">
+                        Conservation check failed
+                      </span>
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
-          </InstrumentScreen>
-        </ArcanePanel>
+            </ArcanePanel>
+          )}
+        </div>
 
         {/* History ledger */}
-        <ResearchLedger title="HISTORY" hint="local · read-only">
-          {HISTORY.map((h) => (
-            <LedgerRow key={h.eq} label={h.eq.split(" ")[0]} value={h.eq} meta={h.tag}>
-              <ModuleBadge>{h.tag}</ModuleBadge>
-            </LedgerRow>
-          ))}
-        </ResearchLedger>
+        <ArcanePanel
+          title="HISTORY"
+          hint={`${history.length} / ${MAX_HISTORY}`}
+          actions={
+            history.length > 0 ? (
+              <button
+                type="button"
+                onClick={handleClearHistory}
+                className="flex items-center gap-1 text-[10px] text-muted-foreground/60 transition-colors hover:text-danger"
+              >
+                <Trash2 className="h-3 w-3" />
+                Clear
+              </button>
+            ) : undefined
+          }
+        >
+          {history.length === 0 ? (
+            <div className="density-panel grid min-h-[80px] place-items-center text-center text-xs text-muted-foreground/50">
+              No equations yet.
+            </div>
+          ) : (
+            <div className="density-panel space-y-1">
+              {history.map((item) => (
+                <div
+                  key={item.id}
+                  className="group border border-border bg-panel-elevated px-3 py-2 transition-colors hover:border-copper/30"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate font-mono text-[10px] text-foreground">
+                        {item.original}
+                      </div>
+                      <div className="mt-0.5 truncate font-mono text-[9px] text-cyan">
+                        {item.normalized}
+                      </div>
+                    </div>
+                    <span className="shrink-0 font-mono text-[9px] text-muted-foreground/40">
+                      {item.timestamp}
+                    </span>
+                  </div>
+                  <div className="mt-1 flex items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100">
+                    <button
+                      type="button"
+                      onClick={() => handleReuse(item.original)}
+                      className="border border-border px-1.5 py-0.5 font-mono text-[8px] text-muted-foreground/60 hover:text-copper"
+                      title="Reuse equation"
+                    >
+                      USE
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteHistory(history.indexOf(item))}
+                      className="border border-border px-1.5 py-0.5 font-mono text-[8px] text-muted-foreground/60 hover:text-danger"
+                      title="Delete from history"
+                    >
+                      DEL
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </ArcanePanel>
       </div>
     </>
-  );
-}
-
-/** Simple geometric molecular diagram in SVG */
-function AlchemicalDiagram() {
-  return (
-    <svg width="80" height="80" viewBox="0 0 80 80" className="text-muted-foreground/20">
-      {/* Central atom */}
-      <circle cx="40" cy="40" r="8" fill="none" stroke="currentColor" strokeWidth="0.8" />
-      <circle
-        cx="40"
-        cy="40"
-        r="3"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="0.5"
-        strokeDasharray="1 1"
-      />
-      {/* Orbital rings */}
-      <ellipse
-        cx="40"
-        cy="40"
-        rx="28"
-        ry="10"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="0.5"
-        strokeDasharray="2 2"
-      />
-      <ellipse
-        cx="40"
-        cy="40"
-        rx="28"
-        ry="10"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="0.5"
-        strokeDasharray="2 2"
-        transform="rotate(60 40 40)"
-      />
-      <ellipse
-        cx="40"
-        cy="40"
-        rx="28"
-        ry="10"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="0.5"
-        strokeDasharray="2 2"
-        transform="rotate(120 40 40)"
-      />
-      {/* Electron dots */}
-      <circle cx="68" cy="40" r="2" fill="currentColor" />
-      <circle cx="12" cy="40" r="2" fill="currentColor" />
-      <circle cx="40" cy="12" r="2" fill="currentColor" />
-      <circle cx="40" cy="68" r="2" fill="currentColor" />
-      {/* Diagonal dots */}
-      <circle cx="60" cy="20" r="1.5" fill="currentColor" opacity="0.5" />
-      <circle cx="20" cy="60" r="1.5" fill="currentColor" opacity="0.5" />
-    </svg>
   );
 }

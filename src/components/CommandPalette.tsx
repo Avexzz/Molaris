@@ -7,7 +7,7 @@ type Command = {
   label: string;
   hint: string;
   to: string;
-  action?: "navigate" | "focus-formula";
+  action?: "navigate" | "focus-formula" | "focus-equation";
 };
 
 const COMMANDS: Command[] = [
@@ -33,6 +33,13 @@ const COMMANDS: Command[] = [
     action: "focus-formula",
   },
   { id: "eq", label: "Equations", hint: "Balance chemical equations", to: "/equations" },
+  {
+    id: "new-equation",
+    label: "New Equation",
+    hint: "Start a new equation balance",
+    to: "/equations",
+    action: "focus-equation",
+  },
   {
     id: "pt",
     label: "Periodic Table",
@@ -91,10 +98,17 @@ export function CommandPalette() {
     setOpen(false);
     if (c.action === "focus-formula") {
       navigate({ to: c.to });
-      // Delay to allow navigation, then focus the formula input
       setTimeout(() => {
         const input = document.querySelector<HTMLInputElement>(
           'input[aria-label="Chemical formula"]',
+        );
+        input?.focus();
+      }, 100);
+    } else if (c.action === "focus-equation") {
+      navigate({ to: c.to });
+      setTimeout(() => {
+        const input = document.querySelector<HTMLInputElement>(
+          'input[aria-label="Chemical equation"]',
         );
         input?.focus();
       }, 100);

@@ -10,7 +10,6 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  /* Arcane Lab custom tokens */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-panel: var(--panel);
@@ -30,8 +29,8 @@
   --color-highlight: var(--highlight);
   --color-danger: var(--danger);
   --color-border: var(--border);
+  --color-violet: var(--violet);
 
-  /* shadcn/ui standard tokens → Arcane Lab palette */
   --color-primary: var(--cyan);
   --color-primary-foreground: var(--cyan-foreground);
   --color-secondary: var(--panel-elevated);
@@ -62,30 +61,32 @@
     "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+  --font-pixel: "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root {
-  --radius: 2px;
+  --radius: 1px;
 
-  /* Arcane Lab palette */
-  --background: #090b0c;
-  --panel: #131819;
-  --panel-elevated: #1a2021;
-  --panel-inner: #0e1213;
-  --border: #2b3435;
-  --foreground: #e9e1d0;
-  --muted: #1a2021;
-  --muted-foreground: #849092;
-  --accent: #54d6e6;
-  --accent-foreground: #090b0c;
-  --copper: #b97a3d;
-  --copper-light: #d09a5d;
-  --copper-foreground: #090b0c;
-  --cyan: #54d6e6;
-  --cyan-foreground: #090b0c;
-  --positive: #9dce72;
-  --highlight: #d4b45f;
-  --danger: #d5645d;
+  /* Molaris 0.3.1 — Pixel Alchemy Laboratory palette */
+  --background: #070b12;
+  --panel: #0d1723;
+  --panel-elevated: #172431;
+  --panel-inner: #101d29;
+  --border: #1e2d3d;
+  --foreground: #e4e7e7;
+  --muted: #131e2a;
+  --muted-foreground: #8996a3;
+  --accent: #64e6df;
+  --accent-foreground: #070b12;
+  --copper: #c78657;
+  --copper-light: #e0a06f;
+  --copper-foreground: #070b12;
+  --cyan: #64e6df;
+  --cyan-foreground: #070b12;
+  --positive: #73c991;
+  --highlight: #e0a06f;
+  --danger: #dd6b73;
+  --violet: #8574d8;
 
   /* Density tokens */
   --density-py: 0.55rem;
@@ -114,8 +115,8 @@
     margin: 0;
     overflow: hidden;
     background-image:
-      linear-gradient(rgba(43, 52, 53, 0.15) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(43, 52, 53, 0.15) 1px, transparent 1px);
+      linear-gradient(rgba(30, 45, 61, 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30, 45, 61, 0.12) 1px, transparent 1px);
     background-size: 48px 48px;
   }
   ::selection {
@@ -217,8 +218,8 @@
 .scanline {
   background-image: repeating-linear-gradient(
     0deg,
-    rgba(233, 225, 208, 0.02) 0px,
-    rgba(233, 225, 208, 0.02) 1px,
+    rgba(100, 230, 223, 0.015) 0px,
+    rgba(100, 230, 223, 0.015) 1px,
     transparent 1px,
     transparent 3px
   );
@@ -226,7 +227,7 @@
 
 /* --- dither texture --------------------------------------------------- */
 .dither {
-  background-image: url("data:image/svg+xml,%3Csvg width='4' height='4' viewBox='0 0 4 4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='1' height='1' fill='rgba(233,225,208,0.035)'/%3E%3Crect x='2' y='2' width='1' height='1' fill='rgba(233,225,208,0.035)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='4' height='4' viewBox='0 0 4 4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='1' height='1' fill='rgba(100,230,223,0.025)'/%3E%3Crect x='2' y='2' width='1' height='1' fill='rgba(100,230,223,0.025)'/%3E%3C/svg%3E");
 }
 
 /* --- calibration marks ------------------------------------------------ */
@@ -235,8 +236,8 @@
     0deg,
     transparent,
     transparent 23px,
-    rgba(43, 52, 53, 0.3) 23px,
-    rgba(43, 52, 53, 0.3) 24px
+    rgba(30, 45, 61, 0.35) 23px,
+    rgba(30, 45, 61, 0.35) 24px
   );
 }
 
@@ -246,24 +247,24 @@
     0deg,
     transparent,
     transparent 7px,
-    rgba(43, 52, 53, 0.18) 7px,
-    rgba(43, 52, 53, 0.18) 8px
+    rgba(30, 45, 61, 0.2) 7px,
+    rgba(30, 45, 61, 0.2) 8px
   );
 }
 
 /* --- fine technical grid (smaller than body grid) -------------------- */
 .tech-grid {
   background-image:
-    linear-gradient(rgba(43, 52, 53, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(43, 52, 53, 0.1) 1px, transparent 1px);
+    linear-gradient(rgba(30, 45, 61, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 45, 61, 0.12) 1px, transparent 1px);
   background-size: 16px 16px;
 }
 
 /* --- metal plate texture ---------------------------------------------- */
 .metal-plate {
   background-image:
-    linear-gradient(rgba(233, 225, 208, 0.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(233, 225, 208, 0.018) 1px, transparent 1px);
+    linear-gradient(rgba(100, 230, 223, 0.012) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 230, 223, 0.012) 1px, transparent 1px);
   background-size: 2px 2px;
 }
 
@@ -273,9 +274,99 @@
     0deg,
     transparent,
     transparent 23px,
-    rgba(43, 52, 53, 0.15) 23px,
-    rgba(43, 52, 53, 0.15) 24px
+    rgba(30, 45, 61, 0.18) 23px,
+    rgba(30, 45, 61, 0.18) 24px
   );
+}
+
+/* --- brushed metal texture ------------------------------------------- */
+.brushed-metal {
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(100, 230, 223, 0.008) 0%,
+      transparent 2%,
+      transparent 98%,
+      rgba(100, 230, 223, 0.008) 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 1px,
+      rgba(100, 230, 223, 0.006) 1px,
+      rgba(100, 230, 223, 0.006) 2px
+    );
+}
+
+/* --- screw detail ---------------------------------------------------- */
+.screw::before,
+.screw::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--panel-elevated);
+}
+.screw::before {
+  top: 6px;
+  left: 6px;
+}
+.screw::after {
+  top: 6px;
+  right: 6px;
+}
+
+/* --- copper rail ----------------------------------------------------- */
+.copper-rail {
+  background: linear-gradient(
+    180deg,
+    var(--copper) 0%,
+    color-mix(in oklab, var(--copper) 70%, black) 50%,
+    var(--copper) 100%
+  );
+}
+
+/* --- instrument glow ------------------------------------------------- */
+.instrument-glow {
+  box-shadow:
+    inset 0 1px 0 rgba(100, 230, 223, 0.04),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(30, 45, 61, 0.5);
+}
+
+/* --- copper divider -------------------------------------------------- */
+.copper-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--copper) 20%,
+    var(--copper) 80%,
+    transparent
+  );
+  opacity: 0.4;
+}
+
+/* --- serial number style --------------------------------------------- */
+.serial-number {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  color: var(--muted-foreground);
+  opacity: 0.4;
+}
+
+/* --- status indicator ------------------------------------------------ */
+.status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--positive);
+  box-shadow:
+    0 0 4px var(--positive),
+    0 0 8px rgba(115, 201, 145, 0.3);
 }
 
 /* --- animations ------------------------------------------------------- */
@@ -289,7 +380,7 @@
   }
 }
 .lamp-pulse {
-  animation: lamp-pulse 2.4s ease-in-out infinite;
+  animation: lamp-pulse 2.4s steps(4) infinite;
 }
 
 @keyframes orbit {
@@ -298,11 +389,11 @@
   }
 }
 .orbit {
-  animation: orbit 18s linear infinite;
+  animation: orbit 18s steps(36) infinite;
   transform-origin: center;
 }
 .orbit-rev {
-  animation: orbit 26s linear infinite reverse;
+  animation: orbit 26s steps(52) infinite reverse;
   transform-origin: center;
 }
 
@@ -321,7 +412,7 @@
   }
 }
 .pulse-ring {
-  animation: pulse-ring 3s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation: pulse-ring 3s steps(8) infinite;
   transform-origin: center;
 }
 
@@ -349,7 +440,7 @@
   }
 }
 .flicker {
-  animation: flicker 2.4s ease-in-out infinite;
+  animation: flicker 2.4s steps(4) infinite;
 }
 
 @keyframes tick {
@@ -362,7 +453,53 @@
   }
 }
 .tick {
-  animation: tick 1.2s step-end infinite;
+  animation: tick 1.2s steps(2) infinite;
+}
+
+@keyframes bubble {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-2px);
+    opacity: 1;
+  }
+}
+.bubble {
+  animation: bubble 3s steps(4) infinite;
+}
+
+@keyframes sparkle {
+  0%,
+  90%,
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  95% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.sparkle {
+  animation: sparkle 4s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%,
+  45%,
+  55%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+.blink {
+  animation: blink 2s steps(1) infinite;
 }
 
 /* --- Reduce Motion ---------------------------------------------------- */
@@ -384,8 +521,8 @@
 
 /* --- scrollbar -------------------------------------------------------- */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: var(--background);
@@ -405,8 +542,8 @@
 
 .arcane-glow {
   box-shadow:
-    inset 0 0 20px rgba(84, 214, 230, 0.03),
-    0 0 1px rgba(84, 214, 230, 0.1);
+    inset 0 0 20px rgba(100, 230, 223, 0.03),
+    0 0 1px rgba(100, 230, 223, 0.15);
 }
 
 .copper-accent {
@@ -415,7 +552,7 @@
 
 .copper-bar {
   border-left: 2px solid var(--copper);
-  box-shadow: inset 2px 0 6px -2px rgba(185, 122, 61, 0.15);
+  box-shadow: inset 2px 0 6px -2px rgba(199, 134, 87, 0.2);
 }
 
 .technical-text {
@@ -429,18 +566,87 @@
   isolation: isolate;
 }
 
+/* --- panel corner marks (instrument style) --------------------------- */
 .arcane-panel::after {
   position: absolute;
   right: 0;
   bottom: 0;
   width: 8px;
   height: 8px;
-  border-right: 1px solid color-mix(in oklab, var(--copper) 45%, transparent);
-  border-bottom: 1px solid color-mix(in oklab, var(--copper) 45%, transparent);
+  border-right: 1px solid color-mix(in oklab, var(--copper) 50%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--copper) 50%, transparent);
   content: "";
   pointer-events: none;
 }
 
+.arcane-panel::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  border-left: 1px solid color-mix(in oklab, var(--copper) 50%, transparent);
+  border-top: 1px solid color-mix(in oklab, var(--copper) 50%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+/* --- panel variants --------------------------------------------------- */
+.panel-instrument {
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(100, 230, 223, 0.015) 0%, transparent 2%), var(--panel);
+  box-shadow:
+    inset 0 1px 0 rgba(100, 230, 223, 0.03),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.panel-monitor {
+  border: 1px solid var(--border);
+  background: var(--panel-inner);
+  box-shadow:
+    inset 0 0 30px rgba(0, 0, 0, 0.3),
+    inset 0 0 60px rgba(7, 11, 18, 0.5);
+}
+
+.panel-cartridge {
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(199, 134, 87, 0.04) 0%, transparent 30%), var(--panel);
+  box-shadow:
+    inset 0 1px 0 rgba(199, 134, 87, 0.08),
+    0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.panel-specimen {
+  border: 1px solid var(--border);
+  background: var(--panel-inner);
+  box-shadow:
+    inset 0 0 20px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(30, 45, 61, 0.3);
+}
+
+.panel-ledger {
+  border: 1px solid var(--border);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 23px,
+      rgba(30, 45, 61, 0.08) 23px,
+      rgba(30, 45, 61, 0.08) 24px
+    ),
+    var(--panel);
+}
+
+.panel-terminal {
+  border: 1px solid var(--border);
+  background: #060a0f;
+  box-shadow:
+    inset 0 0 40px rgba(0, 0, 0, 0.5),
+    inset 0 0 80px rgba(7, 11, 18, 0.8);
+}
+
+/* --- deck header ------------------------------------------------------ */
 .deck-header {
   display: flex;
   align-items: end;
@@ -450,10 +656,13 @@
   padding: 1.25rem 1.35rem;
   border: 1px solid var(--border);
   background:
-    linear-gradient(100deg, rgba(185, 122, 61, 0.07), transparent 38%), var(--panel-inner);
-  box-shadow: inset 3px 0 0 rgba(185, 122, 61, 0.72);
+    linear-gradient(100deg, rgba(199, 134, 87, 0.06), transparent 40%), var(--panel-inner);
+  box-shadow:
+    inset 3px 0 0 rgba(199, 134, 87, 0.6),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
 }
 
+/* --- build plate ------------------------------------------------------ */
 .build-plate {
   display: grid;
   flex-shrink: 0;
@@ -466,8 +675,10 @@
   font-family: var(--font-mono);
   font-size: 8px;
   letter-spacing: 0.16em;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
 }
 
+/* --- module stack ----------------------------------------------------- */
 .module-stack {
   position: relative;
   height: 218px;
@@ -484,12 +695,12 @@
   overflow: hidden;
   border: 1px solid var(--border);
   background:
-    linear-gradient(120deg, rgba(255, 255, 255, 0.018), transparent 40%), var(--panel-inner);
-  box-shadow: 8px 10px 0 rgba(4, 6, 6, 0.28);
+    linear-gradient(120deg, rgba(100, 230, 223, 0.012), transparent 40%), var(--panel-inner);
+  box-shadow: 8px 10px 0 rgba(4, 6, 6, 0.35);
   transform-origin: top left;
   transition:
-    transform 180ms ease,
-    opacity 180ms ease;
+    transform 180ms steps(4),
+    opacity 180ms steps(4);
   pointer-events: none;
 }
 
@@ -507,14 +718,126 @@
 
 .module-stack-accent-cyan {
   background: var(--cyan);
+  box-shadow: 0 0 6px rgba(100, 230, 223, 0.3);
 }
 
 .module-stack-accent-copper {
   background: var(--copper);
+  box-shadow: 0 0 6px rgba(199, 134, 87, 0.3);
 }
 
 .module-stack-accent-green {
   background: var(--positive);
+  box-shadow: 0 0 6px rgba(115, 201, 145, 0.3);
+}
+
+/* --- instrument slot (sidebar) ---------------------------------------- */
+.instrument-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  transition: all 120ms steps(3);
+}
+
+.instrument-slot:hover {
+  background: var(--panel-elevated);
+  border-color: var(--border);
+}
+
+.instrument-slot.active {
+  background: var(--panel-elevated);
+  border-color: var(--border);
+  box-shadow:
+    inset 2px 0 0 var(--copper),
+    inset 0 0 8px rgba(100, 230, 223, 0.03);
+}
+
+.instrument-slot.active::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 4px var(--cyan);
+  transform: translateY(-50%);
+}
+
+/* --- reaction core container ------------------------------------------ */
+.reaction-core-frame {
+  position: relative;
+  border: 1px solid var(--border);
+  background: var(--background);
+  box-shadow:
+    inset 0 0 40px rgba(0, 0, 0, 0.4),
+    inset 0 0 80px rgba(7, 11, 18, 0.6);
+  overflow: hidden;
+}
+
+.reaction-core-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(100, 230, 223, 0.01) 0%, transparent 3%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(100, 230, 223, 0.008) 3px,
+      rgba(100, 230, 223, 0.008) 4px
+    );
+  pointer-events: none;
+}
+
+/* --- mass bars (molar mass) ------------------------------------------ */
+.mass-bar {
+  height: 3px;
+  background: var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.mass-bar-fill {
+  height: 100%;
+  background: var(--cyan);
+  box-shadow: 0 0 4px rgba(100, 230, 223, 0.3);
+  transition: width 200ms steps(6);
+}
+
+/* --- element cell (periodic table) ------------------------------------ */
+.element-cell {
+  position: relative;
+  border: 1px solid var(--border);
+  background: var(--panel-elevated);
+  transition: all 100ms steps(3);
+}
+
+.element-cell:hover {
+  border-color: var(--copper);
+  z-index: 1;
+}
+
+.element-cell.selected {
+  border-color: var(--cyan);
+  box-shadow:
+    0 0 0 1px var(--cyan),
+    0 0 8px rgba(100, 230, 223, 0.15);
+  z-index: 2;
+}
+
+.element-cell::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 100%;
 }
 
 @media (max-width: 720px) {

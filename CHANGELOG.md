@@ -2,6 +2,39 @@
 
 All notable public changes to Molaris are recorded here.
 
+## 0.3.1 — Visual Identity Pass
+
+- Established the "pixel alchemy laboratory" visual identity.
+- Updated color palette: deeper blues, warmer copper, cooler cyan, violet accent.
+- Evolved ArcanePanel with instrument, ledger, monitor, cartridge, specimen, terminal variants.
+- Transformed sidebar into an instrument rack with module tags and status lamps.
+- Redesigned TopBar as an instrument frame with integrated status.
+- Enhanced ReactionCore with calibration ring, pixel segments, measurement marks.
+- Added Molaris flask logo SVG.
+- Added mass bars for molar-mass composition display.
+- Added brushed-metal, copper-rail, instrument-glow textures.
+- Added step-based animations: lamp-pulse, bubble, sparkle, blink.
+- Updated all panels with instrument-style shadows and copper corner marks.
+- Updated text personality: SAMPLE LABELS, BENCH RECORD, MASS ANALYSIS, etc.
+- Normalized user-provided equation coefficients without duplicating them in output.
+- Added explicit validation for zero, negative and decimal equation coefficients.
+- Expanded the complete automated suite to 74 tests.
+- Updated version to 0.3.1.
+
+## 0.3.0 — Chemical Equation Balancer
+
+- Implemented a deterministic chemical equation balancer using exact BigInt linear algebra.
+- Added Gaussian elimination with rational arithmetic for null-space computation.
+- Supports arrows: ->, =>, =, →, ⇌.
+- Accepts parentheses, brackets, hydrates and user-provided coefficients.
+- Normalizes user coefficients to smallest integer ratio.
+- Validates element conservation with side-by-side comparison.
+- Added calculation history with reuse, copy and clear actions.
+- Updated Command Palette with New Equation action.
+- Updated Overview to reflect three READY engines.
+- Added 23 equation-balancer tests (71 total).
+- Updated version to 0.3.0.
+
 ## 0.2.0 — Molar Mass Core
 
 - Added complete 118-element periodic dataset with IUPAC 2021 standard atomic weights.

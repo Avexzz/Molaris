@@ -40,7 +40,7 @@ function saveHistory(items: HistoryItem[]): void {
   try {
     localStorage.setItem(HISTORY_KEY, JSON.stringify(items));
   } catch {
-    // localStorage full or unavailable
+    // noop
   }
 }
 
@@ -129,42 +129,49 @@ export function MolarMassCalculator() {
 
   return (
     <div className="space-y-4">
-      {/* Input panel */}
-      <ArcanePanel title="MOLAR MASS" hint="formula calculator">
+      {/* Main display - analytical balance style */}
+      <ArcanePanel
+        title="MASS ANALYSIS"
+        hint="analytical balance"
+        variant="instrument"
+        serial="MA-001"
+      >
         <InstrumentScreen label="CALC-ENGINE" className="p-4">
           <form onSubmit={handleSubmit}>
-            <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr] md:items-end">
-              <label className="block">
-                <span className="mb-1 block font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
-                  FORMULA
+            {/* Main readout display */}
+            <div className="mb-3 border border-border bg-[#060A0F] px-4 py-3 shadow-inner">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[8px] tracking-[0.2em] text-muted-foreground/40">
+                  SAMPLE
                 </span>
+                <span className="font-mono text-[8px] tracking-[0.2em] text-muted-foreground/40">
+                  AWAITING INPUT
+                </span>
+              </div>
+              <div className="mt-1 flex items-baseline gap-3">
                 <input
                   ref={inputRef}
                   value={formula}
                   onChange={(e) => setFormula(e.target.value)}
                   placeholder="e.g. H2SO4"
-                  className="density-control w-full border border-border bg-panel-inner px-3 text-xs text-foreground font-mono placeholder:text-muted-foreground/40 focus:border-cyan focus:outline-none"
+                  className="flex-1 bg-transparent font-mono text-lg text-foreground placeholder:text-muted-foreground/20 focus:outline-none"
                   aria-label="Chemical formula"
                   aria-describedby={error ? "formula-error" : undefined}
                   aria-invalid={!!error}
                 />
-              </label>
-              <div className="hidden font-mono text-muted-foreground/40 md:block">=</div>
-              <div className="block">
-                <span className="mb-1 block font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
-                  RESULT
-                </span>
-                <div className="density-control flex w-full items-center border border-border bg-panel-inner px-3 font-mono text-xs">
+                <span className="font-mono text-sm text-muted-foreground/30">=</span>
+                <div className="min-w-[140px] text-right font-mono text-lg">
                   {result ? (
-                    <span className="text-cyan">{result.totalMass.toFixed(4)} g/mol</span>
+                    <span className="text-cyan">{result.totalMass.toFixed(4)}</span>
                   ) : (
-                    <span className="text-muted-foreground/40">--</span>
+                    <span className="text-muted-foreground/20">-.-----</span>
                   )}
+                  {result && <span className="ml-1 text-[10px] text-cyan/60">g/mol</span>}
                 </div>
               </div>
             </div>
 
-            <div className="mt-3 flex items-center gap-2">
+            <div className="flex items-center gap-2">
               <button
                 type="submit"
                 className="density-control border border-copper/40 bg-copper/10 px-4 text-xs text-copper transition-colors hover:bg-copper/20"
@@ -197,8 +204,8 @@ export function MolarMassCalculator() {
           {/* Examples */}
           {!result && !error && (
             <div className="mt-3">
-              <span className="font-mono text-[8px] tracking-[0.2em] text-muted-foreground/50">
-                EXAMPLES
+              <span className="font-mono text-[8px] tracking-[0.2em] text-muted-foreground/40">
+                SAMPLE LABELS
               </span>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {EXAMPLES.map((ex) => (
@@ -206,9 +213,9 @@ export function MolarMassCalculator() {
                     key={ex.formula}
                     type="button"
                     onClick={() => handleExample(ex.formula)}
-                    className="border border-border bg-panel-elevated px-2 py-1 font-mono text-[10px] text-muted-foreground transition-colors hover:border-cyan/40 hover:text-cyan"
+                    className="border border-border bg-panel-elevated px-2 py-1 font-mono text-[10px] text-muted-foreground transition-colors hover:border-cyan/30 hover:text-cyan"
                   >
-                    {ex.label} <span className="text-muted-foreground/50">{ex.formula}</span>
+                    {ex.label} <span className="text-muted-foreground/40">{ex.formula}</span>
                   </button>
                 ))}
               </div>
@@ -219,11 +226,16 @@ export function MolarMassCalculator() {
 
       {/* Result details */}
       {result && (
-        <ArcanePanel title="COMPOSITION" hint={result.normalizedFormula}>
+        <ArcanePanel
+          title="COMPOSITION"
+          hint={result.normalizedFormula}
+          variant="instrument"
+          serial="CP-001"
+        >
           <div className="density-panel">
             {/* Normalized formula */}
-            <div className="mb-3 border border-border bg-panel-inner px-3 py-2">
-              <span className="font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+            <div className="mb-3 border border-border bg-[#060A0F] px-3 py-2">
+              <span className="font-mono text-[9px] tracking-[0.15em] text-muted-foreground/50">
                 NORMALIZED
               </span>
               <div className="mt-0.5 font-mono text-sm text-cyan">{result.normalizedFormula}</div>
@@ -233,7 +245,7 @@ export function MolarMassCalculator() {
             {result.warnings.map((w, i) => (
               <div
                 key={i}
-                className="mb-2 flex items-start gap-2 border border-highlight/30 bg-highlight/5 px-3 py-1.5 text-[10px] text-highlight"
+                className="mb-2 flex items-start gap-2 border border-copper-light/30 bg-copper-light/5 px-3 py-1.5 text-[10px] text-copper-light"
                 role="status"
                 aria-live="polite"
               >
@@ -242,40 +254,41 @@ export function MolarMassCalculator() {
               </div>
             ))}
 
-            {/* Composition table */}
+            {/* Composition table with mass bars */}
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left">
                 <thead>
                   <tr className="border-b border-border">
-                    <th className="font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60 px-2 py-1.5">
+                    <th className="font-mono text-[9px] tracking-[0.15em] text-muted-foreground/50 px-2 py-1.5">
                       ELEMENT
                     </th>
-                    <th className="font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60 px-2 py-1.5 text-right">
+                    <th className="font-mono text-[9px] tracking-[0.15em] text-muted-foreground/50 px-2 py-1.5 text-right">
                       MASS (u)
                     </th>
-                    <th className="font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60 px-2 py-1.5 text-right">
+                    <th className="font-mono text-[9px] tracking-[0.15em] text-muted-foreground/50 px-2 py-1.5 text-right">
                       COUNT
                     </th>
-                    <th className="font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60 px-2 py-1.5 text-right">
+                    <th className="font-mono text-[9px] tracking-[0.15em] text-muted-foreground/50 px-2 py-1.5 text-right">
                       SUBTOTAL
                     </th>
-                    <th className="font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60 px-2 py-1.5 text-right">
+                    <th className="font-mono text-[9px] tracking-[0.15em] text-muted-foreground/50 px-2 py-1.5 text-right">
                       MASS %
                     </th>
+                    <th className="w-20 px-2 py-1.5"></th>
                   </tr>
                 </thead>
                 <tbody>
                   {result.composition.map((item) => (
-                    <tr key={item.symbol} className="border-b border-border/50">
+                    <tr key={item.symbol} className="border-b border-border/30">
                       <td className="px-2 py-1.5">
                         <span className="font-mono text-xs font-semibold text-foreground">
                           {item.symbol}
                         </span>
-                        <span className="ml-1.5 text-[10px] text-muted-foreground/60">
+                        <span className="ml-1.5 text-[10px] text-muted-foreground/50">
                           {item.name}
                         </span>
                         {item.usesReferenceMass && (
-                          <span className="ml-1 inline-block border border-highlight/30 px-1 font-mono text-[7px] text-highlight">
+                          <span className="ml-1 inline-block border border-copper-light/30 px-1 font-mono text-[7px] text-copper-light">
                             REF
                           </span>
                         )}
@@ -292,14 +305,22 @@ export function MolarMassCalculator() {
                       <td className="px-2 py-1.5 text-right font-mono text-[11px] text-foreground">
                         {item.massPercentage.toFixed(2)}%
                       </td>
+                      <td className="px-2 py-1.5">
+                        <div className="mass-bar">
+                          <div
+                            className="mass-bar-fill"
+                            style={{ width: `${item.massPercentage}%` }}
+                          />
+                        </div>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
                 <tfoot>
-                  <tr className="border-t-2 border-copper/30">
+                  <tr className="border-t-2 border-copper/20">
                     <td
                       colSpan={3}
-                      className="px-2 py-1.5 font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60"
+                      className="px-2 py-1.5 font-mono text-[9px] tracking-[0.15em] text-muted-foreground/50"
                     >
                       TOTAL
                     </td>
@@ -309,6 +330,7 @@ export function MolarMassCalculator() {
                     <td className="px-2 py-1.5 text-right font-mono text-[11px] text-foreground">
                       {result.composition.reduce((sum, c) => sum + c.massPercentage, 0).toFixed(2)}%
                     </td>
+                    <td className="px-2 py-1.5"></td>
                   </tr>
                 </tfoot>
               </table>
@@ -317,16 +339,18 @@ export function MolarMassCalculator() {
         </ArcanePanel>
       )}
 
-      {/* History */}
+      {/* History as tape register */}
       <ArcanePanel
-        title="HISTORY"
+        title="BENCH RECORD"
         hint={`${history.length} / ${MAX_HISTORY}`}
+        variant="ledger"
+        serial="HR-001"
         actions={
           history.length > 0 ? (
             <button
               type="button"
               onClick={handleClearHistory}
-              className="flex items-center gap-1 text-[10px] text-muted-foreground/60 transition-colors hover:text-danger"
+              className="flex items-center gap-1 text-[10px] text-muted-foreground/50 transition-colors hover:text-danger"
             >
               <Trash2 className="h-3 w-3" />
               Clear
@@ -335,7 +359,7 @@ export function MolarMassCalculator() {
         }
       >
         {history.length === 0 ? (
-          <div className="density-panel grid min-h-[80px] place-items-center text-center text-xs text-muted-foreground/50">
+          <div className="density-panel grid min-h-[80px] place-items-center text-center text-xs text-muted-foreground/40">
             No calculations yet.
           </div>
         ) : (
@@ -343,28 +367,28 @@ export function MolarMassCalculator() {
             {history.map((item, idx) => (
               <div
                 key={`${item.formula}-${item.timestamp}`}
-                className="group flex items-center gap-3 border border-border bg-panel-elevated px-3 py-2 transition-colors hover:border-copper/30"
+                className="group flex items-center gap-3 border border-border/50 bg-panel-elevated/50 px-3 py-2 transition-colors hover:border-copper/20"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs text-foreground">{item.formula}</span>
                     {item.hasReferenceWarning && (
-                      <span className="border border-highlight/30 px-1 font-mono text-[7px] text-highlight">
+                      <span className="border border-copper-light/30 px-1 font-mono text-[7px] text-copper-light">
                         REF
                       </span>
                     )}
                   </div>
-                  <div className="mt-0.5 font-mono text-[10px] text-muted-foreground/60">
+                  <div className="mt-0.5 font-mono text-[10px] text-cyan/60">
                     {item.normalizedFormula} = {item.result.totalMass.toFixed(4)} g/mol
                   </div>
                 </div>
-                <span className="shrink-0 font-mono text-[9px] text-muted-foreground/40">
+                <span className="shrink-0 font-mono text-[9px] text-muted-foreground/30">
                   {item.timestamp}
                 </span>
                 <button
                   type="button"
                   onClick={() => handleCopyResult(item.result)}
-                  className="shrink-0 border border-border px-1.5 py-0.5 font-mono text-[8px] text-muted-foreground/60 opacity-0 transition-opacity group-hover:opacity-100 hover:text-cyan"
+                  className="shrink-0 border border-border/50 px-1.5 py-0.5 font-mono text-[8px] text-muted-foreground/50 opacity-0 transition-opacity group-hover:opacity-100 hover:text-cyan"
                   title="Copy result"
                 >
                   COPY
@@ -372,7 +396,7 @@ export function MolarMassCalculator() {
                 <button
                   type="button"
                   onClick={() => handleReuse(item.formula)}
-                  className="shrink-0 border border-border px-1.5 py-0.5 font-mono text-[8px] text-muted-foreground/60 opacity-0 transition-opacity group-hover:opacity-100 hover:text-copper"
+                  className="shrink-0 border border-border/50 px-1.5 py-0.5 font-mono text-[8px] text-muted-foreground/50 opacity-0 transition-opacity group-hover:opacity-100 hover:text-copper"
                   title="Reuse formula"
                 >
                   USE
@@ -380,7 +404,7 @@ export function MolarMassCalculator() {
                 <button
                   type="button"
                   onClick={() => handleDeleteHistory(idx)}
-                  className="shrink-0 border border-border px-1.5 py-0.5 font-mono text-[8px] text-muted-foreground/60 opacity-0 transition-opacity group-hover:opacity-100 hover:text-danger"
+                  className="shrink-0 border border-border/50 px-1.5 py-0.5 font-mono text-[8px] text-muted-foreground/50 opacity-0 transition-opacity group-hover:opacity-100 hover:text-danger"
                   title="Delete from history"
                 >
                   DEL
