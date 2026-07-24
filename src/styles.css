@@ -1,0 +1,530 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Arcane Lab custom tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-panel: var(--panel);
+  --color-panel-elevated: var(--panel-elevated);
+  --color-panel-inner: var(--panel-inner);
+  --color-surface: var(--panel);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-copper: var(--copper);
+  --color-copper-light: var(--copper-light);
+  --color-copper-foreground: var(--copper-foreground);
+  --color-cyan: var(--cyan);
+  --color-cyan-foreground: var(--cyan-foreground);
+  --color-positive: var(--positive);
+  --color-highlight: var(--highlight);
+  --color-danger: var(--danger);
+  --color-border: var(--border);
+
+  /* shadcn/ui standard tokens → Arcane Lab palette */
+  --color-primary: var(--cyan);
+  --color-primary-foreground: var(--cyan-foreground);
+  --color-secondary: var(--panel-elevated);
+  --color-secondary-foreground: var(--foreground);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: #ffffff;
+  --color-card: var(--panel);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--panel);
+  --color-popover-foreground: var(--foreground);
+  --color-input: var(--border);
+  --color-ring: var(--accent);
+  --color-sidebar: var(--panel);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar-primary: var(--copper);
+  --color-sidebar-primary-foreground: var(--copper-foreground);
+  --color-sidebar-accent: var(--panel-elevated);
+  --color-sidebar-accent-foreground: var(--foreground);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--accent);
+  --color-chart-1: var(--cyan);
+  --color-chart-2: var(--copper);
+  --color-chart-3: var(--positive);
+  --color-chart-4: var(--highlight);
+  --color-chart-5: var(--danger);
+
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+}
+
+:root {
+  --radius: 2px;
+
+  /* Arcane Lab palette */
+  --background: #090b0c;
+  --panel: #131819;
+  --panel-elevated: #1a2021;
+  --panel-inner: #0e1213;
+  --border: #2b3435;
+  --foreground: #e9e1d0;
+  --muted: #1a2021;
+  --muted-foreground: #849092;
+  --accent: #54d6e6;
+  --accent-foreground: #090b0c;
+  --copper: #b97a3d;
+  --copper-light: #d09a5d;
+  --copper-foreground: #090b0c;
+  --cyan: #54d6e6;
+  --cyan-foreground: #090b0c;
+  --positive: #9dce72;
+  --highlight: #d4b45f;
+  --danger: #d5645d;
+
+  /* Density tokens */
+  --density-py: 0.55rem;
+  --density-px: 0.85rem;
+  --density-gap: 0.75rem;
+  --density-control-h: 2.1rem;
+  --density-list-py: 0.45rem;
+  --density-panel-p: 0.75rem;
+  --density-page-gap: 1rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html,
+  body,
+  #root {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    overflow: hidden;
+    background-image:
+      linear-gradient(rgba(43, 52, 53, 0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(43, 52, 53, 0.15) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  ::selection {
+    background-color: color-mix(in oklab, var(--copper) 35%, transparent);
+    color: var(--foreground);
+  }
+  :focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 1px;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* --- density ---------------------------------------------------------- */
+[data-density="compact"] {
+  --density-py: 0.3rem;
+  --density-px: 0.55rem;
+  --density-gap: 0.4rem;
+  --density-control-h: 1.75rem;
+  --density-list-py: 0.3rem;
+  --density-panel-p: 0.5rem;
+  --density-page-gap: 0.6rem;
+}
+[data-density="cozy"] {
+  --density-py: 0.55rem;
+  --density-px: 0.85rem;
+  --density-gap: 0.75rem;
+  --density-control-h: 2.1rem;
+  --density-list-py: 0.45rem;
+  --density-panel-p: 0.75rem;
+  --density-page-gap: 1rem;
+}
+[data-density="comfy"] {
+  --density-py: 0.85rem;
+  --density-px: 1.1rem;
+  --density-gap: 1.15rem;
+  --density-control-h: 2.5rem;
+  --density-list-py: 0.7rem;
+  --density-panel-p: 1.1rem;
+  --density-page-gap: 1.5rem;
+}
+
+.density-panel {
+  padding: var(--density-panel-p);
+}
+.density-gap {
+  gap: var(--density-gap);
+}
+.density-list > * + * {
+  margin-top: calc(var(--density-list-py) * 0.5);
+}
+.density-list > li {
+  padding-top: var(--density-list-py);
+  padding-bottom: var(--density-list-py);
+}
+.density-control {
+  min-height: var(--density-control-h);
+}
+
+/* --- pixel corner clips ----------------------------------------------- */
+.pixel-corner {
+  clip-path: polygon(
+    0 3px,
+    3px 3px,
+    3px 0,
+    calc(100% - 3px) 0,
+    calc(100% - 3px) 3px,
+    100% 3px,
+    100% calc(100% - 3px),
+    calc(100% - 3px) calc(100% - 3px),
+    calc(100% - 3px) 100%,
+    3px 100%,
+    3px calc(100% - 3px),
+    0 calc(100% - 3px)
+  );
+}
+
+.pixel-corner-lg {
+  clip-path: polygon(
+    0 4px,
+    4px 4px,
+    4px 0,
+    calc(100% - 4px) 0,
+    calc(100% - 4px) 4px,
+    100% 4px,
+    100% calc(100% - 4px),
+    calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 4px) 100%,
+    4px 100%,
+    4px calc(100% - 4px),
+    0 calc(100% - 4px)
+  );
+}
+
+/* --- scanline overlay ------------------------------------------------- */
+.scanline {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(233, 225, 208, 0.02) 0px,
+    rgba(233, 225, 208, 0.02) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* --- dither texture --------------------------------------------------- */
+.dither {
+  background-image: url("data:image/svg+xml,%3Csvg width='4' height='4' viewBox='0 0 4 4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='1' height='1' fill='rgba(233,225,208,0.035)'/%3E%3Crect x='2' y='2' width='1' height='1' fill='rgba(233,225,208,0.035)'/%3E%3C/svg%3E");
+}
+
+/* --- calibration marks ------------------------------------------------ */
+.calibration-marks {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 23px,
+    rgba(43, 52, 53, 0.3) 23px,
+    rgba(43, 52, 53, 0.3) 24px
+  );
+}
+
+/* --- circuit trace texture -------------------------------------------- */
+.circuit-trace {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 7px,
+    rgba(43, 52, 53, 0.18) 7px,
+    rgba(43, 52, 53, 0.18) 8px
+  );
+}
+
+/* --- fine technical grid (smaller than body grid) -------------------- */
+.tech-grid {
+  background-image:
+    linear-gradient(rgba(43, 52, 53, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 52, 53, 0.1) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* --- metal plate texture ---------------------------------------------- */
+.metal-plate {
+  background-image:
+    linear-gradient(rgba(233, 225, 208, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233, 225, 208, 0.018) 1px, transparent 1px);
+  background-size: 2px 2px;
+}
+
+/* --- lined paper texture (for editors) -------------------------------- */
+.lined-paper {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 23px,
+    rgba(43, 52, 53, 0.15) 23px,
+    rgba(43, 52, 53, 0.15) 24px
+  );
+}
+
+/* --- animations ------------------------------------------------------- */
+@keyframes lamp-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+.lamp-pulse {
+  animation: lamp-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orbit {
+  animation: orbit 18s linear infinite;
+  transform-origin: center;
+}
+.orbit-rev {
+  animation: orbit 26s linear infinite reverse;
+  transform-origin: center;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 3s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  transform-origin: center;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(1px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-in {
+  animation: fade-in 0.15s ease-out both;
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+.flicker {
+  animation: flicker 2.4s ease-in-out infinite;
+}
+
+@keyframes tick {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+.tick {
+  animation: tick 1.2s step-end infinite;
+}
+
+/* --- Reduce Motion ---------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* --- scrollbar -------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 1px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* --- utility classes -------------------------------------------------- */
+.arcane-border {
+  border: 1px solid var(--border);
+}
+
+.arcane-glow {
+  box-shadow:
+    inset 0 0 20px rgba(84, 214, 230, 0.03),
+    0 0 1px rgba(84, 214, 230, 0.1);
+}
+
+.copper-accent {
+  border-left: 2px solid var(--copper);
+}
+
+.copper-bar {
+  border-left: 2px solid var(--copper);
+  box-shadow: inset 2px 0 6px -2px rgba(185, 122, 61, 0.15);
+}
+
+.technical-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.app-shell {
+  isolation: isolate;
+}
+
+.arcane-panel::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid color-mix(in oklab, var(--copper) 45%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--copper) 45%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.deck-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 130px;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(100deg, rgba(185, 122, 61, 0.07), transparent 38%), var(--panel-inner);
+  box-shadow: inset 3px 0 0 rgba(185, 122, 61, 0.72);
+}
+
+.build-plate {
+  display: grid;
+  flex-shrink: 0;
+  min-width: 180px;
+  gap: 0.35rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+}
+
+.module-stack {
+  position: relative;
+  height: 218px;
+  margin-right: 24px;
+  margin-bottom: 18px;
+}
+
+.module-stack-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.018), transparent 40%), var(--panel-inner);
+  box-shadow: 8px 10px 0 rgba(4, 6, 6, 0.28);
+  transform-origin: top left;
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
+  pointer-events: none;
+}
+
+.module-stack-card[data-front="true"] {
+  pointer-events: auto;
+}
+
+.module-stack-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+}
+
+.module-stack-accent-cyan {
+  background: var(--cyan);
+}
+
+.module-stack-accent-copper {
+  background: var(--copper);
+}
+
+.module-stack-accent-green {
+  background: var(--positive);
+}
+
+@media (max-width: 720px) {
+  .deck-header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .build-plate {
+    width: 100%;
+  }
+}

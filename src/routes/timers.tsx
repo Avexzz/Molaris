@@ -1,0 +1,158 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Play, Pause, RotateCcw, Plus, Trash2 } from "lucide-react";
+import { ArcanePanel, ModuleBadge, PageHeader } from "@/components/ArcanePanel";
+import { StatusLamp } from "@/components/StatusLamp";
+import { PixelButton } from "@/components/PixelButton";
+import {
+  addTimer,
+  currentSeconds,
+  removeTimer,
+  resetTimer,
+  toggleTimer,
+  useTimers,
+} from "@/lib/stores";
+
+export const Route = createFileRoute("/timers")({
+  head: () => ({
+    meta: [
+      { title: "Timers — Molaris" },
+      { name: "description", content: "Reaction timers with start, pause and reset controls." },
+    ],
+  }),
+  component: TimersPage,
+});
+
+function TimersPage() {
+  const [{ list }] = useTimers();
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    const i = window.setInterval(() => setNow(Date.now()), 500);
+    return () => window.clearInterval(i);
+  }, []);
+
+  return (
+    <>
+      <PageHeader
+        title="Timers"
+        description="Track reaction stages with named chronometers. Times persist on this device."
+        actions={
+          <PixelButton variant="copper" onClick={() => addTimer()}>
+            <Plus className="h-3.5 w-3.5" /> New timer
+          </PixelButton>
+        }
+      />
+
+      {list.length === 0 && (
+        <ArcanePanel title="TIMERS" hint="none yet">
+          <div className="grid min-h-[200px] place-items-center border border-dashed border-border bg-panel-inner/50 text-center">
+            <p className="text-xs text-muted-foreground">
+              No timers yet. Press <em>New timer</em> to create one.
+            </p>
+          </div>
+        </ArcanePanel>
+      )}
+
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        {list.map((t) => {
+          const running = t.startedAt !== null;
+          const seconds = currentSeconds(t, now);
+          return (
+            <div key={t.id} className="relative border border-border bg-panel p-3">
+              {/* Top accent line for running timers */}
+              {running && <div className="absolute top-0 left-0 h-0.5 w-full bg-cyan/40" />}
+
+              {/* Label plate */}
+              <div className="mb-2 flex items-center justify-between">
+                <span className="text-xs font-medium text-foreground">{t.label}</span>
+                <StatusLamp color={running ? "cyan" : "off"} pulse={running} />
+              </div>
+
+              {/* Timer display — instrument screen style */}
+              <div className="relative border border-border bg-panel-inner px-3 py-3 text-center">
+                {/* Corner marks */}
+                <div className="pointer-events-none absolute left-0 top-0 h-2 w-2 border-l border-t border-accent/20" />
+                <div className="pointer-events-none absolute right-0 top-0 h-2 w-2 border-r border-t border-accent/20" />
+                <div className="pointer-events-none absolute bottom-0 left-0 h-2 w-2 border-b border-l border-accent/20" />
+                <div className="pointer-events-none absolute bottom-0 right-0 h-2 w-2 border-b border-r border-accent/20" />
+
+                {/* Calibration ticks above display */}
+                <div className="absolute top-0 left-2 right-2 flex justify-between">
+                  {Array.from({ length: 9 }).map((_, i) => (
+                    <div key={i} className="h-1 w-px bg-border/40" />
+                  ))}
+                </div>
+
+                <div
+                  className={`font-mono text-3xl tracking-wider ${
+                    running ? "text-cyan" : "text-foreground"
+                  }`}
+                >
+                  {fmt(seconds)}
+                </div>
+
+                {/* Calibration ticks below display */}
+                <div className="absolute bottom-0 left-2 right-2 flex justify-between">
+                  {Array.from({ length: 9 }).map((_, i) => (
+                    <div key={i} className="h-1 w-px bg-border/40" />
+                  ))}
+                </div>
+              </div>
+
+              {/* Status + controls */}
+              <div className="mt-2 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <StatusLamp color={running ? "green" : "off"} size={3} />
+                  <span
+                    className={`font-mono text-[9px] tracking-[0.15em] ${
+                      running ? "text-positive" : "text-muted-foreground/50"
+                    }`}
+                  >
+                    {running ? "RUNNING" : "PAUSED"}
+                  </span>
+                </div>
+
+                <div className="flex gap-1">
+                  <button
+                    onClick={() => toggleTimer(t.id)}
+                    className="grid h-7 w-7 place-items-center border border-border text-muted-foreground transition-colors duration-150 hover:border-cyan hover:text-cyan"
+                  >
+                    {running ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+                  </button>
+                  <button
+                    onClick={() => resetTimer(t.id)}
+                    className="grid h-7 w-7 place-items-center border border-border text-muted-foreground transition-colors duration-150 hover:border-copper hover:text-copper"
+                    aria-label="Reset"
+                  >
+                    <RotateCcw className="h-3 w-3" />
+                  </button>
+                  <button
+                    onClick={() => {
+                      if (window.confirm(`Delete timer "${t.label}"?`)) removeTimer(t.id);
+                    }}
+                    className="grid h-7 w-7 place-items-center border border-border text-muted-foreground transition-colors duration-150 hover:border-danger hover:text-danger"
+                    aria-label="Delete"
+                  >
+                    <Trash2 className="h-3 w-3" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+function fmt(s: number) {
+  const h = Math.floor(s / 3600)
+    .toString()
+    .padStart(2, "0");
+  const m = Math.floor((s % 3600) / 60)
+    .toString()
+    .padStart(2, "0");
+  const sec = (s % 60).toString().padStart(2, "0");
+  return `${h}:${m}:${sec}`;
+}

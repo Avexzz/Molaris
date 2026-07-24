@@ -1,0 +1,24 @@
+name: Instrument proposal
+description: Propose a focused chemistry or workflow instrument.
+title: "[Instrument] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What laboratory or study task should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Proposed workflow
+      description: Describe inputs, expected output and any important constraints.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Scientific references
+      description: Include standards, equations or sources that would help validate the implementation.

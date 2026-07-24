@@ -1,0 +1,9 @@
+appId: com.molaris.app
+productName: Molaris
+directories:
+  output: electron-release
+files:
+  - dist/**
+  - electron/**
+win:
+  target: nsis
