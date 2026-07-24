@@ -7,7 +7,7 @@
     <img src="https://github.com/Avexzz/Molaris/actions/workflows/quality.yml/badge.svg" alt="Quality checks" />
   </a>
   &nbsp;
-  <code>v0.2.0</code>
+  <code>v0.3.1</code>
   &nbsp;
   <code>LOCAL FIRST</code>
   &nbsp;
@@ -22,22 +22,24 @@
   <img src="./docs/pixel-divider.svg" width="78%" alt="" />
 </p>
 
-## Molar Mass & periodic data
+## Equation engine with a stronger visual identity
 
-`0.2.0` delivers the first working chemistry instruments: a molar-mass formula
-engine backed by a complete 118-element periodic dataset, and a full periodic
-table browser with search and keyboard navigation.
+`0.3.1` combines the deterministic equation balancer introduced in `0.3.0`
+with the new pixel-alchemy laboratory identity. The engine uses exact BigInt
+linear algebra to find the smallest positive integer coefficients for valid
+neutral molecular equations.
 
 | Available now                          | Queued for the next phase        |
 | -------------------------------------- | -------------------------------- |
 | Molar-mass formula calculator          | Dilution and stoichiometry       |
-| Complete 118-element periodic table    | Equation balancing               |
-| Element search and keyboard navigation | Ideal gas calculator             |
-| Calculation history (local)            | Stable notes and reaction timers |
-| Vite client-side application           | Original pixel-art asset set     |
-| Frameless Electron window              |                                   |
-| Density and reduced-motion preferences |                                   |
-| Offline architecture and local state   |                                   |
+| Complete 118-element periodic table    | Ideal gas calculator             |
+| Chemical equation balancer             | Redox balancing (half-reactions) |
+| Element search and keyboard navigation | Stable notes and reaction timers |
+| Calculation history (local)            | Animated pixel specimen set      |
+| Vite client-side application           |                                  |
+| Frameless Electron window              |                                  |
+| Density and reduced-motion preferences |                                  |
+| Offline architecture and local state   |                                  |
 
 ## Interface DNA
 

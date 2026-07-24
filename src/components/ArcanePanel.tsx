@@ -1,6 +1,27 @@
 import type { ReactNode } from "react";
 
-type PanelVariant = "standard" | "screen" | "frame" | "ledger";
+type PanelVariant =
+  | "standard"
+  | "screen"
+  | "frame"
+  | "ledger"
+  | "instrument"
+  | "monitor"
+  | "cartridge"
+  | "specimen"
+  | "terminal";
+
+const VARIANT_CLASSES: Record<PanelVariant, string> = {
+  standard: "rounded-sm",
+  screen: "rounded-sm panel-monitor",
+  frame: "rounded-sm",
+  ledger: "rounded-sm panel-ledger",
+  instrument: "rounded-sm panel-instrument",
+  monitor: "rounded-sm panel-monitor",
+  cartridge: "rounded-sm panel-cartridge",
+  specimen: "rounded-sm panel-specimen",
+  terminal: "rounded-sm panel-terminal",
+};
 
 export function ArcanePanel({
   title,
@@ -9,6 +30,7 @@ export function ArcanePanel({
   children,
   className = "",
   variant = "standard",
+  serial,
 }: {
   title?: string;
   hint?: string;
@@ -16,22 +38,32 @@ export function ArcanePanel({
   children: ReactNode;
   className?: string;
   variant?: PanelVariant;
+  serial?: string;
 }) {
-  const base =
-    "arcane-panel relative overflow-hidden border border-border bg-panel shadow-[0_14px_45px_rgba(0,0,0,0.12)]";
-
-  const variantClass: Record<PanelVariant, string> = {
-    standard: "rounded-sm",
-    screen: "rounded-sm bg-panel-inner",
-    frame: "rounded-sm",
-    ledger: "rounded-sm",
-  };
+  const isSpecial = variant !== "standard";
+  const base = isSpecial
+    ? `arcane-panel relative overflow-hidden ${VARIANT_CLASSES[variant]}`
+    : "arcane-panel relative overflow-hidden border border-border bg-panel rounded-sm shadow-[0_2px_12px_rgba(0,0,0,0.25)]";
 
   return (
-    <section className={`${base} ${variantClass[variant]} ${className}`}>
-      <div className="pointer-events-none absolute left-1.5 top-1.5 h-1.5 w-1.5 rounded-full border border-border bg-panel-elevated" />
-      <div className="pointer-events-none absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full border border-border bg-panel-elevated" />
-      <div className="pointer-events-none absolute left-0 top-0 h-px w-16 bg-copper/70" />
+    <section className={`${base} ${className}`}>
+      {/* Corner screws for instrument variants */}
+      {isSpecial && (
+        <>
+          <div className="pointer-events-none absolute left-1.5 top-1.5 h-1.5 w-1.5 rounded-full border border-border/60 bg-panel-elevated" />
+          <div className="pointer-events-none absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full border border-border/60 bg-panel-elevated" />
+        </>
+      )}
+
+      {/* Copper accent line */}
+      <div className="pointer-events-none absolute left-0 top-0 h-px w-16 bg-copper/60" />
+
+      {/* Serial number */}
+      {serial && (
+        <div className="pointer-events-none absolute bottom-1 right-2 font-mono text-[7px] tracking-[0.2em] text-muted-foreground/25">
+          {serial}
+        </div>
+      )}
 
       {(title || actions) && (
         <header
@@ -47,7 +79,7 @@ export function ArcanePanel({
                 {title}
               </h3>
             )}
-            {hint && <span className="text-[10px] text-muted-foreground/60">{hint}</span>}
+            {hint && <span className="font-mono text-[9px] text-muted-foreground/50">{hint}</span>}
           </div>
           {actions}
         </header>
@@ -62,14 +94,15 @@ export function ModuleBadge({
   tone = "default",
 }: {
   children: ReactNode;
-  tone?: "default" | "accent" | "planned" | "danger" | "positive";
+  tone?: "default" | "accent" | "planned" | "danger" | "positive" | "violet";
 }) {
   const tones: Record<string, string> = {
     default: "border-border text-muted-foreground",
-    accent: "border-accent/40 bg-accent/8 text-accent",
-    planned: "border-highlight/30 text-highlight",
-    danger: "border-danger/40 text-danger",
-    positive: "border-positive/40 text-positive",
+    accent: "border-cyan/30 bg-cyan/5 text-cyan",
+    planned: "border-copper-light/30 text-copper-light",
+    danger: "border-danger/30 text-danger",
+    positive: "border-positive/30 text-positive",
+    violet: "border-violet/30 text-violet",
   };
   return (
     <span
@@ -109,7 +142,7 @@ export function PageHeader({
       style={{ paddingBottom: "var(--density-page-gap)" }}
     >
       <div>
-        <div className="mb-1 flex items-center gap-2 font-mono text-[10px] tracking-[0.3em] text-muted-foreground">
+        <div className="mb-1 flex items-center gap-2 font-mono text-[10px] tracking-[0.3em] text-copper/70">
           <span className="inline-block h-1 w-1 bg-copper" />
           MOLARIS · MODULE
         </div>
