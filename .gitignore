@@ -13,6 +13,7 @@ dist-ssr
 .tanstack/**
 *.local
 electron-release
+Molaris.zip
 
 # Editor directories and files
 .vscode/*

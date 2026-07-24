@@ -7,7 +7,7 @@
     <img src="https://github.com/Avexzz/Molaris/actions/workflows/quality.yml/badge.svg" alt="Quality checks" />
   </a>
   &nbsp;
-  <code>v0.1.0</code>
+  <code>v0.2.0</code>
   &nbsp;
   <code>LOCAL FIRST</code>
   &nbsp;
@@ -22,19 +22,22 @@
   <img src="./docs/pixel-divider.svg" width="78%" alt="" />
 </p>
 
-## Foundation release
+## Molar Mass & periodic data
 
-`0.1.0` is deliberately the interface shell. It establishes the desktop frame,
-visual language and module architecture without presenting unfinished chemistry
-engines as working tools.
+`0.2.0` delivers the first working chemistry instruments: a molar-mass formula
+engine backed by a complete 118-element periodic dataset, and a full periodic
+table browser with search and keyboard navigation.
 
 | Available now                          | Queued for the next phase        |
 | -------------------------------------- | -------------------------------- |
-| Vite client-side application           | Molar-mass and formula parser    |
-| Frameless Electron window              | Equation balancing               |
-| Local navigation and command palette   | Stoichiometry and dilution       |
-| Density and reduced-motion preferences | Stable notes and reaction timers |
-| Offline architecture and local state   | Original pixel-art asset set     |
+| Molar-mass formula calculator          | Dilution and stoichiometry       |
+| Complete 118-element periodic table    | Equation balancing               |
+| Element search and keyboard navigation | Ideal gas calculator             |
+| Calculation history (local)            | Stable notes and reaction timers |
+| Vite client-side application           | Original pixel-art asset set     |
+| Frameless Electron window              |                                   |
+| Density and reduced-motion preferences |                                   |
+| Offline architecture and local state   |                                   |
 
 ## Interface DNA
 
@@ -69,6 +72,7 @@ Desktop window controls only appear inside Electron.
 ```bash
 npm run lint
 npm run typecheck
+npm run test
 npm run build
 ```
 
@@ -91,7 +95,8 @@ runner.
 electron/          main process and isolated preload bridge
 public/            local static assets
 src/components/    application shell and visual primitives
-src/lib/           local state, preferences and desktop bridge
+src/data/          periodic table dataset (118 elements)
+src/lib/           local state, preferences, desktop bridge and chemistry engine
 src/routes/        instrument modules
 src/styles.css     palette, density system, textures and motion
 ```
@@ -102,9 +107,9 @@ so packaged routes work from `file://`.
 
 ## Data and privacy
 
-Molaris is designed to keep workspace data on the device. Preferences and
-prototype state use versioned local storage. There is no authentication,
-database, telemetry or required network connection.
+Molaris is designed to keep workspace data on the device. Preferences,
+calculation history and periodic data are stored locally. There is no
+authentication, database, telemetry or required network connection.
 
 ## Release notes
 

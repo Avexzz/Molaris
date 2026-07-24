@@ -2,18 +2,43 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Search, CornerDownLeft } from "lucide-react";
 
-type Command = { id: string; label: string; hint: string; to: string };
+type Command = {
+  id: string;
+  label: string;
+  hint: string;
+  to: string;
+  action?: "navigate" | "focus-formula";
+};
 
 const COMMANDS: Command[] = [
   { id: "overview", label: "Overview", hint: "Lab deck and quick actions", to: "/" },
+  {
+    id: "molar-mass",
+    label: "Molar Mass",
+    hint: "Calculate molar mass from a formula",
+    to: "/calculators",
+    action: "navigate",
+  },
   {
     id: "calc",
     label: "Calculators",
     hint: "Molar mass, dilution, stoichiometry",
     to: "/calculators",
   },
+  {
+    id: "new-formula",
+    label: "New Formula",
+    hint: "Start a new molar mass calculation",
+    to: "/calculators",
+    action: "focus-formula",
+  },
   { id: "eq", label: "Equations", hint: "Balance chemical equations", to: "/equations" },
-  { id: "pt", label: "Periodic Table", hint: "Browse the elements", to: "/periodic-table" },
+  {
+    id: "pt",
+    label: "Periodic Table",
+    hint: "Browse all 118 elements",
+    to: "/periodic-table",
+  },
   { id: "notes", label: "Lab Notes", hint: "Research archive", to: "/lab-notes" },
   { id: "timers", label: "Timers", hint: "Reaction chronometers", to: "/timers" },
   { id: "settings", label: "Settings", hint: "Instrument configuration", to: "/settings" },
@@ -64,7 +89,18 @@ export function CommandPalette() {
 
   const run = (c: Command) => {
     setOpen(false);
-    navigate({ to: c.to });
+    if (c.action === "focus-formula") {
+      navigate({ to: c.to });
+      // Delay to allow navigation, then focus the formula input
+      setTimeout(() => {
+        const input = document.querySelector<HTMLInputElement>(
+          'input[aria-label="Chemical formula"]',
+        );
+        input?.focus();
+      }, 100);
+    } else {
+      navigate({ to: c.to });
+    }
   };
 
   return (

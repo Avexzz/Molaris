@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Atom, Beaker, FlaskConical, NotebookPen, Sigma, Timer } from "lucide-react";
 import { ArcanePanel, ModuleBadge, SectionDivider } from "@/components/ArcanePanel";
 import { AssetFrame } from "@/components/AssetFrame";
@@ -21,15 +21,22 @@ export const Route = createFileRoute("/")({
 });
 
 const TOOLS = [
-  { name: "Molar Mass", formula: "g/mol", icon: Beaker, status: "planned" as const },
+  { name: "Molar Mass", formula: "g/mol", icon: Beaker, status: "active" as const },
   { name: "Dilution", formula: "C₁V₁=C₂V₂", icon: FlaskConical, status: "planned" as const },
   { name: "Equations", formula: "coefficient solver", icon: Sigma, status: "planned" as const },
-  { name: "Periodic Table", formula: "118 elements", icon: Atom, status: "planned" as const },
+  { name: "Periodic Table", formula: "118 elements", icon: Atom, status: "active" as const },
   { name: "Lab Notes", formula: "local ledger", icon: NotebookPen, status: "planned" as const },
   { name: "Timers", formula: "reaction clock", icon: Timer, status: "planned" as const },
 ];
 
 function Overview() {
+  const navigate = useNavigate();
+
+  const toolRoutes: Record<string, string> = {
+    "Molar Mass": "/calculators",
+    "Periodic Table": "/periodic-table",
+  };
+
   return (
     <div className="space-y-5">
       <header className="deck-header">
@@ -42,13 +49,14 @@ function Overview() {
             A local workbench for chemical thought.
           </h1>
           <p className="mt-2 max-w-xl text-xs leading-relaxed text-muted-foreground">
-            The first public build establishes the desktop shell, visual language and module
-            architecture. Calculation engines arrive in the next phase.
+            The first working instruments arrive: a molar-mass formula engine with full 118-element
+            periodic data and a complete periodic table browser.
           </p>
         </div>
         <div className="build-plate">
           <span className="text-positive">SHELL ONLINE</span>
-          <span>ENGINES / QUEUED</span>
+          <span className="text-cyan">MOLAR MASS / READY</span>
+          <span className="text-copper">PERIODIC DATA / 118</span>
           <span>NETWORK / DISABLED</span>
         </div>
       </header>
@@ -86,8 +94,13 @@ function Overview() {
 
       <SectionDivider label="INSTRUMENT BAY" />
 
-      <ArcanePanel title="MODULE CASSETTES" hint="interface slots reserved for phase 02">
-        <ToolRack tools={TOOLS} />
+      <ArcanePanel title="MODULE CASSETTES" hint="functional engines and interface slots">
+        <ToolRack
+          tools={TOOLS.map((t) => ({
+            ...t,
+            onClick: toolRoutes[t.name] ? () => navigate({ to: toolRoutes[t.name] }) : undefined,
+          }))}
+        />
       </ArcanePanel>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
@@ -117,12 +130,12 @@ function ReleasePanel() {
           version="0.1"
           title="Interface shell"
           description="Desktop frame, navigation, appearance settings and local architecture."
-          current
         />
         <ReleaseRow
           version="0.2"
-          title="Working instruments"
-          description="Chemistry engines, records, timers and file workflows."
+          title="Molar Mass & periodic data"
+          description="Formula parser, molar-mass engine and full 118-element periodic table."
+          current
         />
         <ReleaseRow
           version="0.3"
