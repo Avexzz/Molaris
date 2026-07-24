@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArcanePanel, ModuleBadge, PageHeader } from "@/components/ArcanePanel";
 import { AssetFrame } from "@/components/AssetFrame";
-import { useState } from "react";
-import { X } from "lucide-react";
+import { useState, useRef, useCallback, useMemo } from "react";
+import { X, Search } from "lucide-react";
+import { ELEMENTS } from "@/data/elements";
+import type { ChemicalElement, ElementCategory } from "@/data/types";
 
 export const Route = createFileRoute("/periodic-table")({
   head: () => ({
@@ -14,73 +16,315 @@ export const Route = createFileRoute("/periodic-table")({
   component: PeriodicTablePage,
 });
 
-type Element = {
-  n: number;
-  s: string;
-  name: string;
-  m: number;
-  cat: "nonmetal" | "noble" | "alkali" | "halogen" | "metal";
+const CAT_STRIPE: Record<ElementCategory, string> = {
+  "alkali-metal": "bg-danger",
+  "alkaline-earth-metal": "bg-highlight",
+  "transition-metal": "bg-muted-foreground/40",
+  "post-transition-metal": "bg-cyan",
+  metalloid: "bg-copper",
+  nonmetal: "bg-positive",
+  halogen: "bg-positive/70",
+  "noble-gas": "bg-accent",
+  lanthanide: "bg-copper-light",
+  actinide: "bg-danger/70",
 };
 
-const SAMPLE: Element[] = [
-  { n: 1, s: "H", name: "Hydrogen", m: 1.008, cat: "nonmetal" },
-  { n: 2, s: "He", name: "Helium", m: 4.003, cat: "noble" },
-  { n: 3, s: "Li", name: "Lithium", m: 6.94, cat: "alkali" },
-  { n: 6, s: "C", name: "Carbon", m: 12.011, cat: "nonmetal" },
-  { n: 7, s: "N", name: "Nitrogen", m: 14.007, cat: "nonmetal" },
-  { n: 8, s: "O", name: "Oxygen", m: 15.999, cat: "nonmetal" },
-  { n: 11, s: "Na", name: "Sodium", m: 22.99, cat: "alkali" },
-  { n: 17, s: "Cl", name: "Chlorine", m: 35.45, cat: "halogen" },
-  { n: 26, s: "Fe", name: "Iron", m: 55.845, cat: "metal" },
-  { n: 29, s: "Cu", name: "Copper", m: 63.546, cat: "metal" },
-  { n: 47, s: "Ag", name: "Silver", m: 107.868, cat: "metal" },
-  { n: 79, s: "Au", name: "Gold", m: 196.967, cat: "metal" },
-];
-
-const CAT_STRIPE: Record<Element["cat"], string> = {
-  nonmetal: "bg-cyan",
-  noble: "bg-highlight",
-  alkali: "bg-danger",
-  halogen: "bg-positive",
-  metal: "bg-muted-foreground/40",
-};
-
-const CAT_TEXT: Record<Element["cat"], string> = {
-  nonmetal: "text-cyan",
-  noble: "text-highlight",
-  alkali: "text-danger",
+const CAT_TEXT: Record<ElementCategory, string> = {
+  "alkali-metal": "text-danger",
+  "alkaline-earth-metal": "text-highlight",
+  "transition-metal": "text-foreground",
+  "post-transition-metal": "text-cyan",
+  metalloid: "text-copper",
+  nonmetal: "text-positive",
   halogen: "text-positive",
-  metal: "text-foreground",
+  "noble-gas": "text-accent",
+  lanthanide: "text-copper-light",
+  actinide: "text-danger",
 };
 
-const CAT_LABELS: Record<Element["cat"], string> = {
+const CAT_LABELS: Record<ElementCategory, string> = {
+  "alkali-metal": "Alkali Metal",
+  "alkaline-earth-metal": "Alkaline Earth",
+  "transition-metal": "Transition Metal",
+  "post-transition-metal": "Post-Transition",
+  metalloid: "Metalloid",
   nonmetal: "Nonmetal",
-  noble: "Noble Gas",
-  alkali: "Alkali Metal",
   halogen: "Halogen",
-  metal: "Transition Metal",
+  "noble-gas": "Noble Gas",
+  lanthanide: "Lanthanide",
+  actinide: "Actinide",
 };
+
+// Grid positions: [row, col] (1-indexed)
+// Main table: rows 1-7, cols 1-18
+// Lanthanides: row 9, cols 3-17
+// Actinides: row 10, cols 3-17
+type GridPos = { row: number; col: number };
+
+const GRID_POSITIONS: Record<number, GridPos> = {
+  1: { row: 1, col: 1 },
+  2: { row: 1, col: 18 },
+  3: { row: 2, col: 1 },
+  4: { row: 2, col: 2 },
+  5: { row: 2, col: 13 },
+  6: { row: 2, col: 14 },
+  7: { row: 2, col: 15 },
+  8: { row: 2, col: 16 },
+  9: { row: 2, col: 17 },
+  10: { row: 2, col: 18 },
+  11: { row: 3, col: 1 },
+  12: { row: 3, col: 2 },
+  13: { row: 3, col: 13 },
+  14: { row: 3, col: 14 },
+  15: { row: 3, col: 15 },
+  16: { row: 3, col: 16 },
+  17: { row: 3, col: 17 },
+  18: { row: 3, col: 18 },
+  19: { row: 4, col: 1 },
+  20: { row: 4, col: 2 },
+  21: { row: 4, col: 3 },
+  22: { row: 4, col: 4 },
+  23: { row: 4, col: 5 },
+  24: { row: 4, col: 6 },
+  25: { row: 4, col: 7 },
+  26: { row: 4, col: 8 },
+  27: { row: 4, col: 9 },
+  28: { row: 4, col: 10 },
+  29: { row: 4, col: 11 },
+  30: { row: 4, col: 12 },
+  31: { row: 4, col: 13 },
+  32: { row: 4, col: 14 },
+  33: { row: 4, col: 15 },
+  34: { row: 4, col: 16 },
+  35: { row: 4, col: 17 },
+  36: { row: 4, col: 18 },
+  37: { row: 5, col: 1 },
+  38: { row: 5, col: 2 },
+  39: { row: 5, col: 3 },
+  40: { row: 5, col: 4 },
+  41: { row: 5, col: 5 },
+  42: { row: 5, col: 6 },
+  43: { row: 5, col: 7 },
+  44: { row: 5, col: 8 },
+  45: { row: 5, col: 9 },
+  46: { row: 5, col: 10 },
+  47: { row: 5, col: 11 },
+  48: { row: 5, col: 12 },
+  49: { row: 5, col: 13 },
+  50: { row: 5, col: 14 },
+  51: { row: 5, col: 15 },
+  52: { row: 5, col: 16 },
+  53: { row: 5, col: 17 },
+  54: { row: 5, col: 18 },
+  55: { row: 6, col: 1 },
+  56: { row: 6, col: 2 },
+  // La-Lu go to lanthanide row
+  72: { row: 6, col: 4 },
+  73: { row: 6, col: 5 },
+  74: { row: 6, col: 6 },
+  75: { row: 6, col: 7 },
+  76: { row: 6, col: 8 },
+  77: { row: 6, col: 9 },
+  78: { row: 6, col: 10 },
+  79: { row: 6, col: 11 },
+  80: { row: 6, col: 12 },
+  81: { row: 6, col: 13 },
+  82: { row: 6, col: 14 },
+  83: { row: 6, col: 15 },
+  84: { row: 6, col: 16 },
+  85: { row: 6, col: 17 },
+  86: { row: 6, col: 18 },
+  87: { row: 7, col: 1 },
+  88: { row: 7, col: 2 },
+  // Ac-Lr go to actinide row
+  104: { row: 7, col: 4 },
+  105: { row: 7, col: 5 },
+  106: { row: 7, col: 6 },
+  107: { row: 7, col: 7 },
+  108: { row: 7, col: 8 },
+  109: { row: 7, col: 9 },
+  110: { row: 7, col: 10 },
+  111: { row: 7, col: 11 },
+  112: { row: 7, col: 12 },
+  113: { row: 7, col: 13 },
+  114: { row: 7, col: 14 },
+  115: { row: 7, col: 15 },
+  116: { row: 7, col: 16 },
+  117: { row: 7, col: 17 },
+  118: { row: 7, col: 18 },
+  // Lanthanides (57-71): row 9, cols 3-17
+  57: { row: 9, col: 3 },
+  58: { row: 9, col: 4 },
+  59: { row: 9, col: 5 },
+  60: { row: 9, col: 6 },
+  61: { row: 9, col: 7 },
+  62: { row: 9, col: 8 },
+  63: { row: 9, col: 9 },
+  64: { row: 9, col: 10 },
+  65: { row: 9, col: 11 },
+  66: { row: 9, col: 12 },
+  67: { row: 9, col: 13 },
+  68: { row: 9, col: 14 },
+  69: { row: 9, col: 15 },
+  70: { row: 9, col: 16 },
+  71: { row: 9, col: 17 },
+  // Actinides (89-103): row 10, cols 3-17
+  89: { row: 10, col: 3 },
+  90: { row: 10, col: 4 },
+  91: { row: 10, col: 5 },
+  92: { row: 10, col: 6 },
+  93: { row: 10, col: 7 },
+  94: { row: 10, col: 8 },
+  95: { row: 10, col: 9 },
+  96: { row: 10, col: 10 },
+  97: { row: 10, col: 11 },
+  98: { row: 10, col: 12 },
+  99: { row: 10, col: 13 },
+  100: { row: 10, col: 14 },
+  101: { row: 10, col: 15 },
+  102: { row: 10, col: 16 },
+  103: { row: 10, col: 17 },
+};
+
+// Group labels for column headers
+const GROUP_LABELS = [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "16",
+  "17",
+  "18",
+];
 
 function PeriodicTablePage() {
   const [q, setQ] = useState("");
-  const [selected, setSelected] = useState<Element | null>(null);
-  const list = SAMPLE.filter(
-    (e) =>
-      e.name.toLowerCase().includes(q.toLowerCase()) || e.s.toLowerCase().includes(q.toLowerCase()),
+  const [selected, setSelected] = useState<ChemicalElement | null>(null);
+  const [focusedIdx, setFocusedIdx] = useState<number>(-1);
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  const filtered = useMemo(() => {
+    if (!q.trim()) return ELEMENTS;
+    const needle = q.toLowerCase();
+    return ELEMENTS.filter(
+      (e) =>
+        e.name.toLowerCase().includes(needle) ||
+        e.symbol.toLowerCase().includes(needle) ||
+        String(e.atomicNumber) === needle,
+    );
+  }, [q]);
+
+  const filteredSet = useMemo(() => new Set(filtered.map((e) => e.atomicNumber)), [filtered]);
+
+  const elementAtPosition = useCallback((row: number, col: number): ChemicalElement | undefined => {
+    return ELEMENTS.find((el) => {
+      const pos = GRID_POSITIONS[el.atomicNumber];
+      return pos && pos.row === row && pos.col === col;
+    });
+  }, []);
+
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent, el: ChemicalElement, idx: number) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        setSelected(el);
+      } else if (e.key === "Escape") {
+        setSelected(null);
+      } else if (
+        e.key === "ArrowRight" ||
+        e.key === "ArrowLeft" ||
+        e.key === "ArrowUp" ||
+        e.key === "ArrowDown"
+      ) {
+        e.preventDefault();
+        const pos = GRID_POSITIONS[el.atomicNumber];
+        if (!pos) return;
+        let nextRow = pos.row;
+        let nextCol = pos.col;
+        if (e.key === "ArrowRight") nextCol++;
+        else if (e.key === "ArrowLeft") nextCol--;
+        else if (e.key === "ArrowUp") nextRow--;
+        else if (e.key === "ArrowDown") nextRow++;
+        const next = elementAtPosition(nextRow, nextCol);
+        if (next) {
+          const nextIdx = ELEMENTS.findIndex((e2) => e2.atomicNumber === next.atomicNumber);
+          setFocusedIdx(nextIdx);
+          const btn = gridRef.current?.querySelector(
+            `[data-z="${next.atomicNumber}"]`,
+          ) as HTMLElement;
+          btn?.focus();
+        }
+      }
+    },
+    [elementAtPosition],
   );
+
+  // Build grid cells: 10 rows x 18 cols
+  const rows = 10;
+  const cols = 18;
+  const gridCells: React.ReactNode[] = [];
+
+  for (let r = 1; r <= rows; r++) {
+    for (let c = 1; c <= cols; c++) {
+      const el = elementAtPosition(r, c);
+      if (el) {
+        const isVisible = filteredSet.has(el.atomicNumber);
+        const isSelected = selected?.atomicNumber === el.atomicNumber;
+        gridCells.push(
+          <button
+            key={el.atomicNumber}
+            data-z={el.atomicNumber}
+            onClick={() => setSelected(el)}
+            onKeyDown={(e) => handleKeyDown(e, el, ELEMENTS.indexOf(el))}
+            tabIndex={isVisible ? 0 : -1}
+            aria-label={`${el.name}, symbol ${el.symbol}, atomic number ${el.atomicNumber}`}
+            className={`group relative border bg-panel-elevated p-1.5 text-left transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-cyan ${
+              isVisible ? "hover:border-copper pixel-corner" : "opacity-20 pointer-events-none"
+            } ${CAT_TEXT[el.category]} ${isSelected ? "border-cyan arcane-glow" : "border-border"}`}
+          >
+            <div className={`absolute left-0 top-0 h-full w-0.5 ${CAT_STRIPE[el.category]}`} />
+            <div className="flex items-baseline justify-between font-mono text-[8px] text-muted-foreground/60">
+              <span>{el.atomicNumber}</span>
+              <span className="text-[7px]">
+                {el.atomicWeight !== null ? el.atomicWeight : `#${el.referenceMassNumber}`}
+              </span>
+            </div>
+            <div className="mt-0.5 font-mono text-sm font-semibold leading-tight">{el.symbol}</div>
+            <div className="mt-0.5 truncate text-[8px] text-muted-foreground/60">{el.name}</div>
+          </button>,
+        );
+      } else {
+        // Empty cell
+        gridCells.push(<div key={`empty-${r}-${c}`} />);
+      }
+    }
+  }
 
   return (
     <>
       <PageHeader
         title="Periodic Table"
-        description="A local reference of the elements. Search by symbol or name."
+        description="All 118 elements. Search by name, symbol, or atomic number."
         actions={
           <div className="relative">
+            <Search className="absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/60" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search element..."
-              className="density-control w-56 border border-border bg-panel-elevated pl-3 pr-8 text-xs text-foreground placeholder:text-muted-foreground/40 focus:border-cyan focus:outline-none"
+              aria-label="Search elements"
+              className="density-control w-56 border border-border bg-panel-elevated pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground/40 focus:border-cyan focus:outline-none"
             />
           </div>
         }
@@ -88,7 +332,7 @@ function PeriodicTablePage() {
 
       {/* Category legend */}
       <div className="mb-3 flex flex-wrap gap-3 font-mono text-[9px] tracking-wider text-muted-foreground/60">
-        {(["nonmetal", "noble", "alkali", "halogen", "metal"] as const).map((cat) => (
+        {(Object.keys(CAT_LABELS) as ElementCategory[]).map((cat) => (
           <div key={cat} className="flex items-center gap-1.5">
             <span className={`inline-block h-2 w-2 ${CAT_STRIPE[cat]}`} />
             <span>{CAT_LABELS[cat]}</span>
@@ -98,39 +342,49 @@ function PeriodicTablePage() {
 
       <div className="grid gap-4 lg:grid-cols-[1fr_280px]">
         {/* Element grid */}
-        <ArcanePanel title="ELEMENTS" hint={`${list.length} shown · full table planned`}>
-          <div className="grid grid-cols-4 gap-1 sm:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
-            {list.map((el) => (
-              <button
-                key={el.n}
-                onClick={() => setSelected(el)}
-                className={`group relative border bg-panel-elevated p-2 text-left transition-colors duration-150 hover:border-copper pixel-corner ${
-                  CAT_TEXT[el.cat]
-                } ${selected?.n === el.n ? "border-cyan arcane-glow" : "border-border"}`}
-              >
-                {/* Category stripe — 2px solid */}
-                <div className={`absolute left-0 top-0 h-full w-0.5 ${CAT_STRIPE[el.cat]}`} />
-
-                <div className="flex items-baseline justify-between font-mono text-[9px] text-muted-foreground/60">
-                  <span>{el.n}</span>
-                  <span>{el.m}</span>
+        <ArcanePanel title="ELEMENTS" hint={`${filtered.length} / 118 shown`}>
+          {/* Group numbers header */}
+          <div className="density-panel">
+            <div className="mb-1 grid grid-cols-[repeat(18,minmax(0,1fr))] gap-px">
+              {GROUP_LABELS.map((g) => (
+                <div key={g} className="text-center font-mono text-[8px] text-muted-foreground/40">
+                  {g}
                 </div>
-                <div className="mt-0.5 font-mono text-lg font-semibold leading-tight">{el.s}</div>
-                <div className="mt-0.5 text-[9px] text-muted-foreground/60">{el.name}</div>
-              </button>
-            ))}
-            {list.length === 0 && (
-              <div className="col-span-full py-8 text-center text-xs text-muted-foreground">
-                No match. Try a different symbol.
+              ))}
+            </div>
+
+            {/* Main table grid */}
+            <div
+              ref={gridRef}
+              role="grid"
+              aria-label="Periodic table"
+              className="grid grid-cols-[repeat(18,minmax(0,1fr))] gap-px"
+            >
+              {gridCells}
+            </div>
+
+            {/* Lanthanide/Actinide separator */}
+            <div className="mt-2 grid grid-cols-[repeat(18,minmax(0,1fr))] gap-px">
+              <div className="col-span-2" />
+              <div className="col-span-2 flex items-center justify-center font-mono text-[7px] text-muted-foreground/40">
+                57-71
               </div>
-            )}
+              <div className="col-span-13" />
+            </div>
+            <div className="grid grid-cols-[repeat(18,minmax(0,1fr))] gap-px">
+              <div className="col-span-2" />
+              <div className="col-span-2 flex items-center justify-center font-mono text-[7px] text-muted-foreground/40">
+                89-103
+              </div>
+              <div className="col-span-13" />
+            </div>
           </div>
         </ArcanePanel>
 
         {/* Detail panel */}
         <ArcanePanel
           title="INSPECTION"
-          hint={selected ? selected.s : "select an element"}
+          hint={selected ? selected.symbol : "select an element"}
           actions={
             selected && (
               <button
@@ -144,18 +398,20 @@ function PeriodicTablePage() {
           }
         >
           {selected ? (
-            <div className="space-y-3">
+            <div className="density-panel space-y-3">
               {/* Specimen frame */}
               <AssetFrame
-                src={`/assets/elements/${selected.s.toLowerCase()}.png`}
+                src={`/assets/elements/${selected.symbol.toLowerCase()}.png`}
                 width={240}
                 height={80}
                 className="mx-auto"
                 fallback={
                   <div className="flex h-20 w-60 items-center justify-center border border-border bg-panel-inner">
                     <div className="text-center">
-                      <div className={`font-mono text-3xl font-bold ${CAT_TEXT[selected.cat]}`}>
-                        {selected.s}
+                      <div
+                        className={`font-mono text-3xl font-bold ${CAT_TEXT[selected.category]}`}
+                      >
+                        {selected.symbol}
                       </div>
                       <div className="font-mono text-[8px] text-muted-foreground/40">
                         SPECIMEN FRAME
@@ -166,12 +422,16 @@ function PeriodicTablePage() {
               />
 
               <div className="flex items-baseline justify-between">
-                <div className={`font-mono text-4xl font-bold ${CAT_TEXT[selected.cat]}`}>
-                  {selected.s}
+                <div className={`font-mono text-4xl font-bold ${CAT_TEXT[selected.category]}`}>
+                  {selected.symbol}
                 </div>
                 <div className="text-right font-mono text-[9px] tracking-widest text-muted-foreground/60">
-                  <div>Z · {selected.n}</div>
-                  <div>{selected.m} u</div>
+                  <div>Z &middot; {selected.atomicNumber}</div>
+                  <div>
+                    {selected.atomicWeight !== null
+                      ? `${selected.atomicWeight} u`
+                      : `#${selected.referenceMassNumber} (ref)`}
+                  </div>
                 </div>
               </div>
 
@@ -181,20 +441,37 @@ function PeriodicTablePage() {
               <div className="border border-border bg-panel-inner p-2.5">
                 <dl className="grid grid-cols-[80px_1fr] gap-y-1 font-mono text-[10px]">
                   <dt className="text-muted-foreground/60">CATEGORY</dt>
-                  <dd className={`capitalize ${CAT_TEXT[selected.cat]}`}>{selected.cat}</dd>
+                  <dd className={`${CAT_TEXT[selected.category]}`}>
+                    {CAT_LABELS[selected.category]}
+                  </dd>
                   <dt className="text-muted-foreground/60">MASS</dt>
-                  <dd className="text-foreground">{selected.m} u</dd>
+                  <dd className="text-foreground">
+                    {selected.atomicWeight !== null ? (
+                      `${selected.atomicWeight} u`
+                    ) : (
+                      <span className="text-highlight">
+                        Reference isotope: {selected.referenceMassNumber} u
+                      </span>
+                    )}
+                  </dd>
+                  <dt className="text-muted-foreground/60">GROUP</dt>
+                  <dd className="text-foreground">{selected.group ?? "N/A"}</dd>
+                  <dt className="text-muted-foreground/60">PERIOD</dt>
+                  <dd className="text-foreground">{selected.period}</dd>
                   <dt className="text-muted-foreground/60">NUMBER</dt>
-                  <dd className="text-foreground">{selected.n}</dd>
+                  <dd className="text-foreground">{selected.atomicNumber}</dd>
                 </dl>
               </div>
 
-              <p className="text-[10px] text-muted-foreground/50">
-                Extended properties arrive with the full periodic table module.
-              </p>
+              {selected.atomicWeight === null && (
+                <p className="text-[10px] text-highlight/80">
+                  This element has no standard atomic weight. The value shown is the mass number of
+                  the most stable known isotope.
+                </p>
+              )}
             </div>
           ) : (
-            <div className="grid min-h-[200px] place-items-center border border-dashed border-border bg-panel-inner/50 text-center">
+            <div className="density-panel grid min-h-[200px] place-items-center border border-dashed border-border bg-panel-inner/50 text-center">
               <div>
                 <svg
                   width="48"
@@ -220,7 +497,6 @@ function PeriodicTablePage() {
                     strokeDasharray="2 2"
                   />
                   <circle cx="24" cy="24" r="3" fill="currentColor" opacity="0.3" />
-                  {/* Electron dots */}
                   <circle cx="42" cy="24" r="1.5" fill="currentColor" opacity="0.4" />
                   <circle cx="6" cy="24" r="1.5" fill="currentColor" opacity="0.4" />
                   <circle cx="24" cy="6" r="1.5" fill="currentColor" opacity="0.4" />

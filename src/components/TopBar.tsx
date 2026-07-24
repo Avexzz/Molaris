@@ -32,7 +32,7 @@ export function TopBar() {
           </span>
           <span className="font-mono text-[9px] tracking-[0.15em] text-copper">ARCANE LAB OS</span>
           <span className="font-mono text-[8px] tracking-wider text-muted-foreground/50">
-            v0.1.0
+            v0.2.0
           </span>
         </div>
       </div>

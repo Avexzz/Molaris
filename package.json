@@ -1,6 +1,6 @@
 {
   "name": "molaris",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Molaris — Arcane Lab OS: an offline desktop assistant for chemistry work",
   "private": true,
   "sideEffects": false,
@@ -14,6 +14,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
+    "test": "vitest run",
     "format": "prettier --write ."
   },
   "dependencies": {
@@ -31,15 +32,15 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
+    "@tanstack/router-plugin": "^1.168.18",
     "@types/node": "^22.16.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "@tanstack/router-plugin": "^1.168.18",
     "@vitejs/plugin-react": "^5.2.0",
     "electron": "^39.2.7",
+    "electron-builder": "^26.0.12",
     "eslint": "^9.32.0",
     "eslint-config-prettier": "^10.1.1",
-    "electron-builder": "^26.0.12",
     "eslint-plugin-prettier": "^5.2.6",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",
@@ -47,6 +48,7 @@
     "prettier": "^3.7.3",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
-    "vite": "^8.0.16"
+    "vite": "^8.0.16",
+    "vitest": "^4.1.10"
   }
 }
