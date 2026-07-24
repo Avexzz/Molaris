@@ -7,7 +7,7 @@
     <img src="https://github.com/Avexzz/Molaris/actions/workflows/quality.yml/badge.svg" alt="Quality checks" />
   </a>
   &nbsp;
-  <code>v0.3.1</code>
+  <code>v0.4.0</code>
   &nbsp;
   <code>LOCAL FIRST</code>
   &nbsp;
@@ -22,20 +22,27 @@
   <img src="./docs/pixel-divider.svg" width="78%" alt="" />
 </p>
 
-## Equation engine with a stronger visual identity
+## Stoichiometry, now measured instead of mocked
 
-`0.3.1` combines the deterministic equation balancer introduced in `0.3.0`
-with the new pixel-alchemy laboratory identity. The engine uses exact BigInt
-linear algebra to find the smallest positive integer coefficients for valid
-neutral molecular equations.
+`0.4.0` adds a real stoichiometry bench on top of the molar-mass and equation
+engines. It accepts one or more measured reagent feeds, finds the limiting
+reagent, reports excess material, calculates theoretical recovery and can
+compare it with an actual yield.
+
+<p align="center">
+  <img src="./docs/transmutation-apparatus.png" width="240" alt="Original Molaris pixel-art transmutation apparatus" />
+</p>
 
 | Available now                          | Queued for the next phase        |
 | -------------------------------------- | -------------------------------- |
-| Molar-mass formula calculator          | Dilution and stoichiometry       |
+| Molar-mass formula calculator          | Dilution calculator              |
 | Complete 118-element periodic table    | Ideal gas calculator             |
 | Chemical equation balancer             | Redox balancing (half-reactions) |
+| Stoichiometry and limiting reagents    | Extended ionic reactions         |
+| Theoretical and percent yield          | Measurement uncertainty          |
 | Element search and keyboard navigation | Stable notes and reaction timers |
-| Calculation history (local)            | Animated pixel specimen set      |
+| Versioned local calculation history    |                                  |
+| Original four-frame pixel apparatus    |                                  |
 | Vite client-side application           |                                  |
 | Frameless Electron window              |                                  |
 | Density and reduced-motion preferences |                                  |
@@ -43,9 +50,9 @@ neutral molecular equations.
 
 ## Interface DNA
 
-Molaris pairs a dark laboratory instrument interface with small pixel-art
-details. Graphite panels, bone-white type, copper controls and cyan status
-lights keep it technical without making it cold.
+Molaris pairs a dark laboratory instrument interface with original pixel-art
+specimens. Graphite panels, bone-white type, copper controls and cyan status
+lights keep it technical without turning it into a generic dashboard.
 
 The repository does not ship remote fonts, analytics, accounts, cloud sync or
 simulated chemical answers.
@@ -78,7 +85,8 @@ npm run test
 npm run build
 ```
 
-Every push and pull request runs the same checks through GitHub Actions.
+The current suite contains 99 deterministic tests. Every push and pull request
+runs the same checks through GitHub Actions.
 
 ## Package for Windows
 
@@ -95,7 +103,7 @@ runner.
 
 ```text
 electron/          main process and isolated preload bridge
-public/            local static assets
+public/            local static assets and the four-frame apparatus sprite
 src/components/    application shell and visual primitives
 src/data/          periodic table dataset (118 elements)
 src/lib/           local state, preferences, desktop bridge and chemistry engine

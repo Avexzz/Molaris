@@ -2,6 +2,21 @@
 
 All notable public changes to Molaris are recorded here.
 
+## 0.4.0 — Stoichiometry Bench
+
+- Added a pure TypeScript stoichiometry engine built on the existing balancer and molar-mass engine.
+- Added mol, mmol, g and kg measurement conversions without rounding intermediate values.
+- Added multi-reagent limiting analysis, co-limiting detection and excess material calculations.
+- Added theoretical recovery, actual yield and percent-yield calculations.
+- Added explicit assumptions when unmeasured reactants are treated as excess.
+- Added validation for invalid, duplicate, non-reagent and non-finite measurements.
+- Added a responsive reagent bench, target channel, calculation ledger and reusable local history.
+- Added a real Overview record count backed by versioned local state.
+- Added an original transparent four-frame pixel-art transmutation apparatus.
+- Added low-frame sprite animation that fully respects Reduce Motion.
+- Expanded the deterministic automated suite to 99 tests.
+- Updated version to 0.4.0.
+
 ## 0.3.1 — Visual Identity Pass
 
 - Established the "pixel alchemy laboratory" visual identity.

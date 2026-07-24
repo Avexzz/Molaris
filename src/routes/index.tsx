@@ -1,12 +1,12 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { Atom, Beaker, FlaskConical, NotebookPen, Sigma, Timer } from "lucide-react";
 import { ArcanePanel, ModuleBadge, SectionDivider } from "@/components/ArcanePanel";
-import { AssetFrame } from "@/components/AssetFrame";
 import { ModuleStack } from "@/components/ModuleStack";
 import { ReactionCore } from "@/components/ReactionCore";
 import { ToolRack } from "@/components/ToolRack";
-import { TransmutationDetail } from "@/components/TransmutationDetail";
 import { StatusLamp } from "@/components/StatusLamp";
+import { TransmutationApparatus } from "@/components/pixel/PixelAssets";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,6 +23,7 @@ export const Route = createFileRoute("/")({
 
 const TOOLS = [
   { name: "Molar Mass", formula: "g/mol", icon: Beaker, status: "active" as const },
+  { name: "Stoichiometry", formula: "ξ = min(nᵢ/νᵢ)", icon: Sigma, status: "active" as const },
   { name: "Dilution", formula: "C₁V₁=C₂V₂", icon: FlaskConical, status: "planned" as const },
   { name: "Equations", formula: "coefficient solver", icon: Sigma, status: "active" as const },
   { name: "Periodic Table", formula: "118 elements", icon: Atom, status: "active" as const },
@@ -32,11 +33,32 @@ const TOOLS = [
 
 function Overview() {
   const navigate = useNavigate();
+  const [stoichiometryRecords, setStoichiometryRecords] = useState(readStoichiometryCount);
+
+  useEffect(() => {
+    const update = () => setStoichiometryRecords(readStoichiometryCount());
+    window.addEventListener("storage", update);
+    window.addEventListener("molaris:stoichiometry-updated", update);
+    return () => {
+      window.removeEventListener("storage", update);
+      window.removeEventListener("molaris:stoichiometry-updated", update);
+    };
+  }, []);
 
   const toolRoutes: Record<string, string> = {
     "Molar Mass": "/calculators",
+    Stoichiometry: "/calculators",
     "Periodic Table": "/periodic-table",
     Equations: "/equations",
+  };
+
+  const openTool = (name: string) => {
+    const route = toolRoutes[name];
+    if (!route) return;
+    navigate({ to: route });
+    if (name === "Stoichiometry") {
+      setTimeout(() => window.dispatchEvent(new Event("molaris:open-stoichiometry")), 100);
+    }
   };
 
   return (
@@ -46,19 +68,20 @@ function Overview() {
         <div>
           <div className="mb-2 flex items-center gap-2 font-mono text-[8px] tracking-[0.32em] text-copper/80">
             <span className="h-1.5 w-1.5 bg-copper" />
-            MOLARIS / BUILD 021
+            MOLARIS / BUILD 040
           </div>
           <h1 className="max-w-2xl text-2xl font-semibold tracking-[-0.03em] text-foreground">
             A local workbench for chemical thought.
           </h1>
           <p className="mt-2 max-w-xl text-xs leading-relaxed text-muted-foreground">
-            Three working instruments: a molar-mass formula engine, a full 118-element periodic
-            table, and a chemical equation balancer with exact linear algebra.
+            Four working instruments: molar mass, balanced equations, stoichiometric yield and a
+            complete 118-element periodic reference.
           </p>
         </div>
         <div className="build-plate">
           <span className="text-positive">SHELL ONLINE</span>
           <span className="text-cyan">MOLAR MASS / READY</span>
+          <span className="text-cyan">STOICHIOMETRY / READY</span>
           <span className="text-cyan">EQUATIONS / READY</span>
           <span className="text-copper">PERIODIC DATA / 118</span>
           <span className="text-muted-foreground/40">NETWORK / DISABLED</span>
@@ -80,9 +103,7 @@ function Overview() {
             <ToolRack
               tools={TOOLS.map((t) => ({
                 ...t,
-                onClick: toolRoutes[t.name]
-                  ? () => navigate({ to: toolRoutes[t.name] })
-                  : undefined,
+                onClick: toolRoutes[t.name] ? () => openTool(t.name) : undefined,
               }))}
             />
           </ArcanePanel>
@@ -93,23 +114,21 @@ function Overview() {
           <ArcanePanel title="REACTION CORE" hint="idle" variant="screen" serial="RC-001">
             <div className="reaction-core-frame relative grid min-h-[300px] place-items-center overflow-hidden">
               <div className="absolute inset-0 tech-grid opacity-40" />
-              <AssetFrame
-                src="/assets/transmutation-loop.gif"
-                width={240}
-                height={240}
-                pixelated
-                decorative
-                fallback={<ReactionCore size={240} />}
-              />
-              <TransmutationDetail size={72} className="absolute bottom-3 right-3" />
+              <div className="absolute opacity-20">
+                <ReactionCore size={250} />
+              </div>
+              <TransmutationApparatus size={220} className="relative z-10" />
               <div className="absolute bottom-2 left-2 font-mono text-[7px] tracking-[0.22em] text-muted-foreground/40">
-                CORE / STANDBY
+                SPECIMEN AP-04 / STANDBY
               </div>
             </div>
             <div className="mt-2 grid grid-cols-3 gap-1">
               <StatusCell label="RUNTIME" value="LOCAL" tone="positive" />
-              <StatusCell label="STATE" value="IDLE" />
-              <StatusCell label="BUILD" value="0.3.1" />
+              <StatusCell
+                label="STOICH LOG"
+                value={String(stoichiometryRecords).padStart(2, "0")}
+              />
+              <StatusCell label="BUILD" value="0.4.0" />
             </div>
           </ArcanePanel>
 
@@ -118,6 +137,7 @@ function Overview() {
             <div className="space-y-2">
               <SystemRow label="ENGINE" status="ready" value="MOLAR MASS" />
               <SystemRow label="ENGINE" status="ready" value="EQUATIONS" />
+              <SystemRow label="ENGINE" status="ready" value="STOICHIOMETRY" />
               <SystemRow label="ENGINE" status="ready" value="PERIODIC TABLE" />
               <SystemRow label="ENGINE" status="planned" value="DILUTION" />
               <SystemRow label="ENGINE" status="planned" value="IDEAL GAS" />
@@ -193,11 +213,28 @@ function ReleasePanel() {
           version="0.3.1"
           title="Visual identity"
           description="Pixel alchemy laboratory aesthetic, instrument panels and cohesive design system."
+        />
+        <ReleaseRow
+          version="0.4.0"
+          title="Stoichiometry bench"
+          description="Measured reagent feeds, limiting analysis, excess, yield and an original four-frame apparatus."
           current
         />
       </div>
     </ArcanePanel>
   );
+}
+
+function readStoichiometryCount() {
+  if (typeof window === "undefined") return 0;
+  try {
+    const parsed = JSON.parse(localStorage.getItem("molaris.stoichiometry.v1") ?? "{}") as {
+      history?: unknown[];
+    };
+    return Array.isArray(parsed.history) ? parsed.history.length : 0;
+  } catch {
+    return 0;
+  }
 }
 
 function ReleaseRow({

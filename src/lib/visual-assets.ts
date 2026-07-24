@@ -1,4 +1,4 @@
-// Typed manifest for future raster/vector assets.
+// Typed manifest for local raster/vector assets.
 // All paths are relative to the public/ directory and work with both
 // Vite dev server and Electron file:// loading.
 // Assets are optional — every consumer must handle absence gracefully.
@@ -6,6 +6,7 @@
 export type AssetId =
   | "bootLogo"
   | "transmutationLoop"
+  | "transmutationApparatus"
   | "emptyEquation"
   | "emptyNotes"
   | "emptyTimers"
@@ -32,6 +33,12 @@ const MANIFEST: AssetEntry[] = [
     path: "/assets/transmutation-loop.gif",
     label: "Transmutation loop",
     available: false,
+  },
+  {
+    id: "transmutationApparatus",
+    path: "/assets/pixel/transmutation-apparatus-sprite.png",
+    label: "Four-frame transmutation apparatus",
+    available: true,
   },
   {
     id: "emptyEquation",

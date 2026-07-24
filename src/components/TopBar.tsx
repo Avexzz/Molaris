@@ -21,7 +21,7 @@ export function TopBar() {
             MOLARIS
           </span>
           <span className="h-3 w-px bg-border" />
-          <span className="font-mono text-[8px] tracking-[0.12em] text-copper/70">v0.3.1</span>
+          <span className="font-mono text-[8px] tracking-[0.12em] text-copper/70">v0.4.0</span>
         </div>
       </div>
 

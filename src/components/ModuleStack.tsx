@@ -8,6 +8,7 @@ const MODULES = [
     instrument: "Molar mass engine",
     note: "Formula parsing and compound inspection.",
     accent: "cyan",
+    status: "READY",
   },
   {
     code: "EQN / 02",
@@ -15,13 +16,23 @@ const MODULES = [
     instrument: "Reaction balancer",
     note: "Coefficient solving with a visible audit trail.",
     accent: "copper",
+    status: "READY",
   },
   {
-    code: "REC / 03",
+    code: "STO / 03",
+    title: "Stoichiometry",
+    instrument: "Yield workbench",
+    note: "Measured feeds, limiting reagent and recovery.",
+    accent: "cyan",
+    status: "READY",
+  },
+  {
+    code: "REC / 04",
     title: "Records",
     instrument: "Laboratory ledger",
     note: "Local notes, timers and exportable sessions.",
     accent: "green",
+    status: "LOCAL",
   },
 ] as const;
 
@@ -33,7 +44,7 @@ export function ModuleStack() {
     <section>
       <div className="mb-3 flex items-end justify-between">
         <div>
-          <div className="font-mono text-[8px] tracking-[0.24em] text-copper">PHASE 02</div>
+          <div className="font-mono text-[8px] tracking-[0.24em] text-copper">PHASE 04</div>
           <h2 className="mt-1 text-sm font-semibold text-foreground">Instrument queue</h2>
         </div>
         <button
@@ -66,8 +77,8 @@ export function ModuleStack() {
               <span className="font-mono text-[8px] tracking-[0.22em] text-muted-foreground">
                 {module.code}
               </span>
-              <span className="border border-highlight/30 px-1.5 py-0.5 font-mono text-[7px] tracking-[0.16em] text-highlight">
-                QUEUED
+              <span className="border border-positive/30 px-1.5 py-0.5 font-mono text-[7px] tracking-[0.16em] text-positive">
+                {module.status}
               </span>
             </div>
             <div className="mt-8">
@@ -81,7 +92,7 @@ export function ModuleStack() {
             </div>
             <div className="mt-6 flex items-center justify-between border-t border-border pt-2">
               <span className="font-mono text-[8px] tracking-widest text-muted-foreground/60">
-                ENGINE DISCONNECTED
+                ENGINE REGISTERED
               </span>
               <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground/40" />
             </div>

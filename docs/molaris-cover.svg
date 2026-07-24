@@ -140,7 +140,7 @@
     <text x="572" y="297" fill="#c8d2e9">OFFLINE</text>
     <rect x="670" y="278" width="112" height="28" fill="#18243a" stroke="#33415d" stroke-width="2" />
     <rect x="682" y="289" width="7" height="7" fill="#d6a65c" />
-    <text x="698" y="297" fill="#c8d2e9">v0.1.0</text>
+    <text x="698" y="297" fill="#c8d2e9">v0.4.0</text>
   </g>
 
   <!-- Right: computer with a tiny molecule -->
@@ -190,6 +190,6 @@
   >
     <text x="44" y="382">LAB / 00:42</text>
     <text x="516" y="382">NO CLOUDS, JUST CHEMISTRY</text>
-    <text x="1060" y="382">BUILD 001</text>
+    <text x="1060" y="382">BUILD 040</text>
   </g>
 </svg>
