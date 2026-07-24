@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/molaris-cover.svg" width="100%" alt="Molaris — Arcane Lab OS" />
+  <img src="./docs/molaris-cover.svg" width="100%" alt="Molaris — a tiny pixel laboratory" />
 </p>
 
 <p align="center">
@@ -15,11 +15,12 @@
 </p>
 
 <p align="center">
-  A local desktop workbench for chemistry, designed like a restrained
-  retrofuturist laboratory instrument.
+  A tiny offline chemistry workbench built like a cozy midnight laboratory.
 </p>
 
----
+<p align="center">
+  <img src="./docs/pixel-divider.svg" width="78%" alt="" />
+</p>
 
 ## Foundation release
 
@@ -27,19 +28,19 @@
 visual language and module architecture without presenting unfinished chemistry
 engines as working tools.
 
-| Available now | Queued for the next phase |
-| --- | --- |
-| Vite client-side application | Molar-mass and formula parser |
-| Frameless Electron window | Equation balancing |
-| Local navigation and command palette | Stoichiometry and dilution |
+| Available now                          | Queued for the next phase        |
+| -------------------------------------- | -------------------------------- |
+| Vite client-side application           | Molar-mass and formula parser    |
+| Frameless Electron window              | Equation balancing               |
+| Local navigation and command palette   | Stoichiometry and dilution       |
 | Density and reduced-motion preferences | Stable notes and reaction timers |
-| Offline architecture and local state | Original pixel-art asset set |
+| Offline architecture and local state   | Original pixel-art asset set     |
 
 ## Interface DNA
 
-Molaris uses graphite instrument panels, bone-white type, copper controls and
-cyan status light. The visual system is intentionally compact: sharp edges,
-technical labels, subtle scanlines and low-cost CSS motion.
+Molaris pairs a dark laboratory instrument interface with small pixel-art
+details. Graphite panels, bone-white type, copper controls and cyan status
+lights keep it technical without making it cold.
 
 The repository does not ship remote fonts, analytics, accounts, cloud sync or
 simulated chemical answers.
@@ -108,3 +109,7 @@ database, telemetry or required network connection.
 ## Release notes
 
 See [CHANGELOG.md](./CHANGELOG.md) for the public build history.
+
+<p align="center">
+  <img src="./docs/pixel-divider.svg" width="78%" alt="" />
+</p>
