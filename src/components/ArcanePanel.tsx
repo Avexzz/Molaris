@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useTranslation } from "@/lib/i18n";
 
 type PanelVariant =
   | "standard"
@@ -136,6 +137,7 @@ export function PageHeader({
   description: string;
   actions?: ReactNode;
 }) {
+  const { t } = useTranslation();
   return (
     <header
       className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-border"
@@ -144,7 +146,7 @@ export function PageHeader({
       <div>
         <div className="mb-1 flex items-center gap-2 font-mono text-[10px] tracking-[0.3em] text-copper/70">
           <span className="inline-block h-1 w-1 bg-copper" />
-          MOLARIS · MODULE
+          {t((d) => d.app.moduleEyebrow)}
         </div>
         <h1 className="text-xl font-semibold tracking-tight text-foreground">{title}</h1>
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{description}</p>

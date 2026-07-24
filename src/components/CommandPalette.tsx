@@ -1,64 +1,51 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Search, CornerDownLeft } from "lucide-react";
+import { useTranslation, type Dictionary } from "@/lib/i18n";
 
 type Command = {
   id: string;
-  label: string;
-  hint: string;
+  copy: (d: Dictionary) => { label: string; hint: string };
   to: string;
   action?: "navigate" | "focus-formula" | "focus-equation" | "open-stoichiometry";
 };
 
 const COMMANDS: Command[] = [
-  { id: "overview", label: "Overview", hint: "Lab deck and quick actions", to: "/" },
+  { id: "overview", copy: (d) => d.commandPalette.commands.overview, to: "/" },
   {
     id: "molar-mass",
-    label: "Molar Mass",
-    hint: "Calculate molar mass from a formula",
+    copy: (d) => d.commandPalette.commands.molarMass,
     to: "/calculators",
     action: "navigate",
   },
   {
     id: "stoichiometry",
-    label: "Stoichiometry Bench",
-    hint: "Limiting reagent, excess and yield",
+    copy: (d) => d.commandPalette.commands.stoichiometry,
     to: "/calculators",
     action: "open-stoichiometry",
   },
-  {
-    id: "calc",
-    label: "Calculators",
-    hint: "Molar mass, stoichiometry and planned instruments",
-    to: "/calculators",
-  },
+  { id: "calc", copy: (d) => d.commandPalette.commands.calculators, to: "/calculators" },
   {
     id: "new-formula",
-    label: "New Formula",
-    hint: "Start a new molar mass calculation",
+    copy: (d) => d.commandPalette.commands.newFormula,
     to: "/calculators",
     action: "focus-formula",
   },
-  { id: "eq", label: "Equations", hint: "Balance chemical equations", to: "/equations" },
+  { id: "eq", copy: (d) => d.commandPalette.commands.equations, to: "/equations" },
   {
     id: "new-equation",
-    label: "New Equation",
-    hint: "Start a new equation balance",
+    copy: (d) => d.commandPalette.commands.newEquation,
     to: "/equations",
     action: "focus-equation",
   },
-  {
-    id: "pt",
-    label: "Periodic Table",
-    hint: "Browse all 118 elements",
-    to: "/periodic-table",
-  },
-  { id: "notes", label: "Lab Notes", hint: "Research archive", to: "/lab-notes" },
-  { id: "timers", label: "Timers", hint: "Reaction chronometers", to: "/timers" },
-  { id: "settings", label: "Settings", hint: "Instrument configuration", to: "/settings" },
+  { id: "pt", copy: (d) => d.commandPalette.commands.periodicTable, to: "/periodic-table" },
+  { id: "notes", copy: (d) => d.commandPalette.commands.labNotes, to: "/lab-notes" },
+  { id: "timers", copy: (d) => d.commandPalette.commands.timers, to: "/timers" },
+  { id: "settings", copy: (d) => d.commandPalette.commands.settings, to: "/settings" },
 ];
 
 export function CommandPalette() {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [idx, setIdx] = useState(0);
@@ -91,23 +78,25 @@ export function CommandPalette() {
     }
   }, [open]);
 
+  const entries = useMemo(() => COMMANDS.map((c) => ({ ...c, ...t(c.copy) })), [t]);
+
   const results = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    if (!needle) return COMMANDS;
-    return COMMANDS.filter(
+    if (!needle) return entries;
+    return entries.filter(
       (c) => c.label.toLowerCase().includes(needle) || c.hint.toLowerCase().includes(needle),
     );
-  }, [q]);
+  }, [q, entries]);
 
   if (!open) return null;
 
-  const run = (c: Command) => {
+  const run = (c: (typeof entries)[number]) => {
     setOpen(false);
     if (c.action === "focus-formula") {
       navigate({ to: c.to });
       setTimeout(() => {
         const input = document.querySelector<HTMLInputElement>(
-          'input[aria-label="Chemical formula"]',
+          'input[data-command-target="formula"]',
         );
         input?.focus();
       }, 100);
@@ -115,7 +104,7 @@ export function CommandPalette() {
       navigate({ to: c.to });
       setTimeout(() => {
         const input = document.querySelector<HTMLInputElement>(
-          'input[aria-label="Chemical equation"]',
+          'input[data-command-target="equation"]',
         );
         input?.focus();
       }, 100);
@@ -135,7 +124,7 @@ export function CommandPalette() {
       className="fixed inset-0 z-50 flex items-start justify-center bg-background/80 pt-[15vh]"
       onClick={() => setOpen(false)}
       role="dialog"
-      aria-label="Command palette"
+      aria-label={t((d) => d.commandPalette.ariaLabel)}
     >
       <div
         className="w-full max-w-lg overflow-hidden border border-border bg-panel shadow-2xl"
@@ -165,7 +154,7 @@ export function CommandPalette() {
                 if (results[idx]) run(results[idx]);
               }
             }}
-            placeholder="Jump to module..."
+            placeholder={t((d) => d.commandPalette.placeholder)}
             className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
           />
           <kbd className="font-mono text-[10px] text-muted-foreground">ESC</kbd>
@@ -173,7 +162,9 @@ export function CommandPalette() {
 
         <ul className="max-h-80 overflow-y-auto py-1">
           {results.length === 0 && (
-            <li className="px-3 py-6 text-center text-xs text-muted-foreground">No matches.</li>
+            <li className="px-3 py-6 text-center text-xs text-muted-foreground">
+              {t((d) => d.commandPalette.noMatches)}
+            </li>
           )}
           {results.map((c, i) => (
             <li key={c.id}>
@@ -198,7 +189,7 @@ export function CommandPalette() {
         </ul>
 
         <footer className="flex items-center justify-between border-t border-border px-3 py-1.5 font-mono text-[9px] text-muted-foreground/60">
-          <span>UP/DOWN navigate · ENTER open</span>
+          <span>{t((d) => d.commandPalette.footerHint)}</span>
           <span>CTRL+K</span>
         </footer>
       </div>

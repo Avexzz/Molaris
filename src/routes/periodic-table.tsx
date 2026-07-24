@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArcanePanel, ModuleBadge, PageHeader } from "@/components/ArcanePanel";
+import { ArcanePanel, PageHeader } from "@/components/ArcanePanel";
 import { AssetFrame } from "@/components/AssetFrame";
 import { useState, useRef, useCallback, useMemo } from "react";
 import { X, Search } from "lucide-react";
 import { ELEMENTS } from "@/data/elements";
 import type { ChemicalElement, ElementCategory } from "@/data/types";
+import { useTranslation } from "@/lib/i18n";
 
 export const Route = createFileRoute("/periodic-table")({
   head: () => ({
@@ -40,19 +41,6 @@ const CAT_TEXT: Record<ElementCategory, string> = {
   "noble-gas": "text-accent",
   lanthanide: "text-copper-light",
   actinide: "text-danger",
-};
-
-const CAT_LABELS: Record<ElementCategory, string> = {
-  "alkali-metal": "Alkali Metal",
-  "alkaline-earth-metal": "Alkaline Earth",
-  "transition-metal": "Transition Metal",
-  "post-transition-metal": "Post-Transition",
-  metalloid: "Metalloid",
-  nonmetal: "Nonmetal",
-  halogen: "Halogen",
-  "noble-gas": "Noble Gas",
-  lanthanide: "Lanthanide",
-  actinide: "Actinide",
 };
 
 // Grid positions: [row, col] (1-indexed)
@@ -209,6 +197,8 @@ const GROUP_LABELS = [
 ];
 
 function PeriodicTablePage() {
+  const { t } = useTranslation();
+  const catLabels = t((d) => d.periodicTable.categories);
   const [q, setQ] = useState("");
   const [selected, setSelected] = useState<ChemicalElement | null>(null);
   const [focusedIdx, setFocusedIdx] = useState<number>(-1);
@@ -314,16 +304,16 @@ function PeriodicTablePage() {
   return (
     <>
       <PageHeader
-        title="Periodic Table"
-        description="All 118 elements. Search by name, symbol, or atomic number."
+        title={t((d) => d.periodicTable.pageTitle)}
+        description={t((d) => d.periodicTable.pageDescription)}
         actions={
           <div className="relative">
             <Search className="absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/60" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Search element..."
-              aria-label="Search elements"
+              placeholder={t((d) => d.periodicTable.searchPlaceholder)}
+              aria-label={t((d) => d.periodicTable.searchAriaLabel)}
               className="density-control w-56 border border-border bg-panel-elevated pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground/40 focus:border-cyan focus:outline-none"
             />
           </div>
@@ -332,17 +322,20 @@ function PeriodicTablePage() {
 
       {/* Category legend */}
       <div className="mb-3 flex flex-wrap gap-3 font-mono text-[9px] tracking-wider text-muted-foreground/60">
-        {(Object.keys(CAT_LABELS) as ElementCategory[]).map((cat) => (
+        {(Object.keys(catLabels) as ElementCategory[]).map((cat) => (
           <div key={cat} className="flex items-center gap-1.5">
             <span className={`inline-block h-2 w-2 ${CAT_STRIPE[cat]}`} />
-            <span>{CAT_LABELS[cat]}</span>
+            <span>{catLabels[cat]}</span>
           </div>
         ))}
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_280px]">
         {/* Element grid */}
-        <ArcanePanel title="ELEMENTS" hint={`${filtered.length} / 118 shown`}>
+        <ArcanePanel
+          title={t((d) => d.periodicTable.elements)}
+          hint={t((d) => d.periodicTable.shownOf(filtered.length))}
+        >
           {/* Group numbers header */}
           <div className="density-panel">
             <div className="mb-1 grid grid-cols-[repeat(18,minmax(0,1fr))] gap-px">
@@ -357,7 +350,7 @@ function PeriodicTablePage() {
             <div
               ref={gridRef}
               role="grid"
-              aria-label="Periodic table"
+              aria-label={t((d) => d.periodicTable.pageTitle)}
               className="grid grid-cols-[repeat(18,minmax(0,1fr))] gap-px"
             >
               {gridCells}
@@ -383,13 +376,13 @@ function PeriodicTablePage() {
 
         {/* Detail panel */}
         <ArcanePanel
-          title="INSPECTION"
-          hint={selected ? selected.symbol : "select an element"}
+          title={t((d) => d.periodicTable.inspection)}
+          hint={selected ? selected.symbol : t((d) => d.periodicTable.selectAnElement)}
           actions={
             selected && (
               <button
                 onClick={() => setSelected(null)}
-                aria-label="Close detail"
+                aria-label={t((d) => d.periodicTable.closeDetail)}
                 className="text-muted-foreground hover:text-foreground"
               >
                 <X className="h-3.5 w-3.5" />
@@ -414,7 +407,7 @@ function PeriodicTablePage() {
                         {selected.symbol}
                       </div>
                       <div className="font-mono text-[8px] text-muted-foreground/40">
-                        SPECIMEN FRAME
+                        {t((d) => d.periodicTable.specimenFrame)}
                       </div>
                     </div>
                   </div>
@@ -440,33 +433,36 @@ function PeriodicTablePage() {
               {/* Info grid */}
               <div className="border border-border bg-panel-inner p-2.5">
                 <dl className="grid grid-cols-[80px_1fr] gap-y-1 font-mono text-[10px]">
-                  <dt className="text-muted-foreground/60">CATEGORY</dt>
+                  <dt className="text-muted-foreground/60">{t((d) => d.periodicTable.category)}</dt>
                   <dd className={`${CAT_TEXT[selected.category]}`}>
-                    {CAT_LABELS[selected.category]}
+                    {catLabels[selected.category]}
                   </dd>
-                  <dt className="text-muted-foreground/60">MASS</dt>
+                  <dt className="text-muted-foreground/60">{t((d) => d.periodicTable.mass)}</dt>
                   <dd className="text-foreground">
                     {selected.atomicWeight !== null ? (
                       `${selected.atomicWeight} u`
                     ) : (
                       <span className="text-highlight">
-                        Reference isotope: {selected.referenceMassNumber} u
+                        {t((d) =>
+                          d.periodicTable.referenceIsotope(selected.referenceMassNumber ?? 0),
+                        )}
                       </span>
                     )}
                   </dd>
-                  <dt className="text-muted-foreground/60">GROUP</dt>
-                  <dd className="text-foreground">{selected.group ?? "N/A"}</dd>
-                  <dt className="text-muted-foreground/60">PERIOD</dt>
+                  <dt className="text-muted-foreground/60">{t((d) => d.periodicTable.group)}</dt>
+                  <dd className="text-foreground">
+                    {selected.group ?? t((d) => d.periodicTable.notAvailable)}
+                  </dd>
+                  <dt className="text-muted-foreground/60">{t((d) => d.periodicTable.period)}</dt>
                   <dd className="text-foreground">{selected.period}</dd>
-                  <dt className="text-muted-foreground/60">NUMBER</dt>
+                  <dt className="text-muted-foreground/60">{t((d) => d.periodicTable.number)}</dt>
                   <dd className="text-foreground">{selected.atomicNumber}</dd>
                 </dl>
               </div>
 
               {selected.atomicWeight === null && (
                 <p className="text-[10px] text-highlight/80">
-                  This element has no standard atomic weight. The value shown is the mass number of
-                  the most stable known isotope.
+                  {t((d) => d.periodicTable.noStandardWeight)}
                 </p>
               )}
             </div>
@@ -502,7 +498,9 @@ function PeriodicTablePage() {
                   <circle cx="24" cy="6" r="1.5" fill="currentColor" opacity="0.4" />
                   <circle cx="24" cy="42" r="1.5" fill="currentColor" opacity="0.4" />
                 </svg>
-                <p className="text-xs text-muted-foreground">Click any element to inspect.</p>
+                <p className="text-xs text-muted-foreground">
+                  {t((d) => d.periodicTable.clickToInspect)}
+                </p>
               </div>
             </div>
           )}

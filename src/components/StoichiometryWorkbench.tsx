@@ -17,6 +17,7 @@ import {
   type StoichiometryResult,
   type Unit,
 } from "@/lib/chemistry/stoichiometry";
+import { useTranslation } from "@/lib/i18n";
 
 type ReagentDraft = {
   id: string;
@@ -59,14 +60,12 @@ const EMPTY_DRAFT: WorkbenchDraft = {
   actualYield: "",
 };
 
-const EXAMPLES: Array<{
-  name: string;
+const EXAMPLE_DATA: Array<{
   equation: string;
   reagents: Array<Omit<ReagentDraft, "id">>;
   targetFormula: string;
 }> = [
   {
-    name: "Water synthesis",
     equation: "2H2 + O2 -> 2H2O",
     reagents: [
       { formula: "H2", amount: "2", unit: "mol" },
@@ -75,7 +74,6 @@ const EXAMPLES: Array<{
     targetFormula: "H2O",
   },
   {
-    name: "Ammonia synthesis",
     equation: "N2 + 3H2 -> 2NH3",
     reagents: [
       { formula: "N2", amount: "1", unit: "mol" },
@@ -84,7 +82,6 @@ const EXAMPLES: Array<{
     targetFormula: "NH3",
   },
   {
-    name: "Carbonate decomposition",
     equation: "CaCO3 -> CaO + CO2",
     reagents: [{ formula: "CaCO3", amount: "100", unit: "g" }],
     targetFormula: "CO2",
@@ -129,6 +126,11 @@ function formatNumber(value: number, digits = 6) {
 }
 
 export function StoichiometryWorkbench() {
+  const { t } = useTranslation();
+  const EXAMPLES = t((d) => d.stoichiometry.examples).map((copy, i) => ({
+    ...copy,
+    ...EXAMPLE_DATA[i],
+  }));
   const initial = useMemo(readStoredWorkbench, []);
   const [draft, setDraft] = useState<WorkbenchDraft>(initial.draft);
   const [history, setHistory] = useState<HistoryItem[]>(initial.history);
@@ -239,11 +241,11 @@ export function StoichiometryWorkbench() {
 
   function calculate() {
     if (!balanced) {
-      setError(balanceError ?? "Enter a valid reaction before calculating.");
+      setError(balanceError ?? t((d) => d.stoichiometry.errors.invalidReaction));
       return;
     }
     if (draft.reagents.length === 0) {
-      setError("Add at least one measured reagent.");
+      setError(t((d) => d.stoichiometry.errors.needReagent));
       return;
     }
 
@@ -251,7 +253,7 @@ export function StoichiometryWorkbench() {
     for (const reagent of draft.reagents) {
       const amount = Number(reagent.amount);
       if (!reagent.amount.trim() || !Number.isFinite(amount) || amount <= 0) {
-        setError(`Enter a positive amount for ${reagent.formula}.`);
+        setError(t((d) => d.stoichiometry.errors.needPositiveAmount(reagent.formula)));
         return;
       }
       reagents.push({ formula: reagent.formula, amount, unit: reagent.unit });
@@ -259,7 +261,7 @@ export function StoichiometryWorkbench() {
 
     const actualYield = draft.actualYield.trim() === "" ? undefined : Number(draft.actualYield);
     if (actualYield !== undefined && (!Number.isFinite(actualYield) || actualYield < 0)) {
-      setError("Actual yield must be zero or a positive mass in grams.");
+      setError(t((d) => d.stoichiometry.errors.invalidYield));
       return;
     }
 
@@ -310,8 +312,10 @@ export function StoichiometryWorkbench() {
       result.balanced.normalized,
       `${formatNumber(result.targetMol)} mol ${result.targetSpecies}`,
       `${formatNumber(result.targetMassG)} g ${result.targetSpecies}`,
-      `Limiting reagent: ${result.limitingReagents.join(", ")}`,
-      result.percentYield === null ? null : `Yield: ${formatNumber(result.percentYield, 2)}%`,
+      `${t((d) => d.stoichiometry.limitingCell)}: ${result.limitingReagents.join(", ")}`,
+      result.percentYield === null
+        ? null
+        : `${t((d) => d.stoichiometry.yieldCell)}: ${formatNumber(result.percentYield, 2)}%`,
     ]
       .filter(Boolean)
       .join("\n");
@@ -322,16 +326,16 @@ export function StoichiometryWorkbench() {
   return (
     <div className="mt-4 space-y-4">
       <ArcanePanel
-        title="REACTION DECK"
-        hint="balance before measurement"
+        title={t((d) => d.stoichiometry.reactionDeck)}
+        hint={t((d) => d.stoichiometry.balanceBeforeMeasurement)}
         variant="instrument"
         serial="ST-040-A"
       >
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_230px]">
-          <InstrumentScreen label="EQUATION FEED" className="p-4">
+          <InstrumentScreen label={t((d) => d.stoichiometry.equationFeed)} className="p-4">
             <label className="block">
               <span className="mb-1 block font-mono text-[9px] tracking-[0.18em] text-muted-foreground/60">
-                MOLECULAR REACTION
+                {t((d) => d.stoichiometry.molecularReaction)}
               </span>
               <div className="flex items-stretch gap-2">
                 <input
@@ -339,7 +343,7 @@ export function StoichiometryWorkbench() {
                   aria-label="Stoichiometry equation"
                   value={draft.equation}
                   onChange={(event) => setEquation(event.target.value)}
-                  placeholder="2H2 + O2 -> 2H2O"
+                  placeholder={t((d) => d.stoichiometry.placeholder)}
                   className="density-control min-w-0 flex-1 border border-border bg-background px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground/35 focus:border-cyan focus:outline-none"
                 />
                 <div
@@ -356,7 +360,7 @@ export function StoichiometryWorkbench() {
 
             {balanced && (
               <div className="mt-3 flex flex-wrap items-center gap-2 border-l-2 border-cyan bg-cyan/5 px-3 py-2">
-                <ModuleBadge tone="positive">BALANCED</ModuleBadge>
+                <ModuleBadge tone="positive">{t((d) => d.stoichiometry.balanced)}</ModuleBadge>
                 <span className="font-mono text-xs text-cyan">{balanced.normalized}</span>
               </div>
             )}
@@ -371,7 +375,7 @@ export function StoichiometryWorkbench() {
             <div className="mb-2 flex items-center gap-2">
               <PixelMolecule size={20} className="text-copper" />
               <span className="font-mono text-[8px] tracking-[0.2em] text-muted-foreground/60">
-                CALIBRATION SAMPLES
+                {t((d) => d.stoichiometry.calibrationSamples)}
               </span>
             </div>
             <div className="space-y-1.5">
@@ -398,8 +402,8 @@ export function StoichiometryWorkbench() {
       {balanced && (
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1.15fr)_minmax(300px,.85fr)]">
           <ArcanePanel
-            title="REAGENT BENCH"
-            hint="measured inputs"
+            title={t((d) => d.stoichiometry.reagentBench)}
+            hint={t((d) => d.stoichiometry.measuredInputs)}
             variant="cartridge"
             serial="ST-040-B"
             actions={
@@ -410,7 +414,7 @@ export function StoichiometryWorkbench() {
                 disabled={remainingReagents.length === 0}
               >
                 <Plus className="h-3 w-3" />
-                Add reagent
+                {t((d) => d.stoichiometry.addReagent)}
               </PixelButton>
             }
           >
@@ -422,7 +426,7 @@ export function StoichiometryWorkbench() {
                     <span>{String(index + 1).padStart(2, "0")}</span>
                   </div>
                   <label>
-                    <span>SPECIES</span>
+                    <span>{t((d) => d.stoichiometry.species)}</span>
                     <select
                       aria-label={`Reagent ${index + 1} species`}
                       value={reagent.formula}
@@ -442,7 +446,7 @@ export function StoichiometryWorkbench() {
                     </select>
                   </label>
                   <label>
-                    <span>AMOUNT</span>
+                    <span>{t((d) => d.stoichiometry.amount)}</span>
                     <input
                       aria-label={`${reagent.formula} amount`}
                       type="number"
@@ -456,7 +460,7 @@ export function StoichiometryWorkbench() {
                     />
                   </label>
                   <label>
-                    <span>UNIT</span>
+                    <span>{t((d) => d.stoichiometry.unit)}</span>
                     <select
                       aria-label={`${reagent.formula} unit`}
                       value={reagent.unit}
@@ -488,21 +492,21 @@ export function StoichiometryWorkbench() {
                   onClick={addReagent}
                   className="w-full border border-dashed border-border p-4 font-mono text-[10px] text-muted-foreground hover:border-copper/40 hover:text-copper"
                 >
-                  + ADD A MEASURED REAGENT
+                  {t((d) => d.stoichiometry.addMeasuredReagent)}
                 </button>
               )}
             </div>
           </ArcanePanel>
 
           <ArcanePanel
-            title="TARGET CHANNEL"
-            hint="product & recovery"
+            title={t((d) => d.stoichiometry.targetChannel)}
+            hint={t((d) => d.stoichiometry.productAndRecovery)}
             variant="specimen"
             serial="ST-040-C"
           >
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
               <label className="stoich-field">
-                <span>TARGET PRODUCT</span>
+                <span>{t((d) => d.stoichiometry.targetProduct)}</span>
                 <select
                   value={draft.targetFormula}
                   onChange={(event) => {
@@ -521,7 +525,7 @@ export function StoichiometryWorkbench() {
                 </select>
               </label>
               <label className="stoich-field">
-                <span>ACTUAL YIELD / G · OPTIONAL</span>
+                <span>{t((d) => d.stoichiometry.actualYield)}</span>
                 <input
                   type="number"
                   min="0"
@@ -533,17 +537,17 @@ export function StoichiometryWorkbench() {
                       actualYield: event.target.value,
                     }))
                   }
-                  placeholder="leave blank for theoretical only"
+                  placeholder={t((d) => d.stoichiometry.actualYieldPlaceholder)}
                 />
               </label>
               <div className="flex flex-wrap gap-2 sm:col-span-2 xl:col-span-1">
                 <PixelButton variant="accent" onClick={calculate} className="flex-1">
                   <PixelSpark />
-                  Transmute data
+                  {t((d) => d.stoichiometry.transmuteData)}
                 </PixelButton>
                 <PixelButton variant="ghost" onClick={resetWorkbench}>
                   <RotateCcw className="h-3.5 w-3.5" />
-                  Clear
+                  {t((d) => d.common.clear)}
                 </PixelButton>
               </div>
             </div>
@@ -565,8 +569,12 @@ export function StoichiometryWorkbench() {
       {result && (
         <div className="stoich-results">
           <ArcanePanel
-            title="YIELD INSTRUMENT"
-            hint={result.mode === "multi" ? "limiting analysis" : "single-feed model"}
+            title={t((d) => d.stoichiometry.yieldInstrument)}
+            hint={
+              result.mode === "multi"
+                ? t((d) => d.stoichiometry.limitingAnalysis)
+                : t((d) => d.stoichiometry.singleFeedModel)
+            }
             variant="monitor"
             serial="ST-040-D"
             actions={
@@ -576,19 +584,19 @@ export function StoichiometryWorkbench() {
                 className="flex items-center gap-1 font-mono text-[9px] text-muted-foreground hover:text-cyan"
               >
                 {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-                {copied ? "COPIED" : "COPY"}
+                {copied ? t((d) => d.stoichiometry.copied) : t((d) => d.stoichiometry.copy)}
               </button>
             }
           >
             <div className="grid items-center gap-4 lg:grid-cols-[210px_minmax(0,1fr)]">
               <div className="apparatus-stage">
                 <TransmutationApparatus key={activation} active size={190} className="mx-auto" />
-                <span>FRAME SEQUENCE / 04</span>
+                <span>{t((d) => d.stoichiometry.frameSequence)}</span>
               </div>
 
               <div>
                 <div className="yield-readout">
-                  <span>THEORETICAL RECOVERY</span>
+                  <span>{t((d) => d.stoichiometry.theoreticalRecovery)}</span>
                   <strong>
                     {formatNumber(result.targetMassG)}
                     <small>g</small>
@@ -596,17 +604,20 @@ export function StoichiometryWorkbench() {
                   <em>{result.targetSpecies}</em>
                 </div>
                 <div className="mt-2 grid gap-2 sm:grid-cols-3">
-                  <ResultCell label="AMOUNT" value={`${formatNumber(result.targetMol)} mol`} />
                   <ResultCell
-                    label="LIMITING"
+                    label={t((d) => d.stoichiometry.amountCell)}
+                    value={`${formatNumber(result.targetMol)} mol`}
+                  />
+                  <ResultCell
+                    label={t((d) => d.stoichiometry.limitingCell)}
                     value={result.limitingReagents.join(" + ")}
                     tone="copper"
                   />
                   <ResultCell
-                    label="YIELD"
+                    label={t((d) => d.stoichiometry.yieldCell)}
                     value={
                       result.percentYield === null
-                        ? "THEORETICAL"
+                        ? t((d) => d.stoichiometry.theoretical)
                         : `${formatNumber(result.percentYield, 2)}%`
                     }
                     tone={result.percentYield === null ? undefined : "positive"}
@@ -621,15 +632,20 @@ export function StoichiometryWorkbench() {
                   <div>
                     <span>{reagent.formula}</span>
                     <ModuleBadge tone={reagent.isLimiting ? "danger" : "positive"}>
-                      {reagent.isLimiting ? "LIMITING" : "EXCESS"}
+                      {reagent.isLimiting
+                        ? t((d) => d.stoichiometry.limiting)
+                        : t((d) => d.stoichiometry.excess)}
                     </ModuleBadge>
                   </div>
                   <p>
-                    feed {formatNumber(reagent.inputMol)} mol
-                    {!reagent.isLimiting &&
-                      ` · remaining ${formatNumber(reagent.excessMol)} mol / ${formatNumber(
-                        reagent.excessMassG,
-                      )} g`}
+                    {reagent.isLimiting
+                      ? t((d) => d.stoichiometry.feedOnly(formatNumber(reagent.inputMol)))
+                      : t((d) =>
+                          d.stoichiometry.feedRemaining(
+                            formatNumber(reagent.inputMol),
+                            `${formatNumber(reagent.excessMol)} mol / ${formatNumber(reagent.excessMassG)} g`,
+                          ),
+                        )}
                   </p>
                 </div>
               ))}
@@ -650,8 +666,8 @@ export function StoichiometryWorkbench() {
           </ArcanePanel>
 
           <ArcanePanel
-            title="CALCULATION LEDGER"
-            hint="mass → mol → ratio → target"
+            title={t((d) => d.stoichiometry.calculationLedger)}
+            hint={t((d) => d.stoichiometry.ledgerHint)}
             variant="ledger"
             serial="ST-040-E"
           >
@@ -675,8 +691,8 @@ export function StoichiometryWorkbench() {
 
       {history.length > 0 && (
         <ArcanePanel
-          title="BENCH MEMORY"
-          hint={`${history.length} local records`}
+          title={t((d) => d.stoichiometry.benchMemory)}
+          hint={t((d) => d.stoichiometry.localRecords(history.length))}
           variant="terminal"
           serial="ST-040-F"
           actions={
@@ -691,7 +707,7 @@ export function StoichiometryWorkbench() {
               className="flex items-center gap-1 font-mono text-[9px] text-muted-foreground hover:text-danger"
             >
               <Trash2 className="h-3 w-3" />
-              CLEAR
+              {t((d) => d.common.clear).toUpperCase()}
             </button>
           }
         >

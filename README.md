@@ -7,11 +7,13 @@
     <img src="https://github.com/Avexzz/Molaris/actions/workflows/quality.yml/badge.svg" alt="Quality checks" />
   </a>
   &nbsp;
-  <code>v0.4.0</code>
+  <code>v0.5.0</code>
   &nbsp;
   <code>LOCAL FIRST</code>
   &nbsp;
   <code>WINDOWS</code>
+  &nbsp;
+  <code>EN / PT</code>
 </p>
 
 <p align="center">
@@ -22,12 +24,13 @@
   <img src="./docs/pixel-divider.svg" width="78%" alt="" />
 </p>
 
-## Stoichiometry, now measured instead of mocked
+## Dilution, gas laws, redox — and now in Portuguese
 
-`0.4.0` adds a real stoichiometry bench on top of the molar-mass and equation
-engines. It accepts one or more measured reagent feeds, finds the limiting
-reagent, reports excess material, calculates theoretical recovery and can
-compare it with an actual yield.
+`0.5.0` adds two solver instruments — dilution (C1V1 = C2V2) and the ideal
+gas law (PV = nRT) — plus a redox half-reaction balancer built on the
+ion-electron method, complete with unit conversion, worked steps and local
+history. The whole interface now ships in English and Portuguese, switchable
+from the top bar or Settings, defaulting to the device's own language.
 
 <p align="center">
   <img src="./docs/transmutation-apparatus.png" width="240" alt="Original Molaris pixel-art transmutation apparatus" />
@@ -35,18 +38,21 @@ compare it with an actual yield.
 
 | Available now                          | Queued for the next phase        |
 | -------------------------------------- | -------------------------------- |
-| Molar-mass formula calculator          | Dilution calculator              |
-| Complete 118-element periodic table    | Ideal gas calculator             |
-| Chemical equation balancer             | Redox balancing (half-reactions) |
-| Stoichiometry and limiting reagents    | Extended ionic reactions         |
-| Theoretical and percent yield          | Measurement uncertainty          |
-| Element search and keyboard navigation | Stable notes and reaction timers |
-| Versioned local calculation history    |                                  |
-| Original four-frame pixel apparatus    |                                  |
-| Vite client-side application           |                                  |
-| Frameless Electron window              |                                  |
-| Density and reduced-motion preferences |                                  |
-| Offline architecture and local state   |                                  |
+| Molar-mass formula calculator          | Extended ionic reactions         |
+| Dilution and ideal-gas calculators     | Measurement uncertainty          |
+| Chemical equation balancer             | Stable notes and reaction timers |
+| Redox half-reaction balancer           |                                   |
+| Complete 118-element periodic table    |                                   |
+| Stoichiometry and limiting reagents    |                                   |
+| Theoretical and percent yield          |                                   |
+| Element search and keyboard navigation |                                   |
+| Versioned local calculation history    |                                   |
+| Original four-frame pixel apparatus    |                                   |
+| English and Portuguese interface       |                                   |
+| Vite client-side application           |                                   |
+| Frameless Electron window              |                                   |
+| Density and reduced-motion preferences |                                   |
+| Offline architecture and local state   |                                   |
 
 ## Interface DNA
 
@@ -56,6 +62,13 @@ lights keep it technical without turning it into a generic dashboard.
 
 The repository does not ship remote fonts, analytics, accounts, cloud sync or
 simulated chemical answers.
+
+## Language
+
+The interface is available in English and Portuguese. Molaris picks a
+default from the device's own language on first run; switch anytime from the
+top bar (globe icon) or the Language panel in Settings. Dynamic calculation
+error messages from the chemistry engines remain in English.
 
 ## Run the renderer
 
@@ -85,7 +98,7 @@ npm run test
 npm run build
 ```
 
-The current suite contains 99 deterministic tests. Every push and pull request
+The current suite contains 138 deterministic tests. Every push and pull request
 runs the same checks through GitHub Actions.
 
 ## Package for Windows

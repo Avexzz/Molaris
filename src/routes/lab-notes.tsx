@@ -6,6 +6,7 @@ import { PixelButton } from "@/components/PixelButton";
 import { StatusLamp } from "@/components/StatusLamp";
 import { desktop } from "@/lib/desktop";
 import { addNote, removeNote, updateNote, useNotes, type Note } from "@/lib/stores";
+import { useTranslation } from "@/lib/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 
@@ -26,6 +27,7 @@ export const Route = createFileRoute("/lab-notes")({
 });
 
 function LabNotesPage() {
+  const { t } = useTranslation();
   const [{ list }] = useNotes();
   const search = useSearch({ from: "/lab-notes" });
   const navigate = useNavigate({ from: "/lab-notes" });
@@ -70,15 +72,15 @@ function LabNotesPage() {
   return (
     <>
       <PageHeader
-        title="Lab Notes"
-        description="Write, timestamp and export procedure notes. Stored on this device."
+        title={t((d) => d.labNotes.pageTitle)}
+        description={t((d) => d.labNotes.pageDescription)}
         actions={
           <div className="flex gap-2">
             <PixelButton variant="default" onClick={exportNote} disabled={!selected}>
-              <Download className="h-3.5 w-3.5" /> Export
+              <Download className="h-3.5 w-3.5" /> {t((d) => d.labNotes.exportButton)}
             </PixelButton>
             <PixelButton variant="copper" onClick={create}>
-              <Plus className="h-3.5 w-3.5" /> New note
+              <Plus className="h-3.5 w-3.5" /> {t((d) => d.labNotes.newNote)}
             </PixelButton>
           </div>
         }
@@ -86,7 +88,10 @@ function LabNotesPage() {
 
       <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
         {/* Note list */}
-        <ArcanePanel title="ARCHIVE" hint={`${list.length} entries`}>
+        <ArcanePanel
+          title={t((d) => d.labNotes.archive)}
+          hint={t((d) => d.labNotes.entries(list.length))}
+        >
           {/* Search input */}
           <div className="mb-2">
             <div className="relative">
@@ -94,7 +99,7 @@ function LabNotesPage() {
               <input
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
-                placeholder="Search notes..."
+                placeholder={t((d) => d.labNotes.searchPlaceholder)}
                 className="w-full border border-border bg-panel-inner py-1.5 pl-7 pr-2 font-mono text-[10px] text-foreground placeholder:text-muted-foreground/40 focus:border-cyan focus:outline-none"
               />
             </div>
@@ -116,10 +121,12 @@ function LabNotesPage() {
                 >
                   <div className="flex items-center gap-2">
                     <FileText className="h-3 w-3 shrink-0 text-muted-foreground/40" />
-                    <div className="truncate text-xs text-foreground">{n.title || "Untitled"}</div>
+                    <div className="truncate text-xs text-foreground">
+                      {n.title || t((d) => d.labNotes.untitled)}
+                    </div>
                   </div>
                   <div className="mt-1 flex items-center justify-between font-mono text-[9px] text-muted-foreground/50">
-                    <span>{timeAgo(n.updatedAt)}</span>
+                    <span>{timeAgo(n.updatedAt, t)}</span>
                     <ModuleBadge>{n.tag}</ModuleBadge>
                   </div>
                 </button>
@@ -127,19 +134,22 @@ function LabNotesPage() {
             ))}
             {filtered.length === 0 && list.length > 0 && (
               <li className="border border-dashed border-border px-3 py-4 text-center text-[11px] text-muted-foreground">
-                No matches.
+                {t((d) => d.labNotes.noMatches)}
               </li>
             )}
             {list.length === 0 && (
               <li className="border border-dashed border-border px-3 py-6 text-center text-[11px] text-muted-foreground">
-                No notes yet.
+                {t((d) => d.labNotes.noNotes)}
               </li>
             )}
           </ul>
         </ArcanePanel>
 
         {/* Editor */}
-        <ArcanePanel title="EDITOR" hint={selected ? "editing" : "no selection"}>
+        <ArcanePanel
+          title={t((d) => d.labNotes.editor)}
+          hint={selected ? t((d) => d.labNotes.editing) : t((d) => d.labNotes.noSelection)}
+        >
           {selected ? (
             <NoteEditor
               key={selected.id}
@@ -160,7 +170,8 @@ function LabNotesPage() {
                 }
               />
               <p className="max-w-sm text-xs text-muted-foreground">
-                Select a note to open it, or press <em>New note</em> to start one.
+                {t((d) => d.labNotes.emptyStateBodyPrefix)} <em>{t((d) => d.labNotes.newNote)}</em>{" "}
+                {t((d) => d.labNotes.emptyStateBodySuffix)}
               </p>
             </div>
           )}
@@ -171,6 +182,7 @@ function LabNotesPage() {
 }
 
 function NoteEditor({ note, onDelete }: { note: Note; onDelete: () => void }) {
+  const { t } = useTranslation();
   const [title, setTitle] = useState(note.title);
   const [body, setBody] = useState(note.body);
   const [tag, setTag] = useState(note.tag);
@@ -197,22 +209,27 @@ function NoteEditor({ note, onDelete }: { note: Note; onDelete: () => void }) {
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Title"
+          placeholder={t((d) => d.labNotes.titlePlaceholder)}
           className="density-control min-w-0 flex-1 border border-border bg-panel-inner px-3 text-xs text-foreground focus:border-cyan focus:outline-none"
         />
         <input
           value={tag}
           onChange={(e) => setTag(e.target.value)}
-          placeholder="tag"
+          placeholder={t((d) => d.labNotes.tagPlaceholder)}
           className="density-control w-24 border border-border bg-panel-inner px-3 font-mono text-[10px] text-muted-foreground focus:border-cyan focus:outline-none"
         />
         <PixelButton
           variant="danger"
           size="sm"
           onClick={() => {
-            if (window.confirm(`Delete "${note.title || "this note"}"?`)) onDelete();
+            if (
+              window.confirm(
+                t((d) => d.labNotes.deleteConfirm(note.title || t((dd) => dd.labNotes.untitled))),
+              )
+            )
+              onDelete();
           }}
-          aria-label="Delete note"
+          aria-label={t((d) => d.labNotes.deleteAriaLabel)}
         >
           <Trash2 className="h-3.5 w-3.5" />
         </PixelButton>
@@ -224,40 +241,40 @@ function NoteEditor({ note, onDelete }: { note: Note; onDelete: () => void }) {
           <div className="flex items-center gap-2">
             <span className="inline-block h-1 w-1 bg-copper" />
             <span className="font-mono text-[8px] tracking-[0.2em] text-muted-foreground/40">
-              RESEARCH NOTES
+              {t((d) => d.labNotes.researchNotes)}
             </span>
           </div>
           <div className="flex items-center gap-1.5">
             <StatusLamp color="green" size={3} />
             <span className="font-mono text-[8px] tracking-wider text-muted-foreground/40">
-              AUTOSAVED
+              {t((d) => d.labNotes.autosaved)}
             </span>
           </div>
         </div>
         <textarea
           value={body}
           onChange={(e) => setBody(e.target.value)}
-          placeholder="Write your observations..."
+          placeholder={t((d) => d.labNotes.bodyPlaceholder)}
           className="min-h-[280px] w-full bg-transparent px-3 py-2 font-mono text-xs text-foreground placeholder:text-muted-foreground/30 focus:outline-none"
         />
       </div>
 
       <div className="flex items-center justify-end">
         <div className="font-mono text-[9px] tracking-widest text-muted-foreground/50">
-          UPDATED · {new Date(note.updatedAt).toLocaleString()}
+          {t((d) => d.labNotes.updated)} · {new Date(note.updatedAt).toLocaleString()}
         </div>
       </div>
     </div>
   );
 }
 
-function timeAgo(ts: number) {
+function timeAgo(ts: number, t: ReturnType<typeof useTranslation>["t"]): string {
   const s = Math.floor((Date.now() - ts) / 1000);
-  if (s < 60) return "just now";
+  if (s < 60) return t((d) => d.labNotes.timeAgo.justNow);
   const m = Math.floor(s / 60);
-  if (m < 60) return `${m} min ago`;
+  if (m < 60) return t((d) => d.labNotes.timeAgo.minutesAgo(m));
   const h = Math.floor(m / 60);
-  if (h < 24) return `${h} h ago`;
-  const d = Math.floor(h / 24);
-  return `${d} d ago`;
+  if (h < 24) return t((d) => d.labNotes.timeAgo.hoursAgo(h));
+  const dd = Math.floor(h / 24);
+  return t((d) => d.labNotes.timeAgo.daysAgo(dd));
 }

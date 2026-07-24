@@ -11,13 +11,14 @@ import {
   ChevronsRight,
 } from "lucide-react";
 import { usePreferences } from "@/lib/preferences";
+import { useTranslation, type Dictionary } from "@/lib/i18n";
 import { WorkspaceMenu } from "./WorkspaceMenu";
 import { MolarisLogo } from "./MolarisLogo";
 import { StatusLamp } from "./StatusLamp";
 
 type NavItem = {
   to: string;
-  label: string;
+  labelKey: (d: Dictionary) => string;
   icon: typeof LayoutGrid;
   exact?: boolean;
   group: "lab" | "records" | "system";
@@ -25,24 +26,68 @@ type NavItem = {
 };
 
 const NAV: NavItem[] = [
-  { to: "/", label: "Overview", icon: LayoutGrid, exact: true, group: "lab", tag: "DECK" },
-  { to: "/calculators", label: "Calculators", icon: Calculator, group: "lab", tag: "M-01" },
-  { to: "/equations", label: "Equations", icon: Sigma, group: "lab", tag: "M-02" },
-  { to: "/periodic-table", label: "Periodic Table", icon: Atom, group: "lab", tag: "M-03" },
-  { to: "/lab-notes", label: "Lab Notes", icon: NotebookPen, group: "records", tag: "R-01" },
-  { to: "/timers", label: "Timers", icon: Timer, group: "records", tag: "R-02" },
-  { to: "/settings", label: "Settings", icon: Settings, group: "system", tag: "SYS" },
-];
-
-const GROUPS: Array<{ key: NavItem["group"]; label: string }> = [
-  { key: "lab", label: "LAB" },
-  { key: "records", label: "RECORDS" },
-  { key: "system", label: "SYSTEM" },
+  {
+    to: "/",
+    labelKey: (d) => d.sidebar.nav.overview,
+    icon: LayoutGrid,
+    exact: true,
+    group: "lab",
+    tag: "DECK",
+  },
+  {
+    to: "/calculators",
+    labelKey: (d) => d.sidebar.nav.calculators,
+    icon: Calculator,
+    group: "lab",
+    tag: "M-01",
+  },
+  {
+    to: "/equations",
+    labelKey: (d) => d.sidebar.nav.equations,
+    icon: Sigma,
+    group: "lab",
+    tag: "M-02",
+  },
+  {
+    to: "/periodic-table",
+    labelKey: (d) => d.sidebar.nav.periodicTable,
+    icon: Atom,
+    group: "lab",
+    tag: "M-03",
+  },
+  {
+    to: "/lab-notes",
+    labelKey: (d) => d.sidebar.nav.labNotes,
+    icon: NotebookPen,
+    group: "records",
+    tag: "R-01",
+  },
+  {
+    to: "/timers",
+    labelKey: (d) => d.sidebar.nav.timers,
+    icon: Timer,
+    group: "records",
+    tag: "R-02",
+  },
+  {
+    to: "/settings",
+    labelKey: (d) => d.sidebar.nav.settings,
+    icon: Settings,
+    group: "system",
+    tag: "SYS",
+  },
 ];
 
 export function Sidebar() {
   const [{ sidebarCollapsed }, setPrefs] = usePreferences();
+  const { t } = useTranslation();
   const pathname = useRouterState({ select: (r) => r.location.pathname });
+
+  const GROUPS: Array<{ key: NavItem["group"]; label: string }> = [
+    { key: "lab", label: t((d) => d.sidebar.groups.lab) },
+    { key: "records", label: t((d) => d.sidebar.groups.records) },
+    { key: "system", label: t((d) => d.sidebar.groups.system) },
+  ];
 
   return (
     <aside
@@ -57,10 +102,10 @@ export function Sidebar() {
             <MolarisLogo size={18} />
             <div className="flex flex-col">
               <span className="font-mono text-[10px] font-semibold tracking-[0.2em] text-foreground">
-                MOLARIS
+                {t((d) => d.sidebar.appName)}
               </span>
               <span className="font-mono text-[7px] tracking-[0.15em] text-copper/60">
-                ARCANE LAB OS
+                {t((d) => d.sidebar.tagline)}
               </span>
             </div>
           </div>
@@ -71,7 +116,7 @@ export function Sidebar() {
         )}
         <button
           type="button"
-          aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-label={t((d) => (sidebarCollapsed ? d.sidebar.expand : d.sidebar.collapse))}
           onClick={() => setPrefs({ sidebarCollapsed: !sidebarCollapsed })}
           className="grid h-5 w-5 place-items-center text-muted-foreground/50 transition-colors hover:text-foreground"
         >
@@ -103,12 +148,13 @@ export function Sidebar() {
               {items.map((item) => {
                 const active = item.exact ? pathname === item.to : pathname.startsWith(item.to);
                 const Icon = item.icon;
+                const label = t(item.labelKey);
                 return (
                   <Link
                     key={item.to}
                     to={item.to}
                     className={`instrument-slot mb-0.5 ${active ? "active" : ""}`}
-                    title={sidebarCollapsed ? item.label : undefined}
+                    title={sidebarCollapsed ? label : undefined}
                   >
                     <Icon
                       className={`h-3.5 w-3.5 shrink-0 ${
@@ -120,7 +166,7 @@ export function Sidebar() {
                         <span
                           className={`text-[11px] ${active ? "text-foreground" : "text-muted-foreground/70"}`}
                         >
-                          {item.label}
+                          {label}
                         </span>
                         <span className="font-mono text-[7px] text-muted-foreground/30">
                           {item.tag}

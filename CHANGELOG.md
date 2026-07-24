@@ -2,6 +2,24 @@
 
 All notable public changes to Molaris are recorded here.
 
+## 0.5.0 — Dilution, Gas & Redox
+
+- Added a dilution engine (C1V1 = C2V2) that solves for any of the four variables.
+- Added an ideal-gas engine (PV = nRT) with atm/kPa/mmHg, L/mL and K/°C unit conversion.
+- Added a redox half-reaction balancer using the ion-electron method: balances oxygen with
+  water, hydrogen with H+ (acidic) or H2O/OH- (basic), and charge with electrons, then
+  combines both half-reactions into a full balanced ionic equation.
+- Added unambiguous ionic-species parsing (`Fe^2+`, `SO4^2-`, `Cr2O7^2-`, bare `Cl-`/`Na+`).
+- Wired Dilution and Ideal Gas into the Calculators page as ready instruments.
+- Added a Molecular/Redox mode toggle to the Equations page.
+- Added a full English/Portuguese interface with a persisted language preference, a
+  language switcher in Settings and a quick toggle in the top bar. Language defaults to
+  the device locale on first run.
+- Added pixel-art icon accents (flask, thermometer, spark) to the new instrument panels.
+- Fixed a stale hardcoded version number (0.1.0) shown in the Workspace menu.
+- Expanded the deterministic automated suite to 138 tests.
+- Updated version to 0.5.0.
+
 ## 0.4.0 — Stoichiometry Bench
 
 - Added a pure TypeScript stoichiometry engine built on the existing balancer and molar-mass engine.

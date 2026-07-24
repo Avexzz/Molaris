@@ -1,19 +1,27 @@
 import { useEffect, useState } from "react";
 
 export type Density = "compact" | "cozy" | "comfy";
+export type Language = "en" | "pt";
 
 export type Preferences = {
   sidebarCollapsed: boolean;
   reducedMotion: boolean;
   density: Density;
+  language: Language;
 };
 
 const KEY = "molaris.preferences.v1";
+
+function detectDefaultLanguage(): Language {
+  if (typeof navigator === "undefined") return "en";
+  return navigator.language.toLowerCase().startsWith("pt") ? "pt" : "en";
+}
 
 const defaults: Preferences = {
   sidebarCollapsed: false,
   reducedMotion: false,
   density: "cozy",
+  language: detectDefaultLanguage(),
 };
 
 function read(): Preferences {

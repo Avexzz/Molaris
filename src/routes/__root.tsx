@@ -1,15 +1,20 @@
 import { Outlet, createRootRoute, useRouter } from "@tanstack/react-router";
 import { AppShell } from "@/components/AppShell";
+import { useTranslation } from "@/lib/i18n";
 
 function NotFoundComponent() {
+  const { t } = useTranslation();
   return (
     <div className="grid min-h-[60vh] place-items-center">
       <div className="text-center">
-        <div className="font-mono text-[10px] tracking-[0.3em] text-copper">ERR · 404</div>
-        <h1 className="mt-2 text-2xl font-semibold text-foreground">Module not found</h1>
+        <div className="font-mono text-[10px] tracking-[0.3em] text-copper">
+          {t((d) => d.app.notFoundCode)}
+        </div>
+        <h1 className="mt-2 text-2xl font-semibold text-foreground">
+          {t((d) => d.app.notFoundTitle)}
+        </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          That route isn't wired into this build. Try the sidebar or press{" "}
-          <kbd className="font-mono text-cyan">Ctrl+K</kbd>.
+          {t((d) => d.app.notFoundBody)} <kbd className="font-mono text-cyan">Ctrl+K</kbd>.
         </p>
       </div>
     </div>
@@ -18,12 +23,15 @@ function NotFoundComponent() {
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
+  const { t } = useTranslation();
 
   return (
     <div className="grid min-h-[60vh] place-items-center">
       <div className="max-w-md text-center">
-        <div className="font-mono text-[10px] tracking-[0.3em] text-danger">ERR · RUNTIME</div>
-        <h1 className="mt-2 text-xl font-semibold text-foreground">The module didn't load</h1>
+        <div className="font-mono text-[10px] tracking-[0.3em] text-danger">
+          {t((d) => d.app.errorCode)}
+        </div>
+        <h1 className="mt-2 text-xl font-semibold text-foreground">{t((d) => d.app.errorTitle)}</h1>
         <p className="mt-2 text-sm text-muted-foreground">{error.message}</p>
         <button
           onClick={() => {
@@ -32,7 +40,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           }}
           className="mt-4 border border-border bg-panel-elevated px-3 py-1.5 text-xs text-foreground transition-colors duration-150 hover:border-copper hover:text-copper"
         >
-          Retry
+          {t((d) => d.app.retry)}
         </button>
       </div>
     </div>

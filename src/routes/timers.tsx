@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Play, Pause, RotateCcw, Plus, Trash2 } from "lucide-react";
-import { ArcanePanel, ModuleBadge, PageHeader } from "@/components/ArcanePanel";
+import { ArcanePanel, PageHeader } from "@/components/ArcanePanel";
 import { StatusLamp } from "@/components/StatusLamp";
 import { PixelButton } from "@/components/PixelButton";
+import { useTranslation } from "@/lib/i18n";
 import {
   addTimer,
   currentSeconds,
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/timers")({
 });
 
 function TimersPage() {
+  const { t } = useTranslation();
   const [{ list }] = useTimers();
   const [now, setNow] = useState(() => Date.now());
 
@@ -35,37 +37,38 @@ function TimersPage() {
   return (
     <>
       <PageHeader
-        title="Timers"
-        description="Track reaction stages with named chronometers. Times persist on this device."
+        title={t((d) => d.timers.pageTitle)}
+        description={t((d) => d.timers.pageDescription)}
         actions={
           <PixelButton variant="copper" onClick={() => addTimer()}>
-            <Plus className="h-3.5 w-3.5" /> New timer
+            <Plus className="h-3.5 w-3.5" /> {t((d) => d.timers.newTimer)}
           </PixelButton>
         }
       />
 
       {list.length === 0 && (
-        <ArcanePanel title="TIMERS" hint="none yet">
+        <ArcanePanel title={t((d) => d.timers.pageTitle)} hint={t((d) => d.timers.none)}>
           <div className="grid min-h-[200px] place-items-center border border-dashed border-border bg-panel-inner/50 text-center">
             <p className="text-xs text-muted-foreground">
-              No timers yet. Press <em>New timer</em> to create one.
+              {t((d) => d.timers.noneBodyPrefix)} <em>{t((d) => d.timers.newTimer)}</em>{" "}
+              {t((d) => d.timers.noneBodySuffix)}
             </p>
           </div>
         </ArcanePanel>
       )}
 
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-        {list.map((t) => {
-          const running = t.startedAt !== null;
-          const seconds = currentSeconds(t, now);
+        {list.map((timerItem) => {
+          const running = timerItem.startedAt !== null;
+          const seconds = currentSeconds(timerItem, now);
           return (
-            <div key={t.id} className="relative border border-border bg-panel p-3">
+            <div key={timerItem.id} className="relative border border-border bg-panel p-3">
               {/* Top accent line for running timers */}
               {running && <div className="absolute top-0 left-0 h-0.5 w-full bg-cyan/40" />}
 
               {/* Label plate */}
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-xs font-medium text-foreground">{t.label}</span>
+                <span className="text-xs font-medium text-foreground">{timerItem.label}</span>
                 <StatusLamp color={running ? "cyan" : "off"} pulse={running} />
               </div>
 
@@ -109,30 +112,31 @@ function TimersPage() {
                       running ? "text-positive" : "text-muted-foreground/50"
                     }`}
                   >
-                    {running ? "RUNNING" : "PAUSED"}
+                    {running ? t((d) => d.timers.running) : t((d) => d.timers.paused)}
                   </span>
                 </div>
 
                 <div className="flex gap-1">
                   <button
-                    onClick={() => toggleTimer(t.id)}
+                    onClick={() => toggleTimer(timerItem.id)}
                     className="grid h-7 w-7 place-items-center border border-border text-muted-foreground transition-colors duration-150 hover:border-cyan hover:text-cyan"
                   >
                     {running ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                   </button>
                   <button
-                    onClick={() => resetTimer(t.id)}
+                    onClick={() => resetTimer(timerItem.id)}
                     className="grid h-7 w-7 place-items-center border border-border text-muted-foreground transition-colors duration-150 hover:border-copper hover:text-copper"
-                    aria-label="Reset"
+                    aria-label={t((d) => d.timers.resetAriaLabel)}
                   >
                     <RotateCcw className="h-3 w-3" />
                   </button>
                   <button
                     onClick={() => {
-                      if (window.confirm(`Delete timer "${t.label}"?`)) removeTimer(t.id);
+                      if (window.confirm(t((d) => d.timers.deleteConfirm(timerItem.label))))
+                        removeTimer(timerItem.id);
                     }}
                     className="grid h-7 w-7 place-items-center border border-border text-muted-foreground transition-colors duration-150 hover:border-danger hover:text-danger"
-                    aria-label="Delete"
+                    aria-label={t((d) => d.timers.deleteAriaLabel)}
                   >
                     <Trash2 className="h-3 w-3" />
                   </button>

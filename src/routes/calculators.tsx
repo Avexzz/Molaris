@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Beaker, FlaskConical, Sigma, Thermometer, Lock } from "lucide-react";
+import { Beaker, FlaskConical, Sigma, Thermometer } from "lucide-react";
 import { ArcanePanel, ModuleBadge, PageHeader } from "@/components/ArcanePanel";
-import { InstrumentScreen } from "@/components/InstrumentScreen";
 import { MolarMassCalculator } from "@/components/MolarMassCalculator";
 import { StoichiometryWorkbench } from "@/components/StoichiometryWorkbench";
+import { DilutionCalculator } from "@/components/DilutionCalculator";
+import { IdealGasCalculator } from "@/components/IdealGasCalculator";
+import { useTranslation } from "@/lib/i18n";
 
 export const Route = createFileRoute("/calculators")({
   head: () => ({
@@ -12,54 +14,31 @@ export const Route = createFileRoute("/calculators")({
       { title: "Calculators — Molaris" },
       {
         name: "description",
-        content: "Offline chemistry calculators for molar mass and stoichiometry.",
+        content:
+          "Offline chemistry calculators for molar mass, stoichiometry, dilution and gas laws.",
       },
     ],
   }),
   component: CalculatorsPage,
 });
 
-const TOOLS = [
-  {
-    key: "molar",
-    module: "M-01",
-    name: "Molar Mass",
-    desc: "Compute molecular weight from a formula.",
-    formula: "MW = sum(ni * Ai)",
-    icon: Beaker,
-    status: "ready" as const,
-  },
-  {
-    key: "stoich",
-    module: "M-02",
-    name: "Stoichiometry",
-    desc: "Limiting reagents, excess and yield.",
-    formula: "ξ = min(nᵢ/νᵢ)",
-    icon: Sigma,
-    status: "ready" as const,
-  },
-  {
-    key: "dil",
-    module: "M-03",
-    name: "Dilution",
-    desc: "Solve C1V1 = C2V2 for any variable.",
-    formula: "C1V1 = C2V2",
-    icon: FlaskConical,
-    status: "planned" as const,
-  },
-  {
-    key: "gas",
-    module: "M-04",
-    name: "Ideal Gas",
-    desc: "PV = nRT for gas-phase conditions.",
-    formula: "PV = nRT",
-    icon: Thermometer,
-    status: "planned" as const,
-  },
-] as const;
+type ToolKey = "molar" | "stoich" | "dil" | "gas";
+
+const TOOL_META: Array<{
+  key: ToolKey;
+  module: string;
+  formula: string;
+  icon: typeof Beaker;
+}> = [
+  { key: "molar", module: "M-01", formula: "MW = sum(ni * Ai)", icon: Beaker },
+  { key: "stoich", module: "M-02", formula: "ξ = min(nᵢ/νᵢ)", icon: Sigma },
+  { key: "dil", module: "M-03", formula: "C1V1 = C2V2", icon: FlaskConical },
+  { key: "gas", module: "M-04", formula: "PV = nRT", icon: Thermometer },
+];
 
 function CalculatorsPage() {
-  const [active, setActive] = useState<string | null>("molar");
+  const { t } = useTranslation();
+  const [active, setActive] = useState<ToolKey | null>("molar");
 
   useEffect(() => {
     const openStoichiometry = () => setActive("stoich");
@@ -67,18 +46,25 @@ function CalculatorsPage() {
     return () => window.removeEventListener("molaris:open-stoichiometry", openStoichiometry);
   }, []);
 
+  const toolCopy: Record<ToolKey, { name: string; desc: string }> = {
+    molar: t((d) => d.calculators.tools.molar),
+    stoich: t((d) => d.calculators.tools.stoich),
+    dil: t((d) => d.calculators.tools.dilution),
+    gas: t((d) => d.calculators.tools.gas),
+  };
+
   return (
     <>
       <PageHeader
-        title="Calculators"
-        description="Offline instruments for everyday chemistry math."
+        title={t((d) => d.calculators.pageTitle)}
+        description={t((d) => d.calculators.pageDescription)}
       />
 
       {/* Instrument cabinet */}
       <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-4">
-        {TOOLS.map(({ key, module, name, desc, formula, icon: Icon, status }) => {
-          const isPlanned = status === "planned";
+        {TOOL_META.map(({ key, module, formula, icon: Icon }) => {
           const isActive = active === key;
+          const { name, desc } = toolCopy[key];
           return (
             <div
               key={key}
@@ -89,21 +75,13 @@ function CalculatorsPage() {
               {/* Module number */}
               <div className="mb-2 flex items-center justify-between">
                 <span className="font-mono text-[8px] tracking-[0.2em] text-copper">{module}</span>
-                <ModuleBadge tone={isPlanned ? "planned" : "positive"}>
-                  {isPlanned ? "PLANNED" : "READY"}
-                </ModuleBadge>
+                <ModuleBadge tone="positive">{t((d) => d.common.ready)}</ModuleBadge>
               </div>
 
               {/* Icon + name */}
               <div className="mb-2 flex items-center gap-2">
-                <div
-                  className={`grid h-8 w-8 place-items-center border ${
-                    isPlanned ? "border-border bg-panel-elevated" : "border-copper/30 bg-copper/8"
-                  }`}
-                >
-                  <Icon
-                    className={`h-4 w-4 ${isPlanned ? "text-muted-foreground" : "text-copper"}`}
-                  />
+                <div className="grid h-8 w-8 place-items-center border border-copper/30 bg-copper/8">
+                  <Icon className="h-4 w-4 text-copper" />
                 </div>
                 <div>
                   <div className="text-xs font-medium text-foreground">{name}</div>
@@ -121,24 +99,14 @@ function CalculatorsPage() {
               {/* Button */}
               <button
                 type="button"
-                disabled={isPlanned}
                 onClick={() => setActive(key)}
                 className={`density-control mt-3 flex w-full items-center justify-center gap-1.5 border text-xs transition-colors ${
-                  isPlanned
-                    ? "cursor-not-allowed border-border bg-panel-elevated text-muted-foreground/60 opacity-60"
-                    : isActive
-                      ? "border-copper/40 bg-copper/10 text-copper"
-                      : "border-border bg-panel-elevated text-foreground hover:border-copper/40 hover:text-copper"
+                  isActive
+                    ? "border-copper/40 bg-copper/10 text-copper"
+                    : "border-border bg-panel-elevated text-foreground hover:border-copper/40 hover:text-copper"
                 }`}
               >
-                {isPlanned ? (
-                  <>
-                    <Lock className="h-3 w-3" />
-                    Coming soon
-                  </>
-                ) : (
-                  "Select"
-                )}
+                {t((d) => d.common.select)}
               </button>
 
               {/* Hover accent line */}
@@ -153,42 +121,12 @@ function CalculatorsPage() {
       </div>
 
       {/* Active instrument */}
-      {active === "molar" && <MolarMassCalculator />}
-      {active === "stoich" && <StoichiometryWorkbench />}
-
-      {active !== "molar" && active !== "stoich" && (
-        <ArcanePanel title="BENCH" hint="preview · engine not wired yet" className="mt-4">
-          <InstrumentScreen label="CALC-ENGINE" className="p-4">
-            <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr] md:items-end">
-              <label className="block">
-                <span className="mb-1 block font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
-                  FORMULA
-                </span>
-                <input
-                  placeholder="H2SO4"
-                  disabled
-                  className="density-control w-full border border-border bg-panel-inner px-3 text-xs text-foreground placeholder:text-muted-foreground/40 focus:border-cyan focus:outline-none disabled:opacity-60 font-mono"
-                />
-              </label>
-              <div className="hidden font-mono text-muted-foreground/40 md:block">=</div>
-              <div className="block">
-                <span className="mb-1 block font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
-                  RESULT
-                </span>
-                <div className="density-control flex w-full items-center border border-border bg-panel-inner px-3 font-mono text-xs text-muted-foreground/40">
-                  --
-                </div>
-              </div>
-            </div>
-            <div className="mt-3 flex items-center gap-2">
-              <ModuleBadge tone="planned">ENGINE PLANNED</ModuleBadge>
-              <span className="font-mono text-[9px] text-muted-foreground/50">
-                This bench is a preview. Nothing is calculated.
-              </span>
-            </div>
-          </InstrumentScreen>
-        </ArcanePanel>
-      )}
+      <div className="mt-4">
+        {active === "molar" && <MolarMassCalculator />}
+        {active === "stoich" && <StoichiometryWorkbench />}
+        {active === "dil" && <DilutionCalculator />}
+        {active === "gas" && <IdealGasCalculator />}
+      </div>
     </>
   );
 }

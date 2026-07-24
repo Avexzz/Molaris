@@ -58,6 +58,26 @@ export function PixelMolecule({ size = 32, className = "" }: PixelIconProps) {
   );
 }
 
+export function PixelThermometer({ size = 32, className = "" }: PixelIconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      style={crispStyle}
+    >
+      <path
+        fill="currentColor"
+        d="M6 1h4v8.17a3 3 0 1 1-4 0V1Zm1 1v6.59l-.35.28a2 2 0 1 0 2.7 0L9 8.59V2H7Z"
+      />
+      <path fill="var(--danger)" d="M7 9v3.17a1.5 1.5 0 1 0 2 0V9H7Z" />
+      <path fill="var(--cyan)" d="M7 3h2v1H7zm0 2h2v1H7z" />
+    </svg>
+  );
+}
+
 export function PixelSpark({ size = 16, className = "" }: PixelIconProps) {
   return (
     <svg

@@ -1,64 +1,41 @@
 import { useState, type CSSProperties } from "react";
 import { ArrowUpRight, Layers3 } from "lucide-react";
+import { useTranslation } from "@/lib/i18n";
 
-const MODULES = [
-  {
-    code: "MAT / 01",
-    title: "Matter",
-    instrument: "Molar mass engine",
-    note: "Formula parsing and compound inspection.",
-    accent: "cyan",
-    status: "READY",
-  },
-  {
-    code: "EQN / 02",
-    title: "Equations",
-    instrument: "Reaction balancer",
-    note: "Coefficient solving with a visible audit trail.",
-    accent: "copper",
-    status: "READY",
-  },
-  {
-    code: "STO / 03",
-    title: "Stoichiometry",
-    instrument: "Yield workbench",
-    note: "Measured feeds, limiting reagent and recovery.",
-    accent: "cyan",
-    status: "READY",
-  },
-  {
-    code: "REC / 04",
-    title: "Records",
-    instrument: "Laboratory ledger",
-    note: "Local notes, timers and exportable sessions.",
-    accent: "green",
-    status: "LOCAL",
-  },
-] as const;
+const ACCENTS = ["cyan", "copper", "cyan", "cyan", "green"] as const;
 
 export function ModuleStack() {
+  const { t } = useTranslation();
+  const modules = t((d) => d.moduleStack.modules);
   const [front, setFront] = useState(0);
-  const ordered = MODULES.map((_, offset) => MODULES[(front + offset) % MODULES.length]);
+  const ordered = modules.map((_, offset) => ({
+    module: modules[(front + offset) % modules.length],
+    accent: ACCENTS[(front + offset) % modules.length],
+  }));
 
   return (
     <section>
       <div className="mb-3 flex items-end justify-between">
         <div>
-          <div className="font-mono text-[8px] tracking-[0.24em] text-copper">PHASE 04</div>
-          <h2 className="mt-1 text-sm font-semibold text-foreground">Instrument queue</h2>
+          <div className="font-mono text-[8px] tracking-[0.24em] text-copper">
+            {t((d) => d.moduleStack.phase)}
+          </div>
+          <h2 className="mt-1 text-sm font-semibold text-foreground">
+            {t((d) => d.moduleStack.heading)}
+          </h2>
         </div>
         <button
           type="button"
-          onClick={() => setFront((value) => (value + 1) % MODULES.length)}
+          onClick={() => setFront((value) => (value + 1) % modules.length)}
           className="inline-flex items-center gap-1.5 border border-border px-2 py-1 font-mono text-[8px] tracking-wider text-muted-foreground transition-colors hover:border-cyan/60 hover:text-cyan"
         >
           <Layers3 className="h-3 w-3" />
-          ROTATE STACK
+          {t((d) => d.moduleStack.rotate)}
         </button>
       </div>
 
       <div className="module-stack" aria-live="polite">
-        {ordered.map((module, index) => (
+        {ordered.map(({ module, accent }, index) => (
           <article
             key={module.code}
             className="module-stack-card"
@@ -66,13 +43,13 @@ export function ModuleStack() {
             style={
               {
                 transform: `translate(${index * 11}px, ${index * 9}px) scale(${1 - index * 0.035})`,
-                zIndex: MODULES.length - index,
+                zIndex: modules.length - index,
                 opacity: 1 - index * 0.16,
               } as CSSProperties
             }
             aria-hidden={index !== 0}
           >
-            <div className={`module-stack-accent module-stack-accent-${module.accent}`} />
+            <div className={`module-stack-accent module-stack-accent-${accent}`} />
             <div className="flex items-start justify-between">
               <span className="font-mono text-[8px] tracking-[0.22em] text-muted-foreground">
                 {module.code}
@@ -92,7 +69,7 @@ export function ModuleStack() {
             </div>
             <div className="mt-6 flex items-center justify-between border-t border-border pt-2">
               <span className="font-mono text-[8px] tracking-widest text-muted-foreground/60">
-                ENGINE REGISTERED
+                {t((d) => d.moduleStack.engineRegistered)}
               </span>
               <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground/40" />
             </div>

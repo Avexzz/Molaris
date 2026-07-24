@@ -1,12 +1,14 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Atom, Beaker, FlaskConical, NotebookPen, Sigma, Timer } from "lucide-react";
+import { Atom, Beaker, FlaskConical, NotebookPen, Sigma, Thermometer, Timer } from "lucide-react";
 import { ArcanePanel, ModuleBadge, SectionDivider } from "@/components/ArcanePanel";
 import { ModuleStack } from "@/components/ModuleStack";
 import { ReactionCore } from "@/components/ReactionCore";
 import { ToolRack } from "@/components/ToolRack";
 import { StatusLamp } from "@/components/StatusLamp";
 import { TransmutationApparatus } from "@/components/pixel/PixelAssets";
+import { useTranslation } from "@/lib/i18n";
+import { APP_VERSION, APP_BUILD_CODE } from "@/lib/version";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,17 +23,8 @@ export const Route = createFileRoute("/")({
   component: Overview,
 });
 
-const TOOLS = [
-  { name: "Molar Mass", formula: "g/mol", icon: Beaker, status: "active" as const },
-  { name: "Stoichiometry", formula: "ξ = min(nᵢ/νᵢ)", icon: Sigma, status: "active" as const },
-  { name: "Dilution", formula: "C₁V₁=C₂V₂", icon: FlaskConical, status: "planned" as const },
-  { name: "Equations", formula: "coefficient solver", icon: Sigma, status: "active" as const },
-  { name: "Periodic Table", formula: "118 elements", icon: Atom, status: "active" as const },
-  { name: "Lab Notes", formula: "local ledger", icon: NotebookPen, status: "planned" as const },
-  { name: "Timers", formula: "reaction clock", icon: Timer, status: "planned" as const },
-];
-
 function Overview() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [stoichiometryRecords, setStoichiometryRecords] = useState(readStoichiometryCount);
 
@@ -45,18 +38,59 @@ function Overview() {
     };
   }, []);
 
+  const toolNames = t((d) => d.toolNames);
+  const TOOLS = [
+    { name: toolNames.molarMass, formula: "g/mol", icon: Beaker, status: "active" as const },
+    {
+      name: toolNames.stoichiometry,
+      formula: "ξ = min(nᵢ/νᵢ)",
+      icon: Sigma,
+      status: "active" as const,
+    },
+    {
+      name: toolNames.dilution,
+      formula: "C₁V₁=C₂V₂",
+      icon: FlaskConical,
+      status: "active" as const,
+    },
+    { name: toolNames.idealGas, formula: "PV=nRT", icon: Thermometer, status: "active" as const },
+    {
+      name: toolNames.equations,
+      formula: "coefficient solver",
+      icon: Sigma,
+      status: "active" as const,
+    },
+    {
+      name: toolNames.periodicTable,
+      formula: "118 elements",
+      icon: Atom,
+      status: "active" as const,
+    },
+    {
+      name: toolNames.labNotes,
+      formula: "local ledger",
+      icon: NotebookPen,
+      status: "active" as const,
+    },
+    { name: toolNames.timers, formula: "reaction clock", icon: Timer, status: "active" as const },
+  ];
+
   const toolRoutes: Record<string, string> = {
-    "Molar Mass": "/calculators",
-    Stoichiometry: "/calculators",
-    "Periodic Table": "/periodic-table",
-    Equations: "/equations",
+    [toolNames.molarMass]: "/calculators",
+    [toolNames.stoichiometry]: "/calculators",
+    [toolNames.dilution]: "/calculators",
+    [toolNames.idealGas]: "/calculators",
+    [toolNames.periodicTable]: "/periodic-table",
+    [toolNames.equations]: "/equations",
+    [toolNames.labNotes]: "/lab-notes",
+    [toolNames.timers]: "/timers",
   };
 
   const openTool = (name: string) => {
     const route = toolRoutes[name];
     if (!route) return;
     navigate({ to: route });
-    if (name === "Stoichiometry") {
+    if (name === toolNames.stoichiometry) {
       setTimeout(() => window.dispatchEvent(new Event("molaris:open-stoichiometry")), 100);
     }
   };
@@ -68,23 +102,22 @@ function Overview() {
         <div>
           <div className="mb-2 flex items-center gap-2 font-mono text-[8px] tracking-[0.32em] text-copper/80">
             <span className="h-1.5 w-1.5 bg-copper" />
-            MOLARIS / BUILD 040
+            {t((d) => d.overview.buildLine)} {APP_BUILD_CODE}
           </div>
           <h1 className="max-w-2xl text-2xl font-semibold tracking-[-0.03em] text-foreground">
-            A local workbench for chemical thought.
+            {t((d) => d.overview.heroTitle)}
           </h1>
           <p className="mt-2 max-w-xl text-xs leading-relaxed text-muted-foreground">
-            Four working instruments: molar mass, balanced equations, stoichiometric yield and a
-            complete 118-element periodic reference.
+            {t((d) => d.overview.heroDescription)}
           </p>
         </div>
         <div className="build-plate">
-          <span className="text-positive">SHELL ONLINE</span>
-          <span className="text-cyan">MOLAR MASS / READY</span>
-          <span className="text-cyan">STOICHIOMETRY / READY</span>
-          <span className="text-cyan">EQUATIONS / READY</span>
-          <span className="text-copper">PERIODIC DATA / 118</span>
-          <span className="text-muted-foreground/40">NETWORK / DISABLED</span>
+          <span className="text-positive">{t((d) => d.overview.shellOnline)}</span>
+          <span className="text-cyan">{t((d) => d.overview.molarMassReady)}</span>
+          <span className="text-cyan">{t((d) => d.overview.stoichiometryReady)}</span>
+          <span className="text-cyan">{t((d) => d.overview.equationsReady)}</span>
+          <span className="text-copper">{t((d) => d.overview.periodicData)}</span>
+          <span className="text-muted-foreground/40">{t((d) => d.overview.networkDisabled)}</span>
         </div>
       </header>
 
@@ -94,16 +127,24 @@ function Overview() {
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
         {/* Left: Module stack + instruments */}
         <div className="space-y-4">
-          <ArcanePanel title="WORKBENCH INDEX" hint="local engines" serial="WI-001">
+          <ArcanePanel
+            title={t((d) => d.overview.workbenchIndex)}
+            hint={t((d) => d.overview.localEngines)}
+            serial="WI-001"
+          >
             <ModuleStack />
           </ArcanePanel>
 
           {/* Instrument bay */}
-          <ArcanePanel title="INSTRUMENT BAY" hint="active modules" serial="IB-001">
+          <ArcanePanel
+            title={t((d) => d.overview.instrumentBay)}
+            hint={t((d) => d.overview.activeModules)}
+            serial="IB-001"
+          >
             <ToolRack
-              tools={TOOLS.map((t) => ({
-                ...t,
-                onClick: toolRoutes[t.name] ? () => openTool(t.name) : undefined,
+              tools={TOOLS.map((tool) => ({
+                ...tool,
+                onClick: toolRoutes[tool.name] ? () => openTool(tool.name) : undefined,
               }))}
             />
           </ArcanePanel>
@@ -111,7 +152,12 @@ function Overview() {
 
         {/* Right: Reaction Core */}
         <div className="space-y-4">
-          <ArcanePanel title="REACTION CORE" hint="idle" variant="screen" serial="RC-001">
+          <ArcanePanel
+            title={t((d) => d.overview.reactionCore)}
+            hint={t((d) => d.overview.idle)}
+            variant="screen"
+            serial="RC-001"
+          >
             <div className="reaction-core-frame relative grid min-h-[300px] place-items-center overflow-hidden">
               <div className="absolute inset-0 tech-grid opacity-40" />
               <div className="absolute opacity-20">
@@ -119,34 +165,72 @@ function Overview() {
               </div>
               <TransmutationApparatus size={220} className="relative z-10" />
               <div className="absolute bottom-2 left-2 font-mono text-[7px] tracking-[0.22em] text-muted-foreground/40">
-                SPECIMEN AP-04 / STANDBY
+                {t((d) => d.overview.specimenStandby)}
               </div>
             </div>
             <div className="mt-2 grid grid-cols-3 gap-1">
-              <StatusCell label="RUNTIME" value="LOCAL" tone="positive" />
               <StatusCell
-                label="STOICH LOG"
+                label={t((d) => d.overview.statusRuntime)}
+                value={t((d) => d.overview.statusRuntimeValue)}
+                tone="positive"
+              />
+              <StatusCell
+                label={t((d) => d.overview.statusStoichLog)}
                 value={String(stoichiometryRecords).padStart(2, "0")}
               />
-              <StatusCell label="BUILD" value="0.4.0" />
+              <StatusCell label={t((d) => d.overview.statusBuild)} value={APP_VERSION} />
             </div>
           </ArcanePanel>
 
           {/* System status */}
-          <ArcanePanel title="SYSTEM" hint="status" variant="cartridge" serial="SY-001">
+          <ArcanePanel
+            title={t((d) => d.overview.system)}
+            hint={t((d) => d.overview.status)}
+            variant="cartridge"
+            serial="SY-001"
+          >
             <div className="space-y-2">
-              <SystemRow label="ENGINE" status="ready" value="MOLAR MASS" />
-              <SystemRow label="ENGINE" status="ready" value="EQUATIONS" />
-              <SystemRow label="ENGINE" status="ready" value="STOICHIOMETRY" />
-              <SystemRow label="ENGINE" status="ready" value="PERIODIC TABLE" />
-              <SystemRow label="ENGINE" status="planned" value="DILUTION" />
-              <SystemRow label="ENGINE" status="planned" value="IDEAL GAS" />
+              <SystemRow
+                label={t((d) => d.overview.engineLabel)}
+                status="ready"
+                value={toolNames.molarMass}
+              />
+              <SystemRow
+                label={t((d) => d.overview.engineLabel)}
+                status="ready"
+                value={toolNames.equations}
+              />
+              <SystemRow
+                label={t((d) => d.overview.engineLabel)}
+                status="ready"
+                value={toolNames.stoichiometry}
+              />
+              <SystemRow
+                label={t((d) => d.overview.engineLabel)}
+                status="ready"
+                value={t((d) => d.periodicTable.pageTitle)}
+              />
+              <SystemRow
+                label={t((d) => d.overview.engineLabel)}
+                status="ready"
+                value={t((d) => d.overview.dilutionEngine)}
+              />
+              <SystemRow
+                label={t((d) => d.overview.engineLabel)}
+                status="ready"
+                value={t((d) => d.overview.idealGasEngine)}
+              />
+              <SystemRow
+                label={t((d) => d.overview.engineLabel)}
+                status="ready"
+                value={t((d) => d.overview.redoxEngine)}
+              />
             </div>
           </ArcanePanel>
         </div>
       </div>
 
-      <SectionDivider label="RELEASE HISTORY" />
+      <SectionDivider label={t((d) => d.overview.releaseHistory)} />
 
       <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
         <ReleasePanel />
@@ -176,6 +260,7 @@ function SystemRow({
   status: "ready" | "planned";
   value: string;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="flex items-center justify-between border-b border-border/50 py-1 last:border-0">
       <div className="flex items-center gap-2">
@@ -184,42 +269,25 @@ function SystemRow({
         <span className="font-mono text-[10px] text-foreground">{value}</span>
       </div>
       <ModuleBadge tone={status === "ready" ? "positive" : "planned"}>
-        {status === "ready" ? "READY" : "PLANNED"}
+        {status === "ready" ? t((d) => d.common.ready) : t((d) => d.common.planned)}
       </ModuleBadge>
     </div>
   );
 }
 
 function ReleasePanel() {
+  const { t } = useTranslation();
+  const releases = t((d) => d.overview.releases);
   return (
-    <ArcanePanel title="RELEASE RAIL" hint="version history" serial="RR-001">
+    <ArcanePanel
+      title={t((d) => d.overview.releaseRail)}
+      hint={t((d) => d.overview.versionHistory)}
+      serial="RR-001"
+    >
       <div className="space-y-3">
-        <ReleaseRow
-          version="0.1"
-          title="Interface shell"
-          description="Desktop frame, navigation, appearance settings and local architecture."
-        />
-        <ReleaseRow
-          version="0.2"
-          title="Molar Mass & periodic data"
-          description="Formula parser, molar-mass engine and full 118-element periodic table."
-        />
-        <ReleaseRow
-          version="0.3"
-          title="Equation balancer"
-          description="Chemical equation balancing with exact linear algebra and element conservation."
-        />
-        <ReleaseRow
-          version="0.3.1"
-          title="Visual identity"
-          description="Pixel alchemy laboratory aesthetic, instrument panels and cohesive design system."
-        />
-        <ReleaseRow
-          version="0.4.0"
-          title="Stoichiometry bench"
-          description="Measured reagent feeds, limiting analysis, excess, yield and an original four-frame apparatus."
-          current
-        />
+        {releases.map((release, index) => (
+          <ReleaseRow key={release.version} {...release} current={index === releases.length - 1} />
+        ))}
       </div>
     </ArcanePanel>
   );
@@ -248,6 +316,7 @@ function ReleaseRow({
   description: string;
   current?: boolean;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="grid grid-cols-[42px_1fr_auto] items-start gap-3 border-b border-border/50 pb-3 last:border-0 last:pb-0">
       <span
@@ -259,25 +328,27 @@ function ReleaseRow({
         <div className="text-xs font-medium text-foreground">{title}</div>
         <p className="mt-1 text-[10px] leading-relaxed text-muted-foreground/60">{description}</p>
       </div>
-      {current && <ModuleBadge tone="positive">CURRENT</ModuleBadge>}
+      {current && <ModuleBadge tone="positive">{t((d) => d.overview.current)}</ModuleBadge>}
     </div>
   );
 }
 
 function PrinciplesPanel() {
+  const { t } = useTranslation();
   return (
-    <ArcanePanel title="OPERATING PRINCIPLES" hint="fixed constraints" serial="OP-001">
+    <ArcanePanel
+      title={t((d) => d.overview.operatingPrinciples)}
+      hint={t((d) => d.overview.fixedConstraints)}
+      serial="OP-001"
+    >
       <div className="grid gap-2 sm:grid-cols-2">
-        {[
-          ["01", "Local first", "No account, cloud or remote database."],
-          ["02", "Transparent", "No invented chemistry or pretend calculations."],
-          ["03", "Fast", "Small bundle and restrained animation."],
-          ["04", "Ownable", "Plain files, export paths and offline state."],
-        ].map(([number, title, text]) => (
-          <div key={number} className="border border-border bg-panel-inner p-2.5">
-            <span className="font-mono text-[8px] text-copper/60">{number}</span>
-            <div className="mt-2 text-xs font-medium text-foreground">{title}</div>
-            <p className="mt-1 text-[10px] leading-relaxed text-muted-foreground/60">{text}</p>
+        {t((d) => d.overview.principles).map((principle) => (
+          <div key={principle.number} className="border border-border bg-panel-inner p-2.5">
+            <span className="font-mono text-[8px] text-copper/60">{principle.number}</span>
+            <div className="mt-2 text-xs font-medium text-foreground">{principle.title}</div>
+            <p className="mt-1 text-[10px] leading-relaxed text-muted-foreground/60">
+              {principle.text}
+            </p>
           </div>
         ))}
       </div>

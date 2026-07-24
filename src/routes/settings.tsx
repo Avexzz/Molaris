@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArcanePanel, PageHeader } from "@/components/ArcanePanel";
 import { usePreferences, type Density } from "@/lib/preferences";
+import { useTranslation, type Language } from "@/lib/i18n";
+import { APP_VERSION } from "@/lib/version";
 
 export const Route = createFileRoute("/settings")({
   head: () => ({
@@ -14,69 +16,92 @@ export const Route = createFileRoute("/settings")({
 
 function SettingsPage() {
   const [prefs, setPrefs] = usePreferences();
+  const { t, setLanguage } = useTranslation();
 
   return (
     <>
       <PageHeader
-        title="Settings"
-        description="Instrument configuration. Preferences are saved on this device."
+        title={t((d) => d.settings.pageTitle)}
+        description={t((d) => d.settings.pageDescription)}
       />
 
       <div className="grid gap-4 lg:grid-cols-2">
-        {/* Density controls */}
-        <ArcanePanel title="INTERFACE DENSITY" hint="adjust spacing and sizing">
-          <div className="grid grid-cols-3 gap-1.5">
-            {(["compact", "cozy", "comfy"] as Density[]).map((d) => (
+        {/* Language */}
+        <ArcanePanel title={t((d) => d.settings.language)} hint={t((d) => d.settings.languageHint)}>
+          <div className="grid grid-cols-2 gap-1.5">
+            {(["en", "pt"] as Language[]).map((lng) => (
               <button
-                key={d}
-                onClick={() => setPrefs({ density: d })}
-                className={`border px-3 py-2 text-xs capitalize transition-colors duration-150 ${
-                  prefs.density === d
+                key={lng}
+                onClick={() => setLanguage(lng)}
+                className={`border px-3 py-2 text-xs transition-colors duration-150 ${
+                  prefs.language === lng
                     ? "border-copper bg-copper/10 text-copper"
                     : "border-border bg-panel-elevated text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {d}
+                {t((d) => d.settings.languageOptions[lng])}
               </button>
             ))}
           </div>
           <p className="mt-2 text-[10px] text-muted-foreground/60">
-            Compact fits more on smaller displays. Comfy is easier on the eyes.
+            {t((d) => d.settings.languageBody)}
+          </p>
+        </ArcanePanel>
+
+        {/* Density controls */}
+        <ArcanePanel title={t((d) => d.settings.density)} hint={t((d) => d.settings.densityHint)}>
+          <div className="grid grid-cols-3 gap-1.5">
+            {(["compact", "cozy", "comfy"] as Density[]).map((dens) => (
+              <button
+                key={dens}
+                onClick={() => setPrefs({ density: dens })}
+                className={`border px-3 py-2 text-xs capitalize transition-colors duration-150 ${
+                  prefs.density === dens
+                    ? "border-copper bg-copper/10 text-copper"
+                    : "border-border bg-panel-elevated text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {t((d) => d.settings.densityOptions[dens])}
+              </button>
+            ))}
+          </div>
+          <p className="mt-2 text-[10px] text-muted-foreground/60">
+            {t((d) => d.settings.densityBody)}
           </p>
         </ArcanePanel>
 
         {/* Motion */}
-        <ArcanePanel title="MOTION" hint="animation and transition control">
+        <ArcanePanel title={t((d) => d.settings.motion)} hint={t((d) => d.settings.motionHint)}>
           <Toggle
-            label="Reduce motion"
-            hint="Disables the reaction core animation and transitions."
+            label={t((d) => d.settings.reducedMotion)}
+            hint={t((d) => d.settings.reducedMotionBody)}
             value={prefs.reducedMotion}
             onChange={(v) => setPrefs({ reducedMotion: v })}
           />
         </ArcanePanel>
 
         {/* Sidebar */}
-        <ArcanePanel title="SIDEBAR" hint="layout behavior">
+        <ArcanePanel title={t((d) => d.settings.sidebar)} hint={t((d) => d.settings.sidebarHint)}>
           <Toggle
-            label="Start collapsed"
-            hint="Show only icons on launch."
+            label={t((d) => d.settings.startCollapsed)}
+            hint={t((d) => d.settings.startCollapsedBody)}
             value={prefs.sidebarCollapsed}
             onChange={(v) => setPrefs({ sidebarCollapsed: v })}
           />
         </ArcanePanel>
 
         {/* About / System info */}
-        <ArcanePanel title="SYSTEM" hint="build information">
+        <ArcanePanel title={t((d) => d.settings.system)} hint={t((d) => d.settings.systemHint)}>
           <div className="border border-border bg-panel-inner p-2.5">
             <dl className="grid grid-cols-[100px_1fr] gap-y-1.5 font-mono text-[10px]">
-              <dt className="text-muted-foreground/60">BUILD</dt>
-              <dd className="text-foreground">0.1.0 · shell</dd>
-              <dt className="text-muted-foreground/60">RUNTIME</dt>
-              <dd className="text-foreground">web · electron-ready</dd>
-              <dt className="text-muted-foreground/60">NETWORK</dt>
-              <dd className="text-positive">offline · local only</dd>
-              <dt className="text-muted-foreground/60">LICENSE</dt>
-              <dd className="text-foreground">internal</dd>
+              <dt className="text-muted-foreground/60">{t((d) => d.settings.build)}</dt>
+              <dd className="text-foreground">{t((d) => d.settings.buildValue(APP_VERSION))}</dd>
+              <dt className="text-muted-foreground/60">{t((d) => d.settings.runtime)}</dt>
+              <dd className="text-foreground">{t((d) => d.settings.runtimeValue)}</dd>
+              <dt className="text-muted-foreground/60">{t((d) => d.settings.network)}</dt>
+              <dd className="text-positive">{t((d) => d.settings.networkValue)}</dd>
+              <dt className="text-muted-foreground/60">{t((d) => d.settings.license)}</dt>
+              <dd className="text-foreground">{t((d) => d.settings.licenseValue)}</dd>
             </dl>
           </div>
         </ArcanePanel>
