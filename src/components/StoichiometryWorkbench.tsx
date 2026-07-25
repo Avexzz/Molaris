@@ -18,6 +18,10 @@ import {
   type Unit,
 } from "@/lib/chemistry/stoichiometry";
 import { useTranslation } from "@/lib/i18n";
+import {
+  minSignificantFigures,
+  formatSignificantFigures,
+} from "@/lib/chemistry/significant-figures";
 
 type ReagentDraft = {
   id: string;
@@ -602,6 +606,16 @@ export function StoichiometryWorkbench() {
                     <small>g</small>
                   </strong>
                   <em>{result.targetSpecies}</em>
+                  {(() => {
+                    const sigFigs = minSignificantFigures(draft.reagents.map((r) => r.amount));
+                    return sigFigs > 0 ? (
+                      <em>
+                        {t((d) => d.common.measuredPrecision)} ·{" "}
+                        {formatSignificantFigures(result.targetMassG, sigFigs)} g (
+                        {t((d) => d.common.sigFigs(sigFigs))})
+                      </em>
+                    ) : null;
+                  })()}
                 </div>
                 <div className="mt-2 grid gap-2 sm:grid-cols-3">
                   <ResultCell

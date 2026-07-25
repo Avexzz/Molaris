@@ -91,6 +91,7 @@ function LabNotesPage() {
         <ArcanePanel
           title={t((d) => d.labNotes.archive)}
           hint={t((d) => d.labNotes.entries(list.length))}
+          variant="terminal"
         >
           {/* Search input */}
           <div className="mb-2">
@@ -149,6 +150,7 @@ function LabNotesPage() {
         <ArcanePanel
           title={t((d) => d.labNotes.editor)}
           hint={selected ? t((d) => d.labNotes.editing) : t((d) => d.labNotes.noSelection)}
+          variant="instrument"
         >
           {selected ? (
             <NoteEditor

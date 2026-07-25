@@ -7,6 +7,7 @@
  */
 
 import { parseFormula } from "./formula-parser";
+import { parseChargedSpecies, formatChargedSpecies } from "./ionic-species";
 import type { ParsedTerm, ParsedFormula } from "./types";
 
 // ---------------------------------------------------------------------------
@@ -19,6 +20,7 @@ export type SpeciesInfo = {
   formula: string;
   side: EquationSide;
   elementCounts: Map<string, number>;
+  charge: number;
 };
 
 export type BalancedResult = {
@@ -159,7 +161,11 @@ function splitEquation(input: string):
 }
 
 function splitSpecies(sideStr: string): string[] | EquationError {
-  const parts = sideStr.split(/\s*\+\s*/);
+  // A '+' only separates species when it has whitespace before it. A '+'
+  // glued directly onto the previous character (Na+, Fe^2+) is a charge, not
+  // a separator — chemists always write the separator with surrounding
+  // spaces, so this stays unambiguous.
+  const parts = sideStr.split(/(?<=\s)\+\s*/);
   const result: string[] = [];
   for (const part of parts) {
     const trimmed = part.trim();
@@ -345,15 +351,6 @@ export function balanceEquation(input: string): BalancedResult | EquationError {
     return { message: `Input exceeds maximum length of ${MAX_INPUT_LENGTH} characters` };
   }
 
-  // Check for ionic charge / electron notation
-  const asciiCharge = /[A-Za-z0-9\])](?:\d*[+-])(?=\s*(?:\+|->|=>|=|→|⇌|$))/;
-  if (/[\u207A\u207B]/.test(input) || /\^[+-]/.test(input) || asciiCharge.test(input)) {
-    return { message: "Charged species are planned for the redox engine." };
-  }
-  if (/\be-\b/.test(input) || /\belectron/i.test(input)) {
-    return { message: "Charged species are planned for the redox engine." };
-  }
-
   // Split equation
   const split = splitEquation(input);
   if ("message" in split) return split;
@@ -378,10 +375,24 @@ export function balanceEquation(input: string): BalancedResult | EquationError {
     if (typeof stripped !== "string") {
       return { message: `Error in reagent '${rawFormula}': ${stripped.message}` };
     }
+    const charged = parseChargedSpecies(stripped);
+    if ("message" in charged) {
+      return { message: `Error in reagent '${rawFormula}': ${charged.message}` };
+    }
+    if (charged.isElectron) {
+      allSpecies.push({
+        formula: "e-",
+        side: "reagent",
+        elementCounts: new Map(),
+        charge: charged.charge,
+      });
+      continue;
+    }
     try {
-      const { ast } = parseFormula(stripped);
+      const { ast } = parseFormula(charged.formula);
       const elementCounts = collectAtomsFromAst(ast);
-      allSpecies.push({ formula: stripped, side: "reagent", elementCounts });
+      const formula = formatChargedSpecies(charged.formula, charged.charge);
+      allSpecies.push({ formula, side: "reagent", elementCounts, charge: charged.charge });
     } catch (e) {
       return {
         message: `Error in reagent '${rawFormula}': ${
@@ -396,10 +407,24 @@ export function balanceEquation(input: string): BalancedResult | EquationError {
     if (typeof stripped !== "string") {
       return { message: `Error in product '${rawFormula}': ${stripped.message}` };
     }
+    const charged = parseChargedSpecies(stripped);
+    if ("message" in charged) {
+      return { message: `Error in product '${rawFormula}': ${charged.message}` };
+    }
+    if (charged.isElectron) {
+      allSpecies.push({
+        formula: "e-",
+        side: "product",
+        elementCounts: new Map(),
+        charge: charged.charge,
+      });
+      continue;
+    }
     try {
-      const { ast } = parseFormula(stripped);
+      const { ast } = parseFormula(charged.formula);
       const elementCounts = collectAtomsFromAst(ast);
-      allSpecies.push({ formula: stripped, side: "product", elementCounts });
+      const formula = formatChargedSpecies(charged.formula, charged.charge);
+      allSpecies.push({ formula, side: "product", elementCounts, charge: charged.charge });
     } catch (e) {
       return {
         message: `Error in product '${rawFormula}': ${
@@ -441,7 +466,7 @@ export function balanceEquation(input: string): BalancedResult | EquationError {
   }
 
   // Build stoichiometric matrix
-  // Rows = elements, columns = species
+  // Rows = elements plus one charge-conservation row, columns = species
   // Reagent species: positive counts
   // Product species: negative counts (so null space gives balance)
   const nRows = elements.length;
@@ -458,11 +483,18 @@ export function balanceEquation(input: string): BalancedResult | EquationError {
     mat.push(row);
   }
 
+  const chargeRow: BigFraction[] = [];
+  for (let j = 0; j < nCols; j++) {
+    const sign = allSpecies[j].side === "reagent" ? 1n : -1n;
+    chargeRow.push(bf(BigInt(allSpecies[j].charge) * sign));
+  }
+  mat.push(chargeRow);
+
   // Find null space
   const basis = nullSpace(mat);
 
   if (basis.length === 0) {
-    return { message: "This equation cannot be balanced with neutral species" };
+    return { message: "This equation cannot be balanced" };
   }
 
   if (basis.length > 1) {
@@ -484,7 +516,7 @@ export function balanceEquation(input: string): BalancedResult | EquationError {
   }
 
   if (hasPositive && hasNegative) {
-    return { message: "This equation cannot be balanced with neutral species" };
+    return { message: "This equation cannot be balanced" };
   }
 
   // Convert to integers: multiply by LCM of denominators
@@ -510,7 +542,7 @@ export function balanceEquation(input: string): BalancedResult | EquationError {
   // Validate: no zero coefficients, all positive
   for (let i = 0; i < intCoeffs.length; i++) {
     if (intCoeffs[i] <= 0n) {
-      return { message: "This equation cannot be balanced with neutral species" };
+      return { message: "This equation cannot be balanced" };
     }
     if (intCoeffs[i] > BigInt(MAX_COEFFICIENT)) {
       return { message: `Coefficients exceed maximum of ${MAX_COEFFICIENT}` };
@@ -520,6 +552,8 @@ export function balanceEquation(input: string): BalancedResult | EquationError {
   // Verify conservation
   const leftCounts = new Map<string, number>();
   const rightCounts = new Map<string, number>();
+  let leftCharge = 0;
+  let rightCharge = 0;
   for (let j = 0; j < allSpecies.length; j++) {
     const coeff = Number(intCoeffs[j]);
     for (const [el, count] of allSpecies[j].elementCounts) {
@@ -529,6 +563,16 @@ export function balanceEquation(input: string): BalancedResult | EquationError {
         rightCounts.set(el, (rightCounts.get(el) ?? 0) + count * coeff);
       }
     }
+    const chargeContribution = allSpecies[j].charge * coeff;
+    if (allSpecies[j].side === "reagent") leftCharge += chargeContribution;
+    else rightCharge += chargeContribution;
+  }
+
+  const hasCharge = allSpecies.some((s) => s.charge !== 0);
+  if (hasCharge) {
+    leftCounts.set("±", leftCharge);
+    rightCounts.set("±", rightCharge);
+    elements.push("±");
   }
 
   let isConserved = true;

@@ -487,6 +487,20 @@
   animation: sparkle 4s steps(1) infinite;
 }
 
+@keyframes familiar-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+.familiar-bob {
+  animation: familiar-bob 2.8s steps(6) infinite;
+  transform-origin: center;
+}
+
 @keyframes blink {
   0%,
   45%,
@@ -954,6 +968,136 @@
   border-top: 1px solid color-mix(in oklab, var(--copper) 50%, transparent);
   content: "";
   pointer-events: none;
+}
+
+/* --- ambient glow (whole-app living background) ------------------------ */
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ambient-blob {
+  position: absolute;
+  width: 42vw;
+  height: 42vw;
+  min-width: 340px;
+  min-height: 340px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.3;
+}
+.ambient-blob-cyan {
+  top: -12%;
+  left: -8%;
+  background: var(--cyan);
+  animation: ambient-drift-a 22s steps(22) infinite alternate;
+}
+.ambient-blob-violet {
+  right: -10%;
+  bottom: -16%;
+  background: var(--violet);
+  animation: ambient-drift-b 27s steps(27) infinite alternate;
+}
+.ambient-blob-copper {
+  right: 12%;
+  top: 30%;
+  background: var(--copper);
+  opacity: 0.22;
+  animation: ambient-drift-c 19s steps(19) infinite alternate;
+}
+@keyframes ambient-drift-a {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(5vw, 4vh) scale(1.15);
+  }
+}
+@keyframes ambient-drift-b {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-4vw, -5vh) scale(1.12);
+  }
+}
+@keyframes ambient-drift-c {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-3vw, 4vh) scale(0.92);
+  }
+}
+
+/* --- jar bubbles (lab companion habitat) -------------------------------- */
+@keyframes jar-bubble-rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-52px) scale(0.6);
+    opacity: 0;
+  }
+}
+.jar-bubble {
+  position: absolute;
+  bottom: 14px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 4px var(--cyan);
+  animation: jar-bubble-rise 3.6s steps(18) infinite;
+}
+
+/* --- hero frame (reaction core) --------------------------------------- */
+.hero-frame {
+  border-radius: 10px;
+  background:
+    radial-gradient(120% 100% at 12% 0%, rgba(100, 230, 223, 0.12), transparent 55%),
+    radial-gradient(100% 100% at 88% 100%, rgba(133, 116, 216, 0.16), transparent 55%),
+    linear-gradient(180deg, var(--panel) 0%, var(--panel-inner) 100%);
+  border: 1px solid color-mix(in oklab, var(--cyan) 24%, var(--border));
+  box-shadow:
+    0 0 0 1px rgba(100, 230, 223, 0.05),
+    0 10px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* --- specimen jar (lab companion) -------------------------------------- */
+.specimen-jar-panel {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--panel) 0%, var(--panel-inner) 100%);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.specimen-jar {
+  position: relative;
+  display: grid;
+  width: 6.25rem;
+  height: 6.25rem;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid color-mix(in oklab, var(--violet) 45%, var(--border));
+  background:
+    radial-gradient(60% 60% at 50% 32%, rgba(133, 116, 216, 0.28), transparent 70%),
+    radial-gradient(80% 80% at 50% 100%, rgba(100, 230, 223, 0.1), transparent 70%),
+    var(--background);
+  box-shadow:
+    inset 0 0 22px rgba(133, 116, 216, 0.28),
+    inset 0 -8px 16px rgba(0, 0, 0, 0.4),
+    0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
 /* --- panel variants --------------------------------------------------- */

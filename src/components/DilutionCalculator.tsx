@@ -5,6 +5,10 @@ import { ArcanePanel } from "./ArcanePanel";
 import { PixelFlask } from "./pixel/PixelAssets";
 import { useTranslation } from "@/lib/i18n";
 import { solveDilution, type DilutionResult, type DilutionTarget } from "@/lib/chemistry/dilution";
+import {
+  minSignificantFigures,
+  formatSignificantFigures,
+} from "@/lib/chemistry/significant-figures";
 
 type FieldValues = { c1: string; v1: string; c2: string; v2: string };
 
@@ -245,6 +249,18 @@ export function DilutionCalculator() {
             <div className="yield-readout">
               <span>{fieldLabels[result.target].toUpperCase()}</span>
               <strong>{formatNumber(result.value)}</strong>
+              {(() => {
+                const sigFigs = minSignificantFigures(
+                  FIELDS.filter((f) => f !== result.target).map((f) => values[f]),
+                );
+                return sigFigs > 0 ? (
+                  <em>
+                    {t((d) => d.common.measuredPrecision)} ·{" "}
+                    {formatSignificantFigures(result.value, sigFigs)} (
+                    {t((d) => d.common.sigFigs(sigFigs))})
+                  </em>
+                ) : null;
+              })()}
             </div>
             <div className="mt-3 border border-border bg-panel-inner">
               <div className="border-b border-border px-3 py-1.5">

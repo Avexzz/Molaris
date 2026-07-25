@@ -20,6 +20,11 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="app-shell flex h-screen flex-col overflow-hidden bg-background text-foreground">
+      <div className="ambient-glow" aria-hidden="true">
+        <div className="ambient-blob ambient-blob-cyan" />
+        <div className="ambient-blob ambient-blob-violet" />
+        <div className="ambient-blob ambient-blob-copper" />
+      </div>
       <TopBar />
       <div className="flex flex-1 overflow-hidden">
         <Sidebar />

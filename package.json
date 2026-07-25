@@ -1,6 +1,6 @@
 {
   "name": "molaris",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Molaris — Arcane Lab OS: an offline desktop assistant for chemistry work",
   "private": true,
   "sideEffects": false,

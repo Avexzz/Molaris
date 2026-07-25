@@ -148,14 +148,48 @@ describe("balanceEquation", () => {
       expect(r).toHaveProperty("message");
     });
 
-    it("ionic charge not supported", () => {
-      const r = balanceEquation("Na+ + Cl- -> NaCl");
-      expect(r).toEqual({ message: "Charged species are planned for the redox engine." });
+    it("rejects charge that does not conserve across the equation", () => {
+      const r = balanceEquation("Na^+ + Cl^- -> NaCl^+");
+      expect(r).toHaveProperty("message");
     });
 
     it("input too long", () => {
       const r = balanceEquation("H2 + O2 -> H2O " + "O2 + ".repeat(100));
       expect(r).toHaveProperty("message");
+    });
+  });
+
+  describe("ionic equations (charge conservation)", () => {
+    it("balances a 1:1:1 precipitation with charge already conserved", () => {
+      const r = expectBalanced("Ag^+ + Cl^- -> AgCl");
+      expect(r.coefficients).toEqual([1, 1, 1]);
+      expect(r.reagents).toEqual(["Ag^+", "Cl^-"]);
+      expect(r.products).toEqual(["AgCl"]);
+    });
+
+    it("balances a precipitation needing a 2:1 species ratio", () => {
+      const r = expectBalanced("Pb^2+ + I^- -> PbI2");
+      expect(r.coefficients).toEqual([1, 2, 1]);
+    });
+
+    it("balances a full ionic redox equation, matching the half-reaction result", () => {
+      const r = expectBalanced("Fe^2+ + MnO4^- + H^+ -> Fe^3+ + Mn^2+ + H2O");
+      expect(r.coefficients).toEqual([5, 1, 8, 5, 1, 4]);
+    });
+
+    it("accepts the electron pseudo-species", () => {
+      const r = expectBalanced("Fe^2+ -> Fe^3+ + e-");
+      expect(r.coefficients).toEqual([1, 1, 1]);
+    });
+
+    it("includes a charge row in the conservation table only when charges are present", () => {
+      const neutral = expectBalanced("H2 + O2 -> H2O");
+      expect(neutral.elements).not.toContain("±");
+
+      const ionic = expectBalanced("Ag^+ + Cl^- -> AgCl");
+      expect(ionic.elements).toContain("±");
+      expect(ionic.leftCounts.get("±")).toBe(0);
+      expect(ionic.rightCounts.get("±")).toBe(0);
     });
   });
 });

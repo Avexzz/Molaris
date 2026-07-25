@@ -7,7 +7,7 @@
     <img src="https://github.com/Avexzz/Molaris/actions/workflows/quality.yml/badge.svg" alt="Quality checks" />
   </a>
   &nbsp;
-  <code>v0.5.0</code>
+  <code>v0.6.0</code>
   &nbsp;
   <code>LOCAL FIRST</code>
   &nbsp;
@@ -24,35 +24,37 @@
   <img src="./docs/pixel-divider.svg" width="78%" alt="" />
 </p>
 
-## Dilution, gas laws, redox — and now in Portuguese
+## Ionic equations, measured precision, and a living lab
 
-`0.5.0` adds two solver instruments — dilution (C1V1 = C2V2) and the ideal
-gas law (PV = nRT) — plus a redox half-reaction balancer built on the
-ion-electron method, complete with unit conversion, worked steps and local
-history. The whole interface now ships in English and Portuguese, switchable
-from the top bar or Settings, defaulting to the device's own language.
+`0.6.0` teaches the equation balancer to conserve charge, not just atoms, so
+full ionic equations (`Ag^+ + Cl^- -> AgCl`) balance directly. Dilution, Ideal
+Gas and Stoichiometry now show a measured-precision readout based on the
+significant figures you actually typed. And the lab has a resident: GLIM, a
+small pixel-art familiar living in a glowing specimen jar on the Overview page.
 
 <p align="center">
   <img src="./docs/transmutation-apparatus.png" width="240" alt="Original Molaris pixel-art transmutation apparatus" />
 </p>
 
-| Available now                          | Queued for the next phase        |
-| -------------------------------------- | -------------------------------- |
-| Molar-mass formula calculator          | Extended ionic reactions         |
-| Dilution and ideal-gas calculators     | Measurement uncertainty          |
-| Chemical equation balancer             | Stable notes and reaction timers |
-| Redox half-reaction balancer           |                                   |
-| Complete 118-element periodic table    |                                   |
-| Stoichiometry and limiting reagents    |                                   |
-| Theoretical and percent yield          |                                   |
-| Element search and keyboard navigation |                                   |
-| Versioned local calculation history    |                                   |
-| Original four-frame pixel apparatus    |                                   |
-| English and Portuguese interface       |                                   |
-| Vite client-side application           |                                   |
-| Frameless Electron window              |                                   |
-| Density and reduced-motion preferences |                                   |
-| Offline architecture and local state   |                                   |
+| Available now                          | Queued for the next phase             |
+| -------------------------------------- | ------------------------------------- |
+| Molar-mass formula calculator          | Multi-species half-reaction balancing |
+| Dilution and ideal-gas calculators     | Broader pixel-art scene variety       |
+| Chemical equation balancer             |                                       |
+| Ionic equations with charge balancing  |                                       |
+| Redox half-reaction balancer           |                                       |
+| Significant-figure precision readouts  |                                       |
+| Complete 118-element periodic table    |                                       |
+| Stoichiometry and limiting reagents    |                                       |
+| Theoretical and percent yield          |                                       |
+| Element search and keyboard navigation |                                       |
+| Versioned local calculation history    |                                       |
+| Original four-frame pixel apparatus    |                                       |
+| English and Portuguese interface       |                                       |
+| Vite client-side application           |                                       |
+| Frameless Electron window              |                                       |
+| Density and reduced-motion preferences |                                       |
+| Offline architecture and local state   |                                       |
 
 ## Interface DNA
 
@@ -98,7 +100,7 @@ npm run test
 npm run build
 ```
 
-The current suite contains 138 deterministic tests. Every push and pull request
+The current suite contains 154 deterministic tests. Every push and pull request
 runs the same checks through GitHub Actions.
 
 ## Package for Windows

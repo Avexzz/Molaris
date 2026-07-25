@@ -27,7 +27,11 @@ function SettingsPage() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Language */}
-        <ArcanePanel title={t((d) => d.settings.language)} hint={t((d) => d.settings.languageHint)}>
+        <ArcanePanel
+          title={t((d) => d.settings.language)}
+          hint={t((d) => d.settings.languageHint)}
+          variant="instrument"
+        >
           <div className="grid grid-cols-2 gap-1.5">
             {(["en", "pt"] as Language[]).map((lng) => (
               <button
@@ -49,7 +53,11 @@ function SettingsPage() {
         </ArcanePanel>
 
         {/* Density controls */}
-        <ArcanePanel title={t((d) => d.settings.density)} hint={t((d) => d.settings.densityHint)}>
+        <ArcanePanel
+          title={t((d) => d.settings.density)}
+          hint={t((d) => d.settings.densityHint)}
+          variant="cartridge"
+        >
           <div className="grid grid-cols-3 gap-1.5">
             {(["compact", "cozy", "comfy"] as Density[]).map((dens) => (
               <button
@@ -71,7 +79,11 @@ function SettingsPage() {
         </ArcanePanel>
 
         {/* Motion */}
-        <ArcanePanel title={t((d) => d.settings.motion)} hint={t((d) => d.settings.motionHint)}>
+        <ArcanePanel
+          title={t((d) => d.settings.motion)}
+          hint={t((d) => d.settings.motionHint)}
+          variant="specimen"
+        >
           <Toggle
             label={t((d) => d.settings.reducedMotion)}
             hint={t((d) => d.settings.reducedMotionBody)}
@@ -81,7 +93,11 @@ function SettingsPage() {
         </ArcanePanel>
 
         {/* Sidebar */}
-        <ArcanePanel title={t((d) => d.settings.sidebar)} hint={t((d) => d.settings.sidebarHint)}>
+        <ArcanePanel
+          title={t((d) => d.settings.sidebar)}
+          hint={t((d) => d.settings.sidebarHint)}
+          variant="specimen"
+        >
           <Toggle
             label={t((d) => d.settings.startCollapsed)}
             hint={t((d) => d.settings.startCollapsedBody)}
@@ -91,7 +107,11 @@ function SettingsPage() {
         </ArcanePanel>
 
         {/* About / System info */}
-        <ArcanePanel title={t((d) => d.settings.system)} hint={t((d) => d.settings.systemHint)}>
+        <ArcanePanel
+          title={t((d) => d.settings.system)}
+          hint={t((d) => d.settings.systemHint)}
+          variant="ledger"
+        >
           <div className="border border-border bg-panel-inner p-2.5">
             <dl className="grid grid-cols-[100px_1fr] gap-y-1.5 font-mono text-[10px]">
               <dt className="text-muted-foreground/60">{t((d) => d.settings.build)}</dt>
@@ -136,8 +156,8 @@ function Toggle({
         }`}
       >
         <span
-          className={`absolute top-0.5 h-3.5 w-3.5 transition-transform duration-150 ${
-            value ? "translate-x-4 bg-copper" : "translate-x-0.5 bg-muted-foreground/50"
+          className={`absolute left-0.5 top-0.5 h-3.5 w-3.5 transition-transform duration-150 ${
+            value ? "translate-x-4 bg-copper" : "translate-x-0 bg-muted-foreground/50"
           }`}
         />
       </button>

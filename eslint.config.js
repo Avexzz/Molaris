@@ -7,7 +7,14 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: ["dist", ".tanstack", "node_modules", "electron-release", "src/routeTree.gen.ts"],
+    ignores: [
+      "dist",
+      ".tanstack",
+      "node_modules",
+      "electron-release",
+      "src/routeTree.gen.ts",
+      "echomos",
+    ],
   },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],

@@ -94,6 +94,138 @@ export function PixelSpark({ size = 16, className = "" }: PixelIconProps) {
   );
 }
 
+export function PixelFamiliar({
+  size = 48,
+  className = "",
+  reduced = false,
+}: PixelIconProps & { reduced?: boolean }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 18 17"
+      style={crispStyle}
+    >
+      <defs>
+        <radialGradient id="familiar-glow" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stopColor="var(--violet)" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="var(--violet)" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle
+        cx="9"
+        cy="8"
+        r="8.5"
+        fill="url(#familiar-glow)"
+        className={reduced ? "" : "sparkle"}
+        style={{ animationDuration: "5s" }}
+      />
+      <ellipse cx="9" cy="15.3" rx="5" ry="1.1" fill="#000" opacity="0.22" />
+      <g className={reduced ? "" : "familiar-bob"}>
+        {/* Body — a round, friendly blob */}
+        <g fill="var(--violet)">
+          <rect x="7" y="1" width="4" height="1" />
+          <rect x="5" y="2" width="8" height="1" />
+          <rect x="3" y="3" width="12" height="1" />
+          <rect x="2" y="4" width="14" height="7" />
+          <rect x="3" y="11" width="12" height="1" />
+          <rect x="5" y="12" width="8" height="1" />
+          <rect x="7" y="13" width="4" height="1" />
+        </g>
+        {/* Copper ear tuft */}
+        <rect x="8" y="0" width="2" height="1" fill="var(--copper-light)" />
+        {/* Shine */}
+        <rect x="4" y="3" width="2" height="2" fill="var(--cyan)" opacity="0.4" />
+        {/* Eyes, with a glossy highlight */}
+        <g className={reduced ? "" : "blink"}>
+          <rect x="5" y="6" width="2" height="2" fill="#0a1018" />
+          <rect x="11" y="6" width="2" height="2" fill="#0a1018" />
+          <rect x="5" y="6" width="1" height="1" fill="#eef6f5" opacity="0.9" />
+          <rect x="11" y="6" width="1" height="1" fill="#eef6f5" opacity="0.9" />
+        </g>
+        {/* Blush */}
+        <rect x="3" y="8" width="1" height="1" fill="var(--copper-light)" opacity="0.75" />
+        <rect x="14" y="8" width="1" height="1" fill="var(--copper-light)" opacity="0.75" />
+        {/* Content little smile */}
+        <rect x="8" y="9" width="2" height="1" fill="#0a1018" />
+        {/* Alchemical collar with two rune motes */}
+        <rect x="3" y="11" width="12" height="1" fill="var(--copper)" opacity="0.9" />
+        <rect x="5" y="11" width="1" height="1" fill="var(--cyan)" />
+        <rect x="12" y="11" width="1" height="1" fill="var(--cyan)" />
+      </g>
+    </svg>
+  );
+}
+
+// Hand-drawn 5x7 bitmap font, just enough glyphs for the MOLARIS wordmark.
+const WORDMARK_FONT: Record<string, string[]> = {
+  M: ["10001", "11011", "10101", "10001", "10001", "10001", "10001"],
+  O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+  L: ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
+  A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+  R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+  I: ["11111", "00100", "00100", "00100", "00100", "00100", "11111"],
+  S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+};
+const WORDMARK_GLYPH_W = 5;
+const WORDMARK_GLYPH_H = 7;
+
+export function PixelWordmark({
+  text,
+  pixel = 2,
+  gap = 1,
+  color = "currentColor",
+  className = "",
+}: {
+  text: string;
+  pixel?: number;
+  gap?: number;
+  color?: string;
+  className?: string;
+}) {
+  const letters = text.toUpperCase().split("");
+  const advance = (WORDMARK_GLYPH_W + gap) * pixel;
+  const width = letters.length * advance - gap * pixel;
+  const height = WORDMARK_GLYPH_H * pixel;
+
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      width={width}
+      height={height}
+      viewBox={`0 0 ${width} ${height}`}
+      style={crispStyle}
+    >
+      {letters.map((ch, li) => {
+        const glyph = WORDMARK_FONT[ch];
+        if (!glyph) return null;
+        const ox = li * advance;
+        return (
+          <g key={`${ch}-${li}`}>
+            {glyph.flatMap((row, ry) =>
+              [...row].map((bit, rx) =>
+                bit === "1" ? (
+                  <rect
+                    key={`${ry}-${rx}`}
+                    x={ox + rx * pixel}
+                    y={ry * pixel}
+                    width={pixel}
+                    height={pixel}
+                    fill={color}
+                  />
+                ) : null,
+              ),
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 export function TransmutationApparatus({
   size = 176,
   active = false,

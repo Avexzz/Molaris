@@ -14,6 +14,7 @@ import { usePreferences } from "@/lib/preferences";
 import { useTranslation, type Dictionary } from "@/lib/i18n";
 import { WorkspaceMenu } from "./WorkspaceMenu";
 import { MolarisLogo } from "./MolarisLogo";
+import { PixelWordmark } from "./pixel/PixelAssets";
 import { StatusLamp } from "./StatusLamp";
 
 type NavItem = {
@@ -100,10 +101,12 @@ export function Sidebar() {
         {!sidebarCollapsed ? (
           <div className="flex items-center gap-2">
             <MolarisLogo size={18} />
-            <div className="flex flex-col">
-              <span className="font-mono text-[10px] font-semibold tracking-[0.2em] text-foreground">
-                {t((d) => d.sidebar.appName)}
-              </span>
+            <div className="flex flex-col gap-0.5">
+              <PixelWordmark
+                text={t((d) => d.sidebar.appName)}
+                pixel={2}
+                className="text-foreground"
+              />
               <span className="font-mono text-[7px] tracking-[0.15em] text-copper/60">
                 {t((d) => d.sidebar.tagline)}
               </span>

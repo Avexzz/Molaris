@@ -7,6 +7,15 @@
 
 import { balanceEquation, type BalancedResult } from "./equation-balancer";
 import { calculateMolarMass } from "./molar-mass";
+import { parseChargedSpecies } from "./ionic-species";
+
+// A charge does not meaningfully change a species' molar mass (electron mass
+// is negligible), so strip any "^2+"/"^-" suffix before costing it out.
+function molarMassOfSpecies(formula: string): ReturnType<typeof calculateMolarMass> {
+  const charged = parseChargedSpecies(formula);
+  const bareFormula = "message" in charged || charged.isElectron ? formula : charged.formula;
+  return calculateMolarMass(bareFormula);
+}
 
 export const STOICHIOMETRY_UNITS = ["mol", "mmol", "g", "kg"] as const;
 export type Unit = (typeof STOICHIOMETRY_UNITS)[number];
@@ -180,7 +189,7 @@ function measuredReagent(
 
   let molarMass: number;
   try {
-    molarMass = calculateMolarMass(formula).totalMass;
+    molarMass = molarMassOfSpecies(formula).totalMass;
   } catch (caught) {
     return error(
       `Could not calculate the molar mass of '${formula}': ${
@@ -232,7 +241,7 @@ function targetData(
     return {
       formula: normalized,
       coefficient,
-      molarMass: calculateMolarMass(normalized).totalMass,
+      molarMass: molarMassOfSpecies(normalized).totalMass,
     };
   } catch (caught) {
     return error(

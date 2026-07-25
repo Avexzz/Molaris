@@ -46,10 +46,10 @@ function ToolSlot({
       type="button"
       disabled={isPlanned}
       onClick={onClick}
-      className={`group relative flex flex-col items-start gap-2 border p-3 text-left transition-all duration-100 ${
+      className={`group relative flex flex-col items-start gap-2 border p-3 text-left transition-all duration-150 ${
         isPlanned
           ? "cursor-not-allowed border-border/50 bg-panel opacity-50"
-          : "border-border bg-panel hover:border-copper/40 hover:bg-panel-elevated panel-cartridge"
+          : "panel-cartridge border-border bg-panel hover:-translate-y-0.5 hover:border-copper/40 hover:bg-panel-elevated hover:shadow-[0_6px_16px_rgba(0,0,0,0.35)]"
       }`}
     >
       {/* Module ID + status */}

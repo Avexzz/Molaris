@@ -21,6 +21,9 @@ export const pt: Dictionary = {
     none: "Nenhum",
     balance: "Balancear",
     optional: "opcional",
+    measuredPrecision: "PRECISÃO MEDIDA",
+    sigFigs: (n: number) =>
+      `${n} algarismo${n === 1 ? "" : "s"} significativo${n === 1 ? "" : "s"}`,
   },
   app: {
     title: "Molaris — Arcane Lab OS",
@@ -111,6 +114,8 @@ export const pt: Dictionary = {
     heroTitle: "Uma bancada local para o pensamento químico.",
     heroDescription:
       "Seis instrumentos ativos: massa molar, diluição, gás ideal, equações balanceadas, rendimento estequiométrico e uma referência periódica completa com 118 elementos.",
+    familiarName: "GLIM",
+    familiarCaption: "familiar do laboratório · em repouso",
     shellOnline: "SHELL ONLINE",
     molarMassReady: "MASSA MOLAR / PRONTO",
     stoichiometryReady: "ESTEQUIOMETRIA / PRONTO",
@@ -175,6 +180,12 @@ export const pt: Dictionary = {
         title: "Diluição, gás e redox",
         description:
           "Instrumentos de diluição e gás ideal, um balanceador redox por semi-reações e interface totalmente em português.",
+      },
+      {
+        version: "0.6.0",
+        title: "Equações iônicas e um laboratório vivo",
+        description:
+          "Equações iônicas com carga balanceada, leituras de precisão medida, um familiar de laboratório no seu jarro e um brilho ambiente por toda a interface.",
       },
     ],
     principles: [
@@ -614,6 +625,7 @@ export const pt: Dictionary = {
     deleteConfirm: (label: string) => `Excluir o cronômetro "${label}"?`,
     resetAriaLabel: "Reiniciar",
     deleteAriaLabel: "Excluir",
+    renameAriaLabel: "Renomear cronômetro",
   },
   settings: {
     pageTitle: "Configurações",

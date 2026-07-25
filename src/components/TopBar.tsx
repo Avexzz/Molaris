@@ -2,6 +2,7 @@ import { Minus, Square, X, Languages } from "lucide-react";
 import { desktop, isElectron } from "@/lib/desktop";
 import { useEffect, useState } from "react";
 import { StatusLamp } from "./StatusLamp";
+import { PixelWordmark } from "./pixel/PixelAssets";
 import { useTranslation } from "@/lib/i18n";
 import { APP_VERSION } from "@/lib/version";
 
@@ -20,9 +21,7 @@ export function TopBar() {
       {/* Left: branding */}
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-2">
-          <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-foreground">
-            MOLARIS
-          </span>
+          <PixelWordmark text="MOLARIS" pixel={2} className="text-foreground" />
           <span className="h-3 w-px bg-border" />
           <span className="font-mono text-[8px] tracking-[0.12em] text-copper/70">
             v{APP_VERSION}

@@ -254,14 +254,15 @@ describe("stoichiometry engine", () => {
       ).toMatchObject({ code: "invalid-yield" });
     });
 
-    it("returns the equation balancer limitation for ionic reactions", () => {
-      const result = calculateStoichiometry(
-        "Na+ + Cl- -> NaCl",
-        { formula: "Na", amount: 1, unit: "mol" },
-        "NaCl",
+    it("supports ionic equations now that the balancer conserves charge", () => {
+      const result = expectResult(
+        calculateStoichiometry(
+          "Na^+ + Cl^- -> NaCl",
+          { formula: "Na^+", amount: 1, unit: "mol" },
+          "NaCl",
+        ),
       );
-      expect(result).toMatchObject({ code: "invalid-equation" });
-      expect("message" in result && result.message).toMatch(/ionic|redox/i);
+      expect(result.targetMol).toBeCloseTo(1, 10);
     });
   });
 });

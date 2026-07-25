@@ -335,6 +335,7 @@ function PeriodicTablePage() {
         <ArcanePanel
           title={t((d) => d.periodicTable.elements)}
           hint={t((d) => d.periodicTable.shownOf(filtered.length))}
+          variant="screen"
         >
           {/* Group numbers header */}
           <div className="density-panel">
@@ -378,6 +379,7 @@ function PeriodicTablePage() {
         <ArcanePanel
           title={t((d) => d.periodicTable.inspection)}
           hint={selected ? selected.symbol : t((d) => d.periodicTable.selectAnElement)}
+          variant="specimen"
           actions={
             selected && (
               <button

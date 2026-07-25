@@ -195,6 +195,7 @@ function EquationsPage() {
             <ArcanePanel
               title={t((d) => d.equations.balancer)}
               hint={t((d) => d.equations.inputHint)}
+              variant="instrument"
             >
               <InstrumentScreen label="EQN-ENGINE" className="p-4">
                 <form onSubmit={handleSubmit}>
@@ -402,6 +403,7 @@ function EquationsPage() {
           <ArcanePanel
             title={t((d) => d.equations.history)}
             hint={`${history.length} / ${MAX_HISTORY}`}
+            variant="ledger"
             actions={
               history.length > 0 ? (
                 <button

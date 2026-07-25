@@ -19,6 +19,8 @@ export const en = {
     none: "None",
     balance: "Balance",
     optional: "optional",
+    measuredPrecision: "MEASURED PRECISION",
+    sigFigs: (n: number) => `${n} sig fig${n === 1 ? "" : "s"}`,
   },
   app: {
     title: "Molaris — Arcane Lab OS",
@@ -106,6 +108,8 @@ export const en = {
     heroTitle: "A local workbench for chemical thought.",
     heroDescription:
       "Six working instruments: molar mass, dilution, ideal gas, balanced equations, stoichiometric yield and a complete 118-element periodic reference.",
+    familiarName: "GLIM",
+    familiarCaption: "lab familiar · idle",
     shellOnline: "SHELL ONLINE",
     molarMassReady: "MOLAR MASS / READY",
     stoichiometryReady: "STOICHIOMETRY / READY",
@@ -169,6 +173,12 @@ export const en = {
         title: "Dilution, gas & redox",
         description:
           "Dilution and ideal-gas instruments, a half-reaction redox balancer and a full Portuguese interface.",
+      },
+      {
+        version: "0.6.0",
+        title: "Ionic equations & a living lab",
+        description:
+          "Charge-balanced ionic equations, measured-precision readouts, a lab familiar in its specimen jar and an ambient glow across the whole shell.",
       },
     ],
     principles: [
@@ -583,6 +593,7 @@ export const en = {
     deleteConfirm: (label: string) => `Delete timer "${label}"?`,
     resetAriaLabel: "Reset",
     deleteAriaLabel: "Delete",
+    renameAriaLabel: "Rename timer",
   },
   settings: {
     pageTitle: "Settings",

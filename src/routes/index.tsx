@@ -6,8 +6,9 @@ import { ModuleStack } from "@/components/ModuleStack";
 import { ReactionCore } from "@/components/ReactionCore";
 import { ToolRack } from "@/components/ToolRack";
 import { StatusLamp } from "@/components/StatusLamp";
-import { TransmutationApparatus } from "@/components/pixel/PixelAssets";
+import { PixelFamiliar, TransmutationApparatus } from "@/components/pixel/PixelAssets";
 import { useTranslation } from "@/lib/i18n";
+import { usePreferences } from "@/lib/preferences";
 import { APP_VERSION, APP_BUILD_CODE } from "@/lib/version";
 
 export const Route = createFileRoute("/")({
@@ -25,6 +26,7 @@ export const Route = createFileRoute("/")({
 
 function Overview() {
   const { t } = useTranslation();
+  const [prefs] = usePreferences();
   const navigate = useNavigate();
   const [stoichiometryRecords, setStoichiometryRecords] = useState(readStoichiometryCount);
 
@@ -98,7 +100,7 @@ function Overview() {
   return (
     <div className="space-y-5">
       {/* Header */}
-      <header className="deck-header">
+      <header className="deck-header relative">
         <div>
           <div className="mb-2 flex items-center gap-2 font-mono text-[8px] tracking-[0.32em] text-copper/80">
             <span className="h-1.5 w-1.5 bg-copper" />
@@ -130,6 +132,7 @@ function Overview() {
           <ArcanePanel
             title={t((d) => d.overview.workbenchIndex)}
             hint={t((d) => d.overview.localEngines)}
+            variant="instrument"
             serial="WI-001"
           >
             <ModuleStack />
@@ -139,6 +142,7 @@ function Overview() {
           <ArcanePanel
             title={t((d) => d.overview.instrumentBay)}
             hint={t((d) => d.overview.activeModules)}
+            variant="terminal"
             serial="IB-001"
           >
             <ToolRack
@@ -148,39 +152,6 @@ function Overview() {
               }))}
             />
           </ArcanePanel>
-        </div>
-
-        {/* Right: Reaction Core */}
-        <div className="space-y-4">
-          <ArcanePanel
-            title={t((d) => d.overview.reactionCore)}
-            hint={t((d) => d.overview.idle)}
-            variant="screen"
-            serial="RC-001"
-          >
-            <div className="reaction-core-frame relative grid min-h-[300px] place-items-center overflow-hidden">
-              <div className="absolute inset-0 tech-grid opacity-40" />
-              <div className="absolute opacity-20">
-                <ReactionCore size={250} />
-              </div>
-              <TransmutationApparatus size={220} className="relative z-10" />
-              <div className="absolute bottom-2 left-2 font-mono text-[7px] tracking-[0.22em] text-muted-foreground/40">
-                {t((d) => d.overview.specimenStandby)}
-              </div>
-            </div>
-            <div className="mt-2 grid grid-cols-3 gap-1">
-              <StatusCell
-                label={t((d) => d.overview.statusRuntime)}
-                value={t((d) => d.overview.statusRuntimeValue)}
-                tone="positive"
-              />
-              <StatusCell
-                label={t((d) => d.overview.statusStoichLog)}
-                value={String(stoichiometryRecords).padStart(2, "0")}
-              />
-              <StatusCell label={t((d) => d.overview.statusBuild)} value={APP_VERSION} />
-            </div>
-          </ArcanePanel>
 
           {/* System status */}
           <ArcanePanel
@@ -189,7 +160,7 @@ function Overview() {
             variant="cartridge"
             serial="SY-001"
           >
-            <div className="space-y-2">
+            <div className="grid gap-2 sm:grid-cols-2">
               <SystemRow
                 label={t((d) => d.overview.engineLabel)}
                 status="ready"
@@ -227,6 +198,62 @@ function Overview() {
               />
             </div>
           </ArcanePanel>
+        </div>
+
+        {/* Right: Reaction Core + companion */}
+        <div className="space-y-4">
+          <div className="hero-frame relative overflow-hidden">
+            <div className="relative z-10 flex items-center justify-between px-3 pt-3">
+              <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-cyan/80">
+                {t((d) => d.overview.reactionCore)}
+              </span>
+              <StatusLamp color="cyan" size={4} pulse />
+            </div>
+            <div className="reaction-core-frame relative grid min-h-[280px] place-items-center overflow-hidden bg-transparent">
+              <div className="absolute inset-0 tech-grid opacity-30" />
+              <div className="absolute opacity-25">
+                <ReactionCore size={250} />
+              </div>
+              <TransmutationApparatus size={210} className="relative z-10" />
+              <div className="absolute bottom-2 left-3 font-mono text-[7px] tracking-[0.22em] text-muted-foreground/40">
+                {t((d) => d.overview.specimenStandby)}
+              </div>
+            </div>
+            <div className="relative z-10 grid grid-cols-3 gap-1 p-3 pt-0">
+              <StatusCell
+                label={t((d) => d.overview.statusRuntime)}
+                value={t((d) => d.overview.statusRuntimeValue)}
+                tone="positive"
+              />
+              <StatusCell
+                label={t((d) => d.overview.statusStoichLog)}
+                value={String(stoichiometryRecords).padStart(2, "0")}
+              />
+              <StatusCell label={t((d) => d.overview.statusBuild)} value={APP_VERSION} />
+            </div>
+          </div>
+
+          {/* Lab companion, in its own specimen jar */}
+          <div className="specimen-jar-panel">
+            <div className="grid place-items-center py-3">
+              <div className="specimen-jar">
+                <PixelFamiliar size={64} reduced={prefs.reducedMotion} />
+                {!prefs.reducedMotion && (
+                  <>
+                    <span className="jar-bubble" style={{ left: "30%", animationDelay: "0s" }} />
+                    <span className="jar-bubble" style={{ left: "55%", animationDelay: "1.2s" }} />
+                    <span className="jar-bubble" style={{ left: "68%", animationDelay: "2.4s" }} />
+                  </>
+                )}
+              </div>
+              <div className="mt-2 font-mono text-[9px] tracking-[0.25em] text-violet">
+                {t((d) => d.overview.familiarName)}
+              </div>
+              <div className="font-mono text-[7px] tracking-[0.15em] text-muted-foreground/50">
+                {t((d) => d.overview.familiarCaption)}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -282,6 +309,7 @@ function ReleasePanel() {
     <ArcanePanel
       title={t((d) => d.overview.releaseRail)}
       hint={t((d) => d.overview.versionHistory)}
+      variant="ledger"
       serial="RR-001"
     >
       <div className="space-y-3">
@@ -339,6 +367,7 @@ function PrinciplesPanel() {
     <ArcanePanel
       title={t((d) => d.overview.operatingPrinciples)}
       hint={t((d) => d.overview.fixedConstraints)}
+      variant="specimen"
       serial="OP-001"
     >
       <div className="grid gap-2 sm:grid-cols-2">

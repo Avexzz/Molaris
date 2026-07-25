@@ -68,8 +68,10 @@ function CalculatorsPage() {
           return (
             <div
               key={key}
-              className={`group relative border bg-panel p-3 transition-colors duration-150 ${
-                isActive ? "border-copper arcane-glow" : "border-border hover:border-copper/40"
+              className={`group relative border bg-panel p-3 transition-all duration-150 ${
+                isActive
+                  ? "border-copper arcane-glow"
+                  : "border-border hover:-translate-y-0.5 hover:border-copper/40 hover:shadow-[0_6px_16px_rgba(0,0,0,0.35)]"
               }`}
             >
               {/* Module number */}

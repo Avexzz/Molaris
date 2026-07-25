@@ -15,6 +15,10 @@ import {
   type VolumeUnit,
   type TemperatureUnit,
 } from "@/lib/chemistry/ideal-gas";
+import {
+  minSignificantFigures,
+  formatSignificantFigures,
+} from "@/lib/chemistry/significant-figures";
 
 type FieldValues = { p: string; v: string; n: string; t: string };
 type Units = { pUnit: PressureUnit; vUnit: VolumeUnit; tUnit: TemperatureUnit };
@@ -366,6 +370,18 @@ export function IdealGasCalculator() {
                 {formatNumber(result.value)}
                 <small>{resultUnit[result.target]}</small>
               </strong>
+              {(() => {
+                const sigFigs = minSignificantFigures(
+                  FIELDS.filter((f) => f !== result.target).map((f) => values[f]),
+                );
+                return sigFigs > 0 ? (
+                  <em>
+                    {t((d) => d.common.measuredPrecision)} ·{" "}
+                    {formatSignificantFigures(result.value, sigFigs)} {resultUnit[result.target]} (
+                    {t((d) => d.common.sigFigs(sigFigs))})
+                  </em>
+                ) : null;
+              })()}
             </div>
             <div className="mt-3 border border-border bg-panel-inner">
               <div className="border-b border-border px-3 py-1.5">

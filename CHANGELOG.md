@@ -2,6 +2,30 @@
 
 All notable public changes to Molaris are recorded here.
 
+## 0.6.0 — Ionic Equations & a Living Lab
+
+- Extended the molecular equation balancer to accept charged species (`Fe^2+`, `SO4^2-`,
+  `Cr2O7^2-`) and conserve charge as an extra row in the linear system, alongside atoms.
+- Added a charge ("±") row to the element-conservation table, shown only when a species
+  in the equation carries a charge.
+- Fixed species splitting so a charge symbol glued to a formula (`Na+`) is no longer
+  mistaken for the `+` equation separator.
+- Taught the stoichiometry engine to cost charged species by their neutral-atom mass.
+- Added significant-figure counting and propagation (`src/lib/chemistry/significant-figures.ts`)
+  and a "measured precision" readout on Dilution, Ideal Gas and Stoichiometry results.
+- Wired up inline timer renaming (the store already supported it; the UI didn't expose it).
+- Fixed a layout bug in the density-toggle switches where the knob had no base position
+  and rendered outside the track.
+- Redesigned the lab companion as a proper pixel-art creature (expressive eyes, blush,
+  a small smile) living in a glowing "specimen jar," instead of a small icon stuck in a
+  corner.
+- Added a hand-drawn pixel bitmap wordmark for the MOLARIS logotype.
+- Added a subtle animated ambient-glow layer behind the whole app shell, and rebalanced
+  panel variants on the Overview page so panels read as distinct instruments rather than
+  repeated boxes.
+- Expanded the deterministic automated suite to 154 tests.
+- Updated version to 0.6.0.
+
 ## 0.5.0 — Dilution, Gas & Redox
 
 - Added a dilution engine (C1V1 = C2V2) that solves for any of the four variables.
