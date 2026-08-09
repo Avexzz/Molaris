@@ -33,6 +33,7 @@ export const en = {
     errorCode: "ERR · RUNTIME",
     errorTitle: "The module didn't load",
     retry: "Retry",
+    skipToContent: "Skip to main content",
   },
   topbar: {
     local: "LOCAL",

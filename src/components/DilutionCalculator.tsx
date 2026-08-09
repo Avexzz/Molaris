@@ -179,7 +179,7 @@ export function DilutionCalculator() {
                   value={values[field]}
                   onChange={(e) => setValues((v) => ({ ...v, [field]: e.target.value }))}
                   placeholder={target === field ? t((d) => d.dilution.unknown) : "0.000"}
-                  className="density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none disabled:opacity-40"
+                  className="density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan disabled:opacity-40"
                 />
               </label>
             ))}

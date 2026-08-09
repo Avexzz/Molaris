@@ -115,14 +115,17 @@ export function ModuleBadge({
 }
 
 export function SectionDivider({ label }: { label?: string }) {
+  // Unlabelled, this used to render two half-rules with a 12px flex gap
+  // between them — a visible notch in the middle of what should read as one
+  // continuous line. No label, no split.
+  if (!label) return <div className="my-2 h-px bg-border" />;
+
   return (
     <div className="relative flex items-center gap-3 py-2">
       <div className="h-px flex-1 bg-border" />
-      {label && (
-        <span className="shrink-0 font-mono text-2xs tracking-[0.18em] uppercase text-muted-foreground-dim">
-          {label}
-        </span>
-      )}
+      <span className="shrink-0 font-mono text-2xs tracking-[0.18em] uppercase text-muted-foreground-dim">
+        {label}
+      </span>
       <div className="h-px flex-1 bg-border" />
     </div>
   );

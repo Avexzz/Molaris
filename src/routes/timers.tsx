@@ -100,7 +100,7 @@ function TimerCard({ timerItem, now }: { timerItem: TimerEntry; now: number }) {
               value={draftLabel}
               onChange={(e) => setDraftLabel(e.target.value)}
               onBlur={saveLabel}
-              className="min-w-0 flex-1 border border-cyan/40 bg-panel-inner px-1.5 py-0.5 text-xs text-foreground focus:outline-none"
+              className="min-w-0 flex-1 border border-cyan/40 bg-panel-inner px-1.5 py-0.5 text-xs text-foreground"
             />
             <button
               type="submit"

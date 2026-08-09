@@ -124,7 +124,7 @@ function Overview() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Header */}
       <header className="deck-header relative">
         <div>

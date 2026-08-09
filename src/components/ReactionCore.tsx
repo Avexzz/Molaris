@@ -1,5 +1,8 @@
 import { usePreferences } from "@/lib/preferences";
 
+// Drawn at 25% opacity behind the transmutation apparatus on the deck. It used
+// to carry its own RXN-CORE / ONLINE captions, which landed on top of the
+// frame's own caption row — two labels, same corner, different components.
 export function ReactionCore({ size = 220 }: { size?: number }) {
   const [prefs] = usePreferences();
   const c = size / 2;
@@ -174,14 +177,6 @@ export function ReactionCore({ size = 220 }: { size?: number }) {
           </g>
         ))}
       </svg>
-
-      {/* Labels */}
-      <div className="absolute bottom-1 left-1 font-mono text-2xs tracking-[0.18em] text-muted-foreground-dim">
-        RXN-CORE
-      </div>
-      <div className="absolute bottom-1 right-1 font-mono text-2xs tracking-[0.18em] text-cyan/60">
-        ONLINE
-      </div>
     </div>
   );
 }

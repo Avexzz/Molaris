@@ -36,6 +36,7 @@ export const pt: Dictionary = {
     errorCode: "ERRO · EXECUÇÃO",
     errorTitle: "O módulo não carregou",
     retry: "Tentar novamente",
+    skipToContent: "Pular para o conteúdo principal",
   },
   topbar: {
     local: "LOCAL",

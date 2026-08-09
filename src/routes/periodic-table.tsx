@@ -278,7 +278,7 @@ function PeriodicTablePage() {
             onKeyDown={(e) => handleKeyDown(e, el, ELEMENTS.indexOf(el))}
             tabIndex={isVisible ? 0 : -1}
             aria-label={`${el.name}, symbol ${el.symbol}, atomic number ${el.atomicNumber}`}
-            className={`group relative border bg-panel-elevated p-1.5 text-left transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-cyan ${
+            className={`group relative border bg-panel-elevated p-1.5 text-left transition-colors duration-150 ${
               isVisible ? "hover:border-copper pixel-corner" : "opacity-20 pointer-events-none"
             } ${CAT_TEXT[el.category]} ${isSelected ? "border-cyan arcane-glow" : "border-border"}`}
           >
@@ -313,7 +313,7 @@ function PeriodicTablePage() {
               onChange={(e) => setQ(e.target.value)}
               placeholder={t((d) => d.periodicTable.searchPlaceholder)}
               aria-label={t((d) => d.periodicTable.searchAriaLabel)}
-              className="density-control w-56 border border-border bg-panel-elevated pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none"
+              className="density-control w-56 border border-border bg-panel-elevated pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground-dim focus:border-cyan"
             />
           </div>
         }

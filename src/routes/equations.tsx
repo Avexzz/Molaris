@@ -212,7 +212,7 @@ function EquationsPage() {
                       data-command-target="equation"
                       aria-describedby={error ? "equation-error" : undefined}
                       aria-invalid={!!error}
-                      className="density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none"
+                      className="density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan"
                     />
                   </label>
 

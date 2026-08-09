@@ -58,7 +58,11 @@ export function ModuleStack() {
                 {module.status}
               </span>
             </div>
-            <div className="mt-8">
+            {/* flex-1 instead of a fixed mt-8: the card is 218px tall no matter
+                what, so a hardcoded top margin left ~40px of dead space above
+                the title and shoved the footer off its own rule. Let the body
+                absorb the slack and the footer sits where it belongs. */}
+            <div className="mt-4 flex-1">
               <div className="font-mono text-2xs uppercase tracking-[0.18em] text-copper">
                 {module.title}
               </div>
@@ -67,7 +71,7 @@ export function ModuleStack() {
                 {module.note}
               </p>
             </div>
-            <div className="mt-6 flex items-center justify-between border-t border-border pt-2">
+            <div className="mt-3 flex items-center justify-between border-t border-border pt-2">
               <span className="font-mono text-2xs tracking-widest text-muted-foreground-dim">
                 {t((d) => d.moduleStack.engineRegistered)}
               </span>

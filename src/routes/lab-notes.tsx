@@ -101,7 +101,7 @@ function LabNotesPage() {
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
                 placeholder={t((d) => d.labNotes.searchPlaceholder)}
-                className="w-full border border-border bg-panel-inner py-1.5 pl-7 pr-2 font-mono text-2xs text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none"
+                className="w-full border border-border bg-panel-inner py-1.5 pl-7 pr-2 font-mono text-2xs text-foreground placeholder:text-muted-foreground-dim focus:border-cyan"
               />
             </div>
           </div>
@@ -199,13 +199,13 @@ function NoteEditor({ note, onDelete }: { note: Note; onDelete: () => void }) {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder={t((d) => d.labNotes.titlePlaceholder)}
-          className="density-control min-w-0 flex-1 border border-border bg-panel-inner px-3 text-xs text-foreground focus:border-cyan focus:outline-none"
+          className="density-control min-w-0 flex-1 border border-border bg-panel-inner px-3 text-xs text-foreground focus:border-cyan"
         />
         <input
           value={tag}
           onChange={(e) => setTag(e.target.value)}
           placeholder={t((d) => d.labNotes.tagPlaceholder)}
-          className="density-control w-24 border border-border bg-panel-inner px-3 font-mono text-2xs text-muted-foreground focus:border-cyan focus:outline-none"
+          className="density-control w-24 border border-border bg-panel-inner px-3 font-mono text-2xs text-muted-foreground focus:border-cyan"
         />
         <PixelButton
           variant="danger"
@@ -244,7 +244,7 @@ function NoteEditor({ note, onDelete }: { note: Note; onDelete: () => void }) {
           value={body}
           onChange={(e) => setBody(e.target.value)}
           placeholder={t((d) => d.labNotes.bodyPlaceholder)}
-          className="min-h-[280px] w-full bg-transparent px-3 py-2 font-mono text-xs text-foreground placeholder:text-muted-foreground-dim focus:outline-none"
+          className="min-h-[280px] w-full bg-transparent px-3 py-2 font-mono text-xs text-foreground placeholder:text-muted-foreground-dim"
         />
       </div>
 

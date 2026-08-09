@@ -155,7 +155,7 @@ export function CommandPalette() {
               }
             }}
             placeholder={t((d) => d.commandPalette.placeholder)}
-            className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+            className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground"
           />
           <kbd className="font-mono text-2xs text-muted-foreground">ESC</kbd>
         </div>

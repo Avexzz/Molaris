@@ -145,8 +145,10 @@
     background-color: color-mix(in oklab, var(--copper) 35%, transparent);
     color: var(--foreground);
   }
-  /* 2px ring, not 1px: this is the only thing a keyboard user has to go on,
-     and several controls override it locally with focus:outline-none. */
+  /* 2px, not 1px: for a keyboard user this ring is the entire answer to
+     "where am I". It is declared once here and nowhere overridden — 26
+     controls used to cancel it with focus:outline-none and repaint only the
+     border, which reads as nothing on a panel that is already bordered. */
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -154,6 +156,27 @@
   }
   .font-mono {
     font-family: var(--font-mono);
+  }
+  /* Parked above the viewport rather than display:none — it has to stay in the
+     tab order to be reachable at all. */
+  .skip-link {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    z-index: 200;
+    transform: translate(-50%, -120%);
+    border: 1px solid var(--accent);
+    background: var(--panel-elevated);
+    padding: 8px 14px;
+    color: var(--foreground);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .skip-link:focus-visible {
+    transform: translate(-50%, 8px);
   }
 }
 
@@ -994,24 +1017,14 @@
   filter: blur(90px);
   opacity: 0.3;
 }
+/* One blob, not three. Cyan is the accent the rest of the palette answers to;
+   layering violet and copper over it on the same surface averaged the three
+   into a flat wash and cost two more 90px blur passes per frame. */
 .ambient-blob-cyan {
   top: -12%;
   left: -8%;
   background: var(--cyan);
   animation: ambient-drift-a 22s steps(22) infinite alternate;
-}
-.ambient-blob-violet {
-  right: -10%;
-  bottom: -16%;
-  background: var(--violet);
-  animation: ambient-drift-b 27s steps(27) infinite alternate;
-}
-.ambient-blob-copper {
-  right: 12%;
-  top: 30%;
-  background: var(--copper);
-  opacity: 0.22;
-  animation: ambient-drift-c 19s steps(19) infinite alternate;
 }
 @keyframes ambient-drift-a {
   from {
@@ -1019,22 +1032,6 @@
   }
   to {
     transform: translate(5vw, 4vh) scale(1.15);
-  }
-}
-@keyframes ambient-drift-b {
-  from {
-    transform: translate(0, 0) scale(1);
-  }
-  to {
-    transform: translate(-4vw, -5vh) scale(1.12);
-  }
-}
-@keyframes ambient-drift-c {
-  from {
-    transform: translate(0, 0) scale(1);
-  }
-  to {
-    transform: translate(-3vw, 4vh) scale(0.92);
   }
 }
 
@@ -1196,7 +1193,10 @@
 /* --- module stack ----------------------------------------------------- */
 .module-stack {
   position: relative;
-  height: 218px;
+  /* 178px, not 218px. The cards are absolutely positioned so this height is
+     the only thing that sets their size, and at 218px the tallest card still
+     left ~40px of empty panel below its own note. */
+  height: 178px;
   margin-right: 24px;
   margin-bottom: 18px;
 }
@@ -1252,6 +1252,9 @@
   display: flex;
   align-items: center;
   gap: 2.5px;
+  /* 32px minimum. Padding alone gave ~28px, which is under the pointer-target
+     floor for anything you have to hit repeatedly. */
+  min-height: 32px;
   padding: 6px 8px;
   border: 1px solid transparent;
   transition: all 120ms steps(3);

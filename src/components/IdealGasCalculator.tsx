@@ -211,14 +211,14 @@ export function IdealGasCalculator() {
                   value={values.p}
                   onChange={(e) => setValues((v) => ({ ...v, p: e.target.value }))}
                   placeholder={target === "p" ? t((d) => d.idealGas.unknown) : "0.000"}
-                  className="density-control w-full min-w-0 flex-1 border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none disabled:opacity-40"
+                  className="density-control w-full min-w-0 flex-1 border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan disabled:opacity-40"
                 />
                 <select
                   value={units.pUnit}
                   onChange={(e) =>
                     setUnits((u) => ({ ...u, pUnit: e.target.value as PressureUnit }))
                   }
-                  className="density-control border border-border bg-panel-inner px-2 font-mono text-xs text-foreground focus:border-cyan focus:outline-none"
+                  className="density-control border border-border bg-panel-inner px-2 font-mono text-xs text-foreground focus:border-cyan"
                 >
                   {PRESSURE_UNITS.map((u) => (
                     <option key={u} value={u}>
@@ -241,12 +241,12 @@ export function IdealGasCalculator() {
                   value={values.v}
                   onChange={(e) => setValues((v) => ({ ...v, v: e.target.value }))}
                   placeholder={target === "v" ? t((d) => d.idealGas.unknown) : "0.000"}
-                  className="density-control w-full min-w-0 flex-1 border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none disabled:opacity-40"
+                  className="density-control w-full min-w-0 flex-1 border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan disabled:opacity-40"
                 />
                 <select
                   value={units.vUnit}
                   onChange={(e) => setUnits((u) => ({ ...u, vUnit: e.target.value as VolumeUnit }))}
-                  className="density-control border border-border bg-panel-inner px-2 font-mono text-xs text-foreground focus:border-cyan focus:outline-none"
+                  className="density-control border border-border bg-panel-inner px-2 font-mono text-xs text-foreground focus:border-cyan"
                 >
                   {VOLUME_UNITS.map((u) => (
                     <option key={u} value={u}>
@@ -268,7 +268,7 @@ export function IdealGasCalculator() {
                 value={values.n}
                 onChange={(e) => setValues((v) => ({ ...v, n: e.target.value }))}
                 placeholder={target === "n" ? t((d) => d.idealGas.unknown) : "0.000"}
-                className="density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none disabled:opacity-40"
+                className="density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan disabled:opacity-40"
               />
             </label>
 
@@ -284,14 +284,14 @@ export function IdealGasCalculator() {
                   value={values.t}
                   onChange={(e) => setValues((v) => ({ ...v, t: e.target.value }))}
                   placeholder={target === "t" ? t((d) => d.idealGas.unknown) : "0.000"}
-                  className="density-control w-full min-w-0 flex-1 border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none disabled:opacity-40"
+                  className="density-control w-full min-w-0 flex-1 border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan disabled:opacity-40"
                 />
                 <select
                   value={units.tUnit}
                   onChange={(e) =>
                     setUnits((u) => ({ ...u, tUnit: e.target.value as TemperatureUnit }))
                   }
-                  className="density-control border border-border bg-panel-inner px-2 font-mono text-xs text-foreground focus:border-cyan focus:outline-none"
+                  className="density-control border border-border bg-panel-inner px-2 font-mono text-xs text-foreground focus:border-cyan"
                 >
                   {TEMPERATURE_UNITS.map((u) => (
                     <option key={u} value={u}>

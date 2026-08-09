@@ -27,7 +27,7 @@ import { PixelBeaker, PixelVolumetricFlask } from "@/components/pixel/PixelGlass
 /* ------------------------------------------------------------------ styling */
 
 const INPUT =
-  "density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none";
+  "density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan";
 
 const LABEL = "mb-1 block font-mono text-2xs tracking-wider text-muted-foreground uppercase";
 

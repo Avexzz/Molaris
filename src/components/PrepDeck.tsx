@@ -47,7 +47,7 @@ import { PixelGlasswareIcon } from "@/components/pixel/PixelGlassware";
 /* ------------------------------------------------------------------ styling */
 
 const INPUT =
-  "density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none disabled:opacity-40";
+  "density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan disabled:opacity-40";
 
 const LABEL = "mb-1 block font-mono text-2xs tracking-wider text-muted-foreground uppercase";
 

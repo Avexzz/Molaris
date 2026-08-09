@@ -348,7 +348,7 @@ export function StoichiometryWorkbench() {
                   value={draft.equation}
                   onChange={(event) => setEquation(event.target.value)}
                   placeholder={t((d) => d.stoichiometry.placeholder)}
-                  className="density-control min-w-0 flex-1 border border-border bg-background px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none"
+                  className="density-control min-w-0 flex-1 border border-border bg-background px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan"
                 />
                 <div
                   className={`grid w-10 place-items-center border ${

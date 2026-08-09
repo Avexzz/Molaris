@@ -20,7 +20,7 @@ import { useTranslation } from "@/lib/i18n";
 /* ------------------------------------------------------------------ helpers */
 
 const INPUT =
-  "density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none";
+  "density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan";
 
 const PRIMARY =
   "density-control border border-copper/40 bg-copper/10 px-4 text-xs text-copper hover:bg-copper/20 disabled:cursor-not-allowed disabled:opacity-40";

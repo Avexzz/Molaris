@@ -158,7 +158,7 @@ export function RedoxBalancer() {
                     value={draft.oxFrom}
                     onChange={(e) => setDraft((d) => ({ ...d, oxFrom: e.target.value }))}
                     placeholder={t((d) => d.redox.fromPlaceholder)}
-                    className="density-control w-full border border-border bg-background px-2 font-mono text-xs text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none"
+                    className="density-control w-full border border-border bg-background px-2 font-mono text-xs text-foreground placeholder:text-muted-foreground-dim focus:border-cyan"
                   />
                 </label>
                 <ArrowRight className="mb-2 h-3.5 w-3.5 text-muted-foreground-dim" />
@@ -170,7 +170,7 @@ export function RedoxBalancer() {
                     value={draft.oxTo}
                     onChange={(e) => setDraft((d) => ({ ...d, oxTo: e.target.value }))}
                     placeholder={t((d) => d.redox.toPlaceholderOx)}
-                    className="density-control w-full border border-border bg-background px-2 font-mono text-xs text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none"
+                    className="density-control w-full border border-border bg-background px-2 font-mono text-xs text-foreground placeholder:text-muted-foreground-dim focus:border-cyan"
                   />
                 </label>
               </div>
@@ -189,7 +189,7 @@ export function RedoxBalancer() {
                     value={draft.redFrom}
                     onChange={(e) => setDraft((d) => ({ ...d, redFrom: e.target.value }))}
                     placeholder={t((d) => d.redox.fromPlaceholderRed)}
-                    className="density-control w-full border border-border bg-background px-2 font-mono text-xs text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none"
+                    className="density-control w-full border border-border bg-background px-2 font-mono text-xs text-foreground placeholder:text-muted-foreground-dim focus:border-cyan"
                   />
                 </label>
                 <ArrowRight className="mb-2 h-3.5 w-3.5 text-muted-foreground-dim" />
@@ -201,7 +201,7 @@ export function RedoxBalancer() {
                     value={draft.redTo}
                     onChange={(e) => setDraft((d) => ({ ...d, redTo: e.target.value }))}
                     placeholder={t((d) => d.redox.toPlaceholderRed)}
-                    className="density-control w-full border border-border bg-background px-2 font-mono text-xs text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none"
+                    className="density-control w-full border border-border bg-background px-2 font-mono text-xs text-foreground placeholder:text-muted-foreground-dim focus:border-cyan"
                   />
                 </label>
               </div>

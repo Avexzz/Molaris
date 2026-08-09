@@ -147,7 +147,7 @@ export function MolarMassCalculator() {
                   value={formula}
                   onChange={(e) => setFormula(e.target.value)}
                   placeholder={t((d) => d.molarMass.placeholder)}
-                  className="flex-1 bg-transparent font-mono text-lg text-foreground placeholder:text-muted-foreground-dim focus:outline-none"
+                  className="flex-1 bg-transparent font-mono text-lg text-foreground placeholder:text-muted-foreground-dim"
                   aria-label="Chemical formula"
                   data-command-target="formula"
                   aria-describedby={error ? "formula-error" : undefined}
