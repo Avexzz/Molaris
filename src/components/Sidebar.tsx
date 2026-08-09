@@ -4,6 +4,7 @@ import {
   Calculator,
   Sigma,
   Atom,
+  ClipboardList,
   FlaskConical,
   Boxes,
   ShieldCheck,
@@ -58,6 +59,13 @@ const NAV: NavItem[] = [
     icon: Atom,
     group: "lab",
     tag: "M-03",
+  },
+  {
+    to: "/experiment",
+    labelKey: (d) => d.sidebar.nav.experiment,
+    icon: ClipboardList,
+    group: "lab",
+    tag: "M-04",
   },
   {
     to: "/prep",

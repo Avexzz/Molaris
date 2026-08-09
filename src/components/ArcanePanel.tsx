@@ -85,7 +85,14 @@ export function ArcanePanel({
           {actions}
         </header>
       )}
-      <div className="density-panel relative">{children}</div>
+      {/* The serial sits inside the padding band, so content that fills the panel
+          to its edge ends up crowding it. Reserve the band when there is one. */}
+      <div
+        className="density-panel relative"
+        style={serial ? { paddingBottom: "calc(var(--density-panel-p) + 0.4rem)" } : undefined}
+      >
+        {children}
+      </div>
     </section>
   );
 }

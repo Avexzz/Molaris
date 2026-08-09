@@ -1,11 +1,12 @@
 import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router";
-import { Plus, Download, Trash2, FileText, Search } from "lucide-react";
+import { Plus, Download, Trash2, FileText, Search, Link2, Check } from "lucide-react";
 import { ArcanePanel, ModuleBadge, PageHeader } from "@/components/ArcanePanel";
 import { EmptyState } from "@/components/EmptyState";
 import { PixelButton } from "@/components/PixelButton";
 import { StatusLamp } from "@/components/StatusLamp";
 import { desktop } from "@/lib/desktop";
 import { addNote, removeNote, updateNote, useNotes, type Note } from "@/lib/stores";
+import { linkNoteToExperiment, useExperiments } from "@/lib/experiment";
 import { useTranslation } from "@/lib/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
@@ -76,6 +77,7 @@ function LabNotesPage() {
         description={t((d) => d.labNotes.pageDescription)}
         actions={
           <div className="flex gap-2">
+            <LinkToRunButton note={selected} />
             <PixelButton variant="default" onClick={exportNote} disabled={!selected}>
               <Download className="h-3.5 w-3.5" /> {t((d) => d.labNotes.exportButton)}
             </PixelButton>
@@ -254,6 +256,34 @@ function NoteEditor({ note, onDelete }: { note: Note; onDelete: () => void }) {
         </div>
       </div>
     </div>
+  );
+}
+
+/**
+ * Attaches the open note to whatever run is active, so a bench note written
+ * during a run stays findable from the run rather than only from the archive.
+ * Hidden entirely when there is no run — a button that can never do anything is
+ * worse than no button.
+ */
+function LinkToRunButton({ note }: { note: Note | null }) {
+  const { t } = useTranslation();
+  const [{ list, activeId }] = useExperiments();
+  const run = list.find((e) => e.id === activeId) ?? list[0] ?? null;
+
+  if (!run || !note) return null;
+
+  const linked = run.noteIds.includes(note.id);
+
+  return (
+    <PixelButton
+      variant={linked ? "ghost" : "default"}
+      onClick={() => linkNoteToExperiment(run.id, note.id, note.title || note.id)}
+      disabled={linked}
+      title={run.code}
+    >
+      {linked ? <Check className="h-3.5 w-3.5" /> : <Link2 className="h-3.5 w-3.5" />}
+      {linked ? t((d) => d.experiment.linkedToRun) : t((d) => d.experiment.linkToRun)}
+    </PixelButton>
   );
 }
 

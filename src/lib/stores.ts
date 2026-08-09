@@ -198,33 +198,6 @@ export function removeNote(id: string) {
   notesStore.set((s) => ({ list: s.list.filter((n) => n.id !== id) }));
 }
 
-// --- Current experiment -----------------------------------------------------
-
-export type Experiment = {
-  code: string;
-  title: string;
-  summary: string;
-  reagents: string[];
-  status: "draft" | "archived";
-  linkedNoteId: string | null;
-};
-
-const experimentInitial: Experiment = {
-  code: "EXP-024",
-  title: "Neutralization of acetic acid with NaOH",
-  summary:
-    "Titration draft. Target endpoint pH 8.2. Bench notes and reagent list are stored locally.",
-  reagents: ["CH₃COOH", "NaOH", "H₂O"],
-  status: "draft",
-  linkedNoteId: "seed-exp024",
-};
-
-const experimentStore = makeStore<Experiment>("molaris.experiment.v1", experimentInitial);
-
-export function useExperiment() {
-  return experimentStore.use();
-}
-
-export function archiveExperiment() {
-  experimentStore.set((e) => ({ ...e, status: "archived" }));
-}
+// The experiment store used to live here as a single flat record with a
+// draft/archived flag and no consumers. It is a real module now, with stages and
+// an event log, in ./experiment.ts.

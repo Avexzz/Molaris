@@ -36,6 +36,7 @@ import {
   type ConsumedLot,
   type SealError,
 } from "@/lib/bench-record";
+import { attachRecordToExperiment, getActiveExperiment } from "@/lib/experiment";
 import { useTranslation } from "@/lib/i18n";
 import { usePreferences } from "@/lib/preferences";
 import { ArcanePanel, ModuleBadge, SectionDivider } from "@/components/ArcanePanel";
@@ -369,6 +370,11 @@ export function PrepDeck() {
     }
 
     storeRecord(record);
+    // A preparation belongs to whatever run is open, so the run's log gets the
+    // seal without the operator having to file it twice. Read at seal time, not
+    // subscribed: which run is active when you press the button is the answer.
+    const run = getActiveExperiment();
+    if (run) attachRecordToExperiment(run.id, record.hash, record.payload.title);
     // The bottle is only drawn down once the record that justifies it exists.
     if (consumed && selected) {
       consumeReagent(selected.id, consumption?.amount ?? 0, consumption?.unit ?? "g");
@@ -408,7 +414,9 @@ export function PrepDeck() {
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      {/* items-start: the shelf column is a lot taller than the target form, and
+          stretching both to match left ~100px of empty panel under the target. */}
+      <div className="grid items-start gap-4 lg:grid-cols-2">
         {/* ------------------------------------------------------------ target */}
         <ArcanePanel
           title={t((d) => d.prep.target.title)}

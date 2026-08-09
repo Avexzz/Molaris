@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CalculatorsRouteImport } from './routes/calculators'
 import { Route as EquationsRouteImport } from './routes/equations'
+import { Route as ExperimentRouteImport } from './routes/experiment'
 import { Route as InventoryRouteImport } from './routes/inventory'
 import { Route as LabNotesRouteImport } from './routes/lab-notes'
 import { Route as PeriodicTableRouteImport } from './routes/periodic-table'
@@ -33,6 +34,11 @@ const CalculatorsRoute = CalculatorsRouteImport.update({
 const EquationsRoute = EquationsRouteImport.update({
   id: '/equations',
   path: '/equations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperimentRoute = ExperimentRouteImport.update({
+  id: '/experiment',
+  path: '/experiment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InventoryRoute = InventoryRouteImport.update({
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/calculators': typeof CalculatorsRoute
   '/equations': typeof EquationsRoute
+  '/experiment': typeof ExperimentRoute
   '/inventory': typeof InventoryRoute
   '/lab-notes': typeof LabNotesRoute
   '/periodic-table': typeof PeriodicTableRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/calculators': typeof CalculatorsRoute
   '/equations': typeof EquationsRoute
+  '/experiment': typeof ExperimentRoute
   '/inventory': typeof InventoryRoute
   '/lab-notes': typeof LabNotesRoute
   '/periodic-table': typeof PeriodicTableRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/calculators': typeof CalculatorsRoute
   '/equations': typeof EquationsRoute
+  '/experiment': typeof ExperimentRoute
   '/inventory': typeof InventoryRoute
   '/lab-notes': typeof LabNotesRoute
   '/periodic-table': typeof PeriodicTableRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
     | '/'
     | '/calculators'
     | '/equations'
+    | '/experiment'
     | '/inventory'
     | '/lab-notes'
     | '/periodic-table'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/'
     | '/calculators'
     | '/equations'
+    | '/experiment'
     | '/inventory'
     | '/lab-notes'
     | '/periodic-table'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/'
     | '/calculators'
     | '/equations'
+    | '/experiment'
     | '/inventory'
     | '/lab-notes'
     | '/periodic-table'
@@ -151,6 +163,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CalculatorsRoute: typeof CalculatorsRoute
   EquationsRoute: typeof EquationsRoute
+  ExperimentRoute: typeof ExperimentRoute
   InventoryRoute: typeof InventoryRoute
   LabNotesRoute: typeof LabNotesRoute
   PeriodicTableRoute: typeof PeriodicTableRoute
@@ -181,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/equations'
       fullPath: '/equations'
       preLoaderRoute: typeof EquationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experiment': {
+      id: '/experiment'
+      path: '/experiment'
+      fullPath: '/experiment'
+      preLoaderRoute: typeof ExperimentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/inventory': {
@@ -239,6 +259,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CalculatorsRoute: CalculatorsRoute,
   EquationsRoute: EquationsRoute,
+  ExperimentRoute: ExperimentRoute,
   InventoryRoute: InventoryRoute,
   LabNotesRoute: LabNotesRoute,
   PeriodicTableRoute: PeriodicTableRoute,
