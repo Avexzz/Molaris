@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router";
 import { Plus, Download, Trash2, FileText, Search } from "lucide-react";
 import { ArcanePanel, ModuleBadge, PageHeader } from "@/components/ArcanePanel";
-import { AssetFrame } from "@/components/AssetFrame";
+import { EmptyState } from "@/components/EmptyState";
 import { PixelButton } from "@/components/PixelButton";
 import { StatusLamp } from "@/components/StatusLamp";
 import { desktop } from "@/lib/desktop";
@@ -159,23 +159,10 @@ function LabNotesPage() {
               onDelete={() => removeNote(selected.id)}
             />
           ) : (
-            <div className="grid min-h-[320px] place-items-center border border-dashed border-border bg-panel-inner/50 px-6 py-10 text-center">
-              <AssetFrame
-                src="/assets/empty-notes.png"
-                width={48}
-                height={48}
-                className="mb-3"
-                fallback={
-                  <div className="grid h-12 w-12 place-items-center border border-border bg-panel-elevated">
-                    <FileText className="h-5 w-5 text-muted-foreground-dim" />
-                  </div>
-                }
-              />
-              <p className="max-w-sm text-xs text-muted-foreground">
-                {t((d) => d.labNotes.emptyStateBodyPrefix)} <em>{t((d) => d.labNotes.newNote)}</em>{" "}
-                {t((d) => d.labNotes.emptyStateBodySuffix)}
-              </p>
-            </div>
+            <EmptyState icon={FileText} className="min-h-[320px]">
+              {t((d) => d.labNotes.emptyStateBodyPrefix)} <em>{t((d) => d.labNotes.newNote)}</em>{" "}
+              {t((d) => d.labNotes.emptyStateBodySuffix)}
+            </EmptyState>
           )}
         </ArcanePanel>
       </div>

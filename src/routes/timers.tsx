@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Play, Pause, RotateCcw, Plus, Trash2, Pencil, Check } from "lucide-react";
+import { Play, Pause, RotateCcw, Plus, Trash2, Pencil, Check, Timer } from "lucide-react";
 import { ArcanePanel, PageHeader } from "@/components/ArcanePanel";
+import { EmptyState } from "@/components/EmptyState";
 import { StatusLamp } from "@/components/StatusLamp";
 import { PixelButton } from "@/components/PixelButton";
 import { useTranslation } from "@/lib/i18n";
@@ -50,12 +51,10 @@ function TimersPage() {
 
       {list.length === 0 && (
         <ArcanePanel title={t((d) => d.timers.pageTitle)} hint={t((d) => d.timers.none)}>
-          <div className="grid min-h-[200px] place-items-center border border-dashed border-border bg-panel-inner/50 text-center">
-            <p className="text-xs text-muted-foreground">
-              {t((d) => d.timers.noneBodyPrefix)} <em>{t((d) => d.timers.newTimer)}</em>{" "}
-              {t((d) => d.timers.noneBodySuffix)}
-            </p>
-          </div>
+          <EmptyState icon={Timer} className="min-h-[200px]">
+            {t((d) => d.timers.noneBodyPrefix)} <em>{t((d) => d.timers.newTimer)}</em>{" "}
+            {t((d) => d.timers.noneBodySuffix)}
+          </EmptyState>
         </ArcanePanel>
       )}
 

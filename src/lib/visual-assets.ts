@@ -3,18 +3,10 @@
 // Vite dev server and Electron file:// loading.
 // Assets are optional — every consumer must handle absence gracefully.
 
-export type AssetId =
-  | "bootLogo"
-  | "transmutationLoop"
-  | "transmutationApparatus"
-  | "emptyEquation"
-  | "emptyNotes"
-  | "emptyTimers"
-  | "molarMassIcon"
-  | "dilutionIcon"
-  | "stoichiometryIcon"
-  | "periodicTableIcon"
-  | "elementSpecimen";
+// One entry, because one file exists. The other ten ids named PNGs that were
+// never drawn; their consumers now render lucide icons or CSS frames instead,
+// which is why nothing here has to describe an icon or an empty state anymore.
+export type AssetId = "transmutationApparatus";
 
 export type AssetEntry = {
   id: AssetId;
@@ -27,66 +19,11 @@ export type AssetEntry = {
 };
 
 const MANIFEST: AssetEntry[] = [
-  { id: "bootLogo", path: "/assets/boot-logo.png", label: "Boot logo", available: false },
-  {
-    id: "transmutationLoop",
-    path: "/assets/transmutation-loop.gif",
-    label: "Transmutation loop",
-    available: false,
-  },
   {
     id: "transmutationApparatus",
     path: "/assets/pixel/transmutation-apparatus-sprite.png",
     label: "Four-frame transmutation apparatus",
     available: true,
-  },
-  {
-    id: "emptyEquation",
-    path: "/assets/empty-equation.png",
-    label: "Empty equation state",
-    available: false,
-  },
-  {
-    id: "emptyNotes",
-    path: "/assets/empty-notes.png",
-    label: "Empty notes state",
-    available: false,
-  },
-  {
-    id: "emptyTimers",
-    path: "/assets/empty-timers.png",
-    label: "Empty timers state",
-    available: false,
-  },
-  {
-    id: "molarMassIcon",
-    path: "/assets/icons/molar-mass.png",
-    label: "Molar mass icon",
-    available: false,
-  },
-  {
-    id: "dilutionIcon",
-    path: "/assets/icons/dilution.png",
-    label: "Dilution icon",
-    available: false,
-  },
-  {
-    id: "stoichiometryIcon",
-    path: "/assets/icons/stoichiometry.png",
-    label: "Stoichiometry icon",
-    available: false,
-  },
-  {
-    id: "periodicTableIcon",
-    path: "/assets/icons/periodic-table.png",
-    label: "Periodic table icon",
-    available: false,
-  },
-  {
-    id: "elementSpecimen",
-    path: "/assets/element-specimen.png",
-    label: "Element specimen frame",
-    available: false,
   },
 ];
 
@@ -100,7 +37,12 @@ export async function probeAssets(): Promise<void> {
     MANIFEST.map(async (entry) => {
       try {
         const res = await fetch(entry.path, { method: "HEAD" });
-        entry.available = res.ok;
+        // res.ok is not enough: Vite's SPA fallback answers a missing file with
+        // 200 and index.html, so every absent asset used to probe as present.
+        // The content-type is what actually distinguishes them — a real sprite
+        // comes back image/png, a fallback comes back text/html.
+        const type = res.headers.get("content-type") ?? "";
+        entry.available = res.ok && type.startsWith("image/");
       } catch {
         entry.available = false;
       }

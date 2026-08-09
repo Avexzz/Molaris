@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArcanePanel, PageHeader } from "@/components/ArcanePanel";
-import { AssetFrame } from "@/components/AssetFrame";
 import { useState, useRef, useCallback, useMemo } from "react";
 import { X, Search } from "lucide-react";
 import { ELEMENTS } from "@/data/elements";
@@ -394,27 +393,20 @@ function PeriodicTablePage() {
         >
           {selected ? (
             <div className="density-panel space-y-3">
-              {/* Specimen frame */}
-              <AssetFrame
-                src={`/assets/elements/${selected.symbol.toLowerCase()}.png`}
-                width={240}
-                height={80}
-                className="mx-auto"
-                fallback={
-                  <div className="flex h-20 w-60 items-center justify-center border border-border bg-panel-inner">
-                    <div className="text-center">
-                      <div
-                        className={`font-mono text-3xl font-bold ${CAT_TEXT[selected.category]}`}
-                      >
-                        {selected.symbol}
-                      </div>
-                      <div className="font-mono text-2xs text-muted-foreground-dim">
-                        {t((d) => d.periodicTable.specimenFrame)}
-                      </div>
-                    </div>
+              {/* Specimen frame. This was an <AssetFrame> pointing at
+                  /assets/elements/<symbol>.png — 118 files that were never
+                  drawn, so every element rendered the fallback anyway. The
+                  fallback is the frame now. */}
+              <div className="mx-auto flex h-20 w-60 items-center justify-center border border-border bg-panel-inner">
+                <div className="text-center">
+                  <div className={`font-mono text-3xl font-bold ${CAT_TEXT[selected.category]}`}>
+                    {selected.symbol}
                   </div>
-                }
-              />
+                  <div className="font-mono text-2xs text-muted-foreground-dim">
+                    {t((d) => d.periodicTable.specimenFrame)}
+                  </div>
+                </div>
+              </div>
 
               <div className="flex items-baseline justify-between">
                 <div className={`font-mono text-4xl font-bold ${CAT_TEXT[selected.category]}`}>
