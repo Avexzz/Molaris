@@ -92,10 +92,10 @@ export function BootSequence() {
         <div className="flex items-center gap-3 border-b border-cyan/20 pb-3">
           <PixelFamiliar size={36} mood="thinking" />
           <div>
-            <p className="font-mono text-sm tracking-[0.3em] text-cyan uppercase">
+            <p className="font-mono text-sm tracking-[0.18em] text-cyan uppercase">
               {t((d) => d.boot.title)}
             </p>
-            <p className="font-mono text-[10px] tracking-wider text-muted-foreground/60">
+            <p className="font-mono text-2xs tracking-wider text-muted-foreground-dim">
               v{APP_VERSION} · BUILD {APP_BUILD_CODE}
             </p>
           </div>
@@ -103,16 +103,14 @@ export function BootSequence() {
 
         <ul className="mt-3 space-y-0.5">
           {lines.slice(0, shown).map((line) => (
-            <li key={line} className="font-mono text-[11px] text-foreground/70">
+            <li key={line} className="font-mono text-xs text-foreground/70">
               <span className="text-copper">·</span> {line}{" "}
               <span className="text-cyan/70">{t((d) => d.boot.ok)}</span>
             </li>
           ))}
         </ul>
 
-        <p className="mt-4 font-mono text-[10px] text-muted-foreground/40">
-          {t((d) => d.boot.skip)}
-        </p>
+        <p className="mt-4 font-mono text-2xs text-muted-foreground-dim">{t((d) => d.boot.skip)}</p>
       </div>
     </div>
   );

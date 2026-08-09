@@ -54,7 +54,7 @@ function ToolSlot({
     >
       {/* Module ID + status */}
       <div className="flex w-full items-center justify-between">
-        <span className="font-mono text-[7px] tracking-[0.2em] text-copper/50">{moduleId}</span>
+        <span className="font-mono text-2xs tracking-[0.18em] text-copper/50">{moduleId}</span>
         <StatusLamp color={isPlanned ? "off" : "cyan"} size={3} />
       </div>
 
@@ -64,17 +64,17 @@ function ToolSlot({
           isPlanned ? "border-border/50 bg-panel-elevated" : "border-copper/20 bg-copper/5"
         }`}
       >
-        <Icon className={`h-4 w-4 ${isPlanned ? "text-muted-foreground/40" : "text-copper"}`} />
+        <Icon className={`h-4 w-4 ${isPlanned ? "text-muted-foreground-dim" : "text-copper"}`} />
       </div>
 
       {/* Name + formula */}
       <div className="w-full">
         <div
-          className={`text-[11px] font-medium ${isPlanned ? "text-muted-foreground/50" : "text-foreground"}`}
+          className={`text-xs font-medium ${isPlanned ? "text-muted-foreground-dim" : "text-foreground"}`}
         >
           {name}
         </div>
-        <div className="mt-0.5 font-mono text-[9px] text-muted-foreground/40">{formula}</div>
+        <div className="mt-0.5 font-mono text-2xs text-muted-foreground-dim">{formula}</div>
       </div>
 
       {/* Bottom accent */}

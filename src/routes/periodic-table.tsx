@@ -284,14 +284,14 @@ function PeriodicTablePage() {
             } ${CAT_TEXT[el.category]} ${isSelected ? "border-cyan arcane-glow" : "border-border"}`}
           >
             <div className={`absolute left-0 top-0 h-full w-0.5 ${CAT_STRIPE[el.category]}`} />
-            <div className="flex items-baseline justify-between font-mono text-[8px] text-muted-foreground/60">
+            <div className="flex items-baseline justify-between font-mono text-2xs text-muted-foreground-dim">
               <span>{el.atomicNumber}</span>
-              <span className="text-[7px]">
+              <span className="text-2xs">
                 {el.atomicWeight !== null ? el.atomicWeight : `#${el.referenceMassNumber}`}
               </span>
             </div>
             <div className="mt-0.5 font-mono text-sm font-semibold leading-tight">{el.symbol}</div>
-            <div className="mt-0.5 truncate text-[8px] text-muted-foreground/60">{el.name}</div>
+            <div className="mt-0.5 truncate text-2xs text-muted-foreground-dim">{el.name}</div>
           </button>,
         );
       } else {
@@ -308,20 +308,20 @@ function PeriodicTablePage() {
         description={t((d) => d.periodicTable.pageDescription)}
         actions={
           <div className="relative">
-            <Search className="absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/60" />
+            <Search className="absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground-dim" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={t((d) => d.periodicTable.searchPlaceholder)}
               aria-label={t((d) => d.periodicTable.searchAriaLabel)}
-              className="density-control w-56 border border-border bg-panel-elevated pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground/40 focus:border-cyan focus:outline-none"
+              className="density-control w-56 border border-border bg-panel-elevated pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none"
             />
           </div>
         }
       />
 
       {/* Category legend */}
-      <div className="mb-3 flex flex-wrap gap-3 font-mono text-[9px] tracking-wider text-muted-foreground/60">
+      <div className="mb-3 flex flex-wrap gap-3 font-mono text-2xs tracking-wider text-muted-foreground-dim">
         {(Object.keys(catLabels) as ElementCategory[]).map((cat) => (
           <div key={cat} className="flex items-center gap-1.5">
             <span className={`inline-block h-2 w-2 ${CAT_STRIPE[cat]}`} />
@@ -341,7 +341,7 @@ function PeriodicTablePage() {
           <div className="density-panel">
             <div className="mb-1 grid grid-cols-[repeat(18,minmax(0,1fr))] gap-px">
               {GROUP_LABELS.map((g) => (
-                <div key={g} className="text-center font-mono text-[8px] text-muted-foreground/40">
+                <div key={g} className="text-center font-mono text-2xs text-muted-foreground-dim">
                   {g}
                 </div>
               ))}
@@ -360,14 +360,14 @@ function PeriodicTablePage() {
             {/* Lanthanide/Actinide separator */}
             <div className="mt-2 grid grid-cols-[repeat(18,minmax(0,1fr))] gap-px">
               <div className="col-span-2" />
-              <div className="col-span-2 flex items-center justify-center font-mono text-[7px] text-muted-foreground/40">
+              <div className="col-span-2 flex items-center justify-center font-mono text-2xs text-muted-foreground-dim">
                 57-71
               </div>
               <div className="col-span-13" />
             </div>
             <div className="grid grid-cols-[repeat(18,minmax(0,1fr))] gap-px">
               <div className="col-span-2" />
-              <div className="col-span-2 flex items-center justify-center font-mono text-[7px] text-muted-foreground/40">
+              <div className="col-span-2 flex items-center justify-center font-mono text-2xs text-muted-foreground-dim">
                 89-103
               </div>
               <div className="col-span-13" />
@@ -408,7 +408,7 @@ function PeriodicTablePage() {
                       >
                         {selected.symbol}
                       </div>
-                      <div className="font-mono text-[8px] text-muted-foreground/40">
+                      <div className="font-mono text-2xs text-muted-foreground-dim">
                         {t((d) => d.periodicTable.specimenFrame)}
                       </div>
                     </div>
@@ -420,7 +420,7 @@ function PeriodicTablePage() {
                 <div className={`font-mono text-4xl font-bold ${CAT_TEXT[selected.category]}`}>
                   {selected.symbol}
                 </div>
-                <div className="text-right font-mono text-[9px] tracking-widest text-muted-foreground/60">
+                <div className="text-right font-mono text-2xs tracking-widest text-muted-foreground-dim">
                   <div>Z &middot; {selected.atomicNumber}</div>
                   <div>
                     {selected.atomicWeight !== null
@@ -434,12 +434,14 @@ function PeriodicTablePage() {
 
               {/* Info grid */}
               <div className="border border-border bg-panel-inner p-2.5">
-                <dl className="grid grid-cols-[80px_1fr] gap-y-1 font-mono text-[10px]">
-                  <dt className="text-muted-foreground/60">{t((d) => d.periodicTable.category)}</dt>
+                <dl className="grid grid-cols-[80px_1fr] gap-y-1 font-mono text-2xs">
+                  <dt className="text-muted-foreground-dim">
+                    {t((d) => d.periodicTable.category)}
+                  </dt>
                   <dd className={`${CAT_TEXT[selected.category]}`}>
                     {catLabels[selected.category]}
                   </dd>
-                  <dt className="text-muted-foreground/60">{t((d) => d.periodicTable.mass)}</dt>
+                  <dt className="text-muted-foreground-dim">{t((d) => d.periodicTable.mass)}</dt>
                   <dd className="text-foreground">
                     {selected.atomicWeight !== null ? (
                       `${selected.atomicWeight} u`
@@ -451,19 +453,19 @@ function PeriodicTablePage() {
                       </span>
                     )}
                   </dd>
-                  <dt className="text-muted-foreground/60">{t((d) => d.periodicTable.group)}</dt>
+                  <dt className="text-muted-foreground-dim">{t((d) => d.periodicTable.group)}</dt>
                   <dd className="text-foreground">
                     {selected.group ?? t((d) => d.periodicTable.notAvailable)}
                   </dd>
-                  <dt className="text-muted-foreground/60">{t((d) => d.periodicTable.period)}</dt>
+                  <dt className="text-muted-foreground-dim">{t((d) => d.periodicTable.period)}</dt>
                   <dd className="text-foreground">{selected.period}</dd>
-                  <dt className="text-muted-foreground/60">{t((d) => d.periodicTable.number)}</dt>
+                  <dt className="text-muted-foreground-dim">{t((d) => d.periodicTable.number)}</dt>
                   <dd className="text-foreground">{selected.atomicNumber}</dd>
                 </dl>
               </div>
 
               {selected.atomicWeight === null && (
-                <p className="text-[10px] text-highlight/80">
+                <p className="text-2xs text-highlight/80">
                   {t((d) => d.periodicTable.noStandardWeight)}
                 </p>
               )}
@@ -475,7 +477,7 @@ function PeriodicTablePage() {
                   width="48"
                   height="48"
                   viewBox="0 0 48 48"
-                  className="mx-auto mb-2 text-muted-foreground/20"
+                  className="mx-auto mb-2 text-muted-foreground-dim"
                 >
                   <circle
                     cx="24"

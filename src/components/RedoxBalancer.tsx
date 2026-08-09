@@ -118,12 +118,12 @@ export function RedoxBalancer() {
         serial="RX-001"
       >
         <InstrumentScreen label="REDOX-ENGINE" className="p-4">
-          <p className="mb-3 text-[11px] leading-relaxed text-muted-foreground">
+          <p className="mb-3 text-xs leading-relaxed text-muted-foreground">
             {t((d) => d.redox.intro)}
           </p>
 
           <div className="mb-3">
-            <span className="mb-1 block font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+            <span className="mb-1 block font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
               {t((d) => d.redox.medium)}
             </span>
             <div className="grid grid-cols-2 gap-1.5">
@@ -146,69 +146,69 @@ export function RedoxBalancer() {
 
           <div className="grid gap-3 md:grid-cols-2">
             <div className="border border-border bg-panel-inner p-3">
-              <div className="mb-2 font-mono text-[9px] tracking-[0.18em] text-copper">
+              <div className="mb-2 font-mono text-2xs tracking-[0.18em] text-copper">
                 {t((d) => d.redox.oxidationHalf)}
               </div>
               <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
                 <label className="block">
-                  <span className="mb-1 block font-mono text-[8px] text-muted-foreground/60">
+                  <span className="mb-1 block font-mono text-2xs text-muted-foreground-dim">
                     {t((d) => d.redox.from)}
                   </span>
                   <input
                     value={draft.oxFrom}
                     onChange={(e) => setDraft((d) => ({ ...d, oxFrom: e.target.value }))}
                     placeholder={t((d) => d.redox.fromPlaceholder)}
-                    className="density-control w-full border border-border bg-background px-2 font-mono text-xs text-foreground placeholder:text-muted-foreground/30 focus:border-cyan focus:outline-none"
+                    className="density-control w-full border border-border bg-background px-2 font-mono text-xs text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none"
                   />
                 </label>
-                <ArrowRight className="mb-2 h-3.5 w-3.5 text-muted-foreground/40" />
+                <ArrowRight className="mb-2 h-3.5 w-3.5 text-muted-foreground-dim" />
                 <label className="block">
-                  <span className="mb-1 block font-mono text-[8px] text-muted-foreground/60">
+                  <span className="mb-1 block font-mono text-2xs text-muted-foreground-dim">
                     {t((d) => d.redox.to)}
                   </span>
                   <input
                     value={draft.oxTo}
                     onChange={(e) => setDraft((d) => ({ ...d, oxTo: e.target.value }))}
                     placeholder={t((d) => d.redox.toPlaceholderOx)}
-                    className="density-control w-full border border-border bg-background px-2 font-mono text-xs text-foreground placeholder:text-muted-foreground/30 focus:border-cyan focus:outline-none"
+                    className="density-control w-full border border-border bg-background px-2 font-mono text-xs text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none"
                   />
                 </label>
               </div>
             </div>
 
             <div className="border border-border bg-panel-inner p-3">
-              <div className="mb-2 font-mono text-[9px] tracking-[0.18em] text-cyan">
+              <div className="mb-2 font-mono text-2xs tracking-[0.18em] text-cyan">
                 {t((d) => d.redox.reductionHalf)}
               </div>
               <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
                 <label className="block">
-                  <span className="mb-1 block font-mono text-[8px] text-muted-foreground/60">
+                  <span className="mb-1 block font-mono text-2xs text-muted-foreground-dim">
                     {t((d) => d.redox.from)}
                   </span>
                   <input
                     value={draft.redFrom}
                     onChange={(e) => setDraft((d) => ({ ...d, redFrom: e.target.value }))}
                     placeholder={t((d) => d.redox.fromPlaceholderRed)}
-                    className="density-control w-full border border-border bg-background px-2 font-mono text-xs text-foreground placeholder:text-muted-foreground/30 focus:border-cyan focus:outline-none"
+                    className="density-control w-full border border-border bg-background px-2 font-mono text-xs text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none"
                   />
                 </label>
-                <ArrowRight className="mb-2 h-3.5 w-3.5 text-muted-foreground/40" />
+                <ArrowRight className="mb-2 h-3.5 w-3.5 text-muted-foreground-dim" />
                 <label className="block">
-                  <span className="mb-1 block font-mono text-[8px] text-muted-foreground/60">
+                  <span className="mb-1 block font-mono text-2xs text-muted-foreground-dim">
                     {t((d) => d.redox.to)}
                   </span>
                   <input
                     value={draft.redTo}
                     onChange={(e) => setDraft((d) => ({ ...d, redTo: e.target.value }))}
                     placeholder={t((d) => d.redox.toPlaceholderRed)}
-                    className="density-control w-full border border-border bg-background px-2 font-mono text-xs text-foreground placeholder:text-muted-foreground/30 focus:border-cyan focus:outline-none"
+                    className="density-control w-full border border-border bg-background px-2 font-mono text-xs text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none"
                   />
                 </label>
               </div>
             </div>
           </div>
 
-          <p className="mt-2 font-mono text-[9px] text-muted-foreground/50">
+          <p className="mt-2 font-mono text-2xs text-muted-foreground-dim">
             {t((d) => d.redox.chargeHint)}
           </p>
 
@@ -244,7 +244,7 @@ export function RedoxBalancer() {
             <div className="mt-3">
               <div className="flex items-center gap-1.5">
                 <PixelSpark size={12} className="text-cyan/70" />
-                <span className="font-mono text-[8px] tracking-[0.2em] text-muted-foreground/40">
+                <span className="font-mono text-2xs tracking-[0.18em] text-muted-foreground-dim">
                   {t((d) => d.redox.examplesHeading)}
                 </span>
               </div>
@@ -254,7 +254,7 @@ export function RedoxBalancer() {
                     key={ex.label}
                     type="button"
                     onClick={() => handleExample(ex)}
-                    className="border border-border bg-panel-elevated px-2 py-1 font-mono text-[10px] text-muted-foreground transition-colors hover:border-cyan/30 hover:text-cyan"
+                    className="border border-border bg-panel-elevated px-2 py-1 font-mono text-2xs text-muted-foreground transition-colors hover:border-cyan/30 hover:text-cyan"
                   >
                     {ex.label}
                   </button>
@@ -263,7 +263,7 @@ export function RedoxBalancer() {
             </div>
           )}
 
-          <p className="mt-3 font-mono text-[9px] leading-relaxed text-muted-foreground/40">
+          <p className="mt-3 font-mono text-2xs leading-relaxed text-muted-foreground-dim">
             {t((d) => d.redox.scopeNote)}
           </p>
         </InstrumentScreen>
@@ -280,7 +280,7 @@ export function RedoxBalancer() {
               <div className="border-l-2 border-copper bg-copper/5 px-3 py-2">
                 <div className="mb-1 flex items-center gap-2">
                   <ModuleBadge tone="planned">{t((d) => d.redox.oxidation)}</ModuleBadge>
-                  <span className="font-mono text-[9px] text-muted-foreground/50">
+                  <span className="font-mono text-2xs text-muted-foreground-dim">
                     {result.oxidation.electronCount} {t((d) => d.redox.electronsTransferred)}
                   </span>
                 </div>
@@ -291,7 +291,7 @@ export function RedoxBalancer() {
               <div className="border-l-2 border-cyan bg-cyan/5 px-3 py-2">
                 <div className="mb-1 flex items-center gap-2">
                   <ModuleBadge tone="accent">{t((d) => d.redox.reduction)}</ModuleBadge>
-                  <span className="font-mono text-[9px] text-muted-foreground/50">
+                  <span className="font-mono text-2xs text-muted-foreground-dim">
                     {result.reduction.electronCount} {t((d) => d.redox.electronsTransferred)}
                   </span>
                 </div>
@@ -310,7 +310,7 @@ export function RedoxBalancer() {
               <button
                 type="button"
                 onClick={handleCopy}
-                className="flex items-center gap-1 font-mono text-[9px] text-muted-foreground hover:text-cyan"
+                className="flex items-center gap-1 font-mono text-2xs text-muted-foreground hover:text-cyan"
               >
                 <Copy className="h-3 w-3" />
                 {t((d) => d.redox.copyResult)}
@@ -322,7 +322,7 @@ export function RedoxBalancer() {
                 <div className="flex flex-wrap items-center gap-2 font-mono text-sm">
                   {result.reactants.map((term, i) => (
                     <span key={term.key} className="flex items-center gap-1">
-                      {i > 0 && <span className="text-muted-foreground/40">+</span>}
+                      {i > 0 && <span className="text-muted-foreground-dim">+</span>}
                       {term.coefficient > 1 && (
                         <span className="font-semibold text-copper">{term.coefficient}</span>
                       )}
@@ -332,7 +332,7 @@ export function RedoxBalancer() {
                   <ArrowRight className="h-4 w-4 text-copper/60" />
                   {result.products.map((term, i) => (
                     <span key={term.key} className="flex items-center gap-1">
-                      {i > 0 && <span className="text-muted-foreground/40">+</span>}
+                      {i > 0 && <span className="text-muted-foreground-dim">+</span>}
                       {term.coefficient > 1 && (
                         <span className="font-semibold text-copper">{term.coefficient}</span>
                       )}
@@ -356,7 +356,7 @@ export function RedoxBalancer() {
             <button
               type="button"
               onClick={handleClearHistory}
-              className="flex items-center gap-1 text-[10px] text-muted-foreground/60 transition-colors hover:text-danger"
+              className="flex items-center gap-1 text-2xs text-muted-foreground-dim transition-colors hover:text-danger"
             >
               <Trash2 className="h-3 w-3" />
               {t((d) => d.redox.clear)}
@@ -365,7 +365,7 @@ export function RedoxBalancer() {
         }
       >
         {history.length === 0 ? (
-          <div className="density-panel grid min-h-[80px] place-items-center text-center text-xs text-muted-foreground/40">
+          <div className="density-panel grid min-h-[80px] place-items-center text-center text-xs text-muted-foreground-dim">
             {t((d) => d.redox.noEquations)}
           </div>
         ) : (
@@ -377,10 +377,10 @@ export function RedoxBalancer() {
                 onClick={() => handleReuse(item.draft)}
                 className="w-full border border-border bg-panel-elevated px-3 py-2 text-left transition-colors hover:border-copper/30"
               >
-                <div className="truncate font-mono text-[10px] text-foreground">
+                <div className="truncate font-mono text-2xs text-foreground">
                   {item.equationText}
                 </div>
-                <div className="mt-0.5 font-mono text-[9px] text-muted-foreground/40">
+                <div className="mt-0.5 font-mono text-2xs text-muted-foreground-dim">
                   {item.timestamp}
                 </div>
               </button>

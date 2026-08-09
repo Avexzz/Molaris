@@ -131,7 +131,7 @@ export function Sidebar() {
                 pixel={2}
                 className="text-foreground"
               />
-              <span className="font-mono text-[7px] tracking-[0.15em] text-copper/60">
+              <span className="font-mono text-2xs tracking-[0.15em] text-copper/60">
                 {t((d) => d.sidebar.tagline)}
               </span>
             </div>
@@ -145,7 +145,7 @@ export function Sidebar() {
           type="button"
           aria-label={t((d) => (sidebarCollapsed ? d.sidebar.expand : d.sidebar.collapse))}
           onClick={() => setPrefs({ sidebarCollapsed: !sidebarCollapsed })}
-          className="grid h-5 w-5 place-items-center text-muted-foreground/50 transition-colors hover:text-foreground"
+          className="grid h-5 w-5 place-items-center text-muted-foreground-dim transition-colors hover:text-foreground"
         >
           {sidebarCollapsed ? (
             <ChevronsRight className="h-3 w-3" />
@@ -163,7 +163,7 @@ export function Sidebar() {
             <div key={group.key} className="mb-2">
               {!sidebarCollapsed && (
                 <div className="flex items-center gap-2 px-2 py-1">
-                  <span className="font-mono text-[7px] tracking-[0.3em] text-muted-foreground/35">
+                  <span className="font-mono text-2xs tracking-[0.18em] text-muted-foreground-dim">
                     {group.label}
                   </span>
                   <div className="h-px flex-1 bg-border/40" />
@@ -185,17 +185,17 @@ export function Sidebar() {
                   >
                     <Icon
                       className={`h-3.5 w-3.5 shrink-0 ${
-                        active ? "text-copper" : "text-muted-foreground/50"
+                        active ? "text-copper" : "text-muted-foreground-dim"
                       }`}
                     />
                     {!sidebarCollapsed && (
                       <div className="flex flex-1 items-center justify-between">
                         <span
-                          className={`text-[11px] ${active ? "text-foreground" : "text-muted-foreground/70"}`}
+                          className={`text-xs ${active ? "text-foreground" : "text-muted-foreground"}`}
                         >
                           {label}
                         </span>
-                        <span className="font-mono text-[7px] text-muted-foreground/30">
+                        <span className="font-mono text-2xs text-muted-foreground-dim">
                           {item.tag}
                         </span>
                       </div>

@@ -176,10 +176,10 @@ export function ReactionCore({ size = 220 }: { size?: number }) {
       </svg>
 
       {/* Labels */}
-      <div className="absolute bottom-1 left-1 font-mono text-[7px] tracking-[0.2em] text-muted-foreground/30">
+      <div className="absolute bottom-1 left-1 font-mono text-2xs tracking-[0.18em] text-muted-foreground-dim">
         RXN-CORE
       </div>
-      <div className="absolute bottom-1 right-1 font-mono text-[7px] tracking-[0.2em] text-cyan/60">
+      <div className="absolute bottom-1 right-1 font-mono text-2xs tracking-[0.18em] text-cyan/60">
         ONLINE
       </div>
     </div>

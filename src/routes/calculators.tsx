@@ -76,7 +76,7 @@ function CalculatorsPage() {
             >
               {/* Module number */}
               <div className="mb-2 flex items-center justify-between">
-                <span className="font-mono text-[8px] tracking-[0.2em] text-copper">{module}</span>
+                <span className="font-mono text-2xs tracking-[0.18em] text-copper">{module}</span>
                 <ModuleBadge tone="positive">{t((d) => d.common.ready)}</ModuleBadge>
               </div>
 
@@ -91,11 +91,11 @@ function CalculatorsPage() {
               </div>
 
               {/* Description */}
-              <p className="text-[11px] text-muted-foreground">{desc}</p>
+              <p className="text-xs text-muted-foreground">{desc}</p>
 
               {/* Formula display */}
               <div className="mt-2 border border-border bg-panel-inner px-2 py-1.5">
-                <span className="font-mono text-[10px] text-cyan/80">{formula}</span>
+                <span className="font-mono text-2xs text-cyan/80">{formula}</span>
               </div>
 
               {/* Button */}

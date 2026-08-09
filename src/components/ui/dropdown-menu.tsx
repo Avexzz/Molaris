@@ -47,7 +47,7 @@ export const DropdownMenuLabel = React.forwardRef<
   <DropdownMenuPrimitive.Label
     ref={ref}
     className={cn(
-      "px-2.5 py-2 font-mono text-[8px] uppercase tracking-[0.24em] text-muted-foreground/60",
+      "px-2.5 py-2 font-mono text-2xs uppercase tracking-[0.18em] text-muted-foreground-dim",
       className,
     )}
     {...props}

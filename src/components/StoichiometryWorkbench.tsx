@@ -338,7 +338,7 @@ export function StoichiometryWorkbench() {
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_230px]">
           <InstrumentScreen label={t((d) => d.stoichiometry.equationFeed)} className="p-4">
             <label className="block">
-              <span className="mb-1 block font-mono text-[9px] tracking-[0.18em] text-muted-foreground/60">
+              <span className="mb-1 block font-mono text-2xs tracking-[0.18em] text-muted-foreground-dim">
                 {t((d) => d.stoichiometry.molecularReaction)}
               </span>
               <div className="flex items-stretch gap-2">
@@ -348,13 +348,13 @@ export function StoichiometryWorkbench() {
                   value={draft.equation}
                   onChange={(event) => setEquation(event.target.value)}
                   placeholder={t((d) => d.stoichiometry.placeholder)}
-                  className="density-control min-w-0 flex-1 border border-border bg-background px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground/35 focus:border-cyan focus:outline-none"
+                  className="density-control min-w-0 flex-1 border border-border bg-background px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none"
                 />
                 <div
                   className={`grid w-10 place-items-center border ${
                     balanced
                       ? "border-positive/30 bg-positive/5 text-positive"
-                      : "border-border bg-panel-elevated text-muted-foreground/40"
+                      : "border-border bg-panel-elevated text-muted-foreground-dim"
                   }`}
                 >
                   {balanced ? <Check className="h-4 w-4" /> : <PixelBalance size={22} />}
@@ -369,16 +369,14 @@ export function StoichiometryWorkbench() {
               </div>
             )}
             {balanceError && (
-              <p className="mt-2 font-mono text-[10px] leading-relaxed text-danger">
-                {balanceError}
-              </p>
+              <p className="mt-2 font-mono text-2xs leading-relaxed text-danger">{balanceError}</p>
             )}
           </InstrumentScreen>
 
           <div className="stoich-example-bank">
             <div className="mb-2 flex items-center gap-2">
               <PixelMolecule size={20} className="text-copper" />
-              <span className="font-mono text-[8px] tracking-[0.2em] text-muted-foreground/60">
+              <span className="font-mono text-2xs tracking-[0.18em] text-muted-foreground-dim">
                 {t((d) => d.stoichiometry.calibrationSamples)}
               </span>
             </div>
@@ -390,10 +388,10 @@ export function StoichiometryWorkbench() {
                   onClick={() => loadExample(example)}
                   className="group flex w-full items-center gap-2 border border-border bg-panel-inner px-2 py-2 text-left hover:border-copper/40"
                 >
-                  <span className="font-mono text-[8px] text-copper/60">
+                  <span className="font-mono text-2xs text-copper/60">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-[10px] text-muted-foreground group-hover:text-foreground">
+                  <span className="text-2xs text-muted-foreground group-hover:text-foreground">
                     {example.name}
                   </span>
                 </button>
@@ -494,7 +492,7 @@ export function StoichiometryWorkbench() {
                 <button
                   type="button"
                   onClick={addReagent}
-                  className="w-full border border-dashed border-border p-4 font-mono text-[10px] text-muted-foreground hover:border-copper/40 hover:text-copper"
+                  className="w-full border border-dashed border-border p-4 font-mono text-2xs text-muted-foreground hover:border-copper/40 hover:text-copper"
                 >
                   {t((d) => d.stoichiometry.addMeasuredReagent)}
                 </button>
@@ -585,7 +583,7 @@ export function StoichiometryWorkbench() {
               <button
                 type="button"
                 onClick={copyResult}
-                className="flex items-center gap-1 font-mono text-[9px] text-muted-foreground hover:text-cyan"
+                className="flex items-center gap-1 font-mono text-2xs text-muted-foreground hover:text-cyan"
               >
                 {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                 {copied ? t((d) => d.stoichiometry.copied) : t((d) => d.stoichiometry.copy)}
@@ -668,10 +666,7 @@ export function StoichiometryWorkbench() {
             {[...result.assumptions, ...result.warnings].length > 0 && (
               <div className="mt-3 border-l-2 border-copper bg-copper/5 px-3 py-2">
                 {[...result.assumptions, ...result.warnings].map((message) => (
-                  <p
-                    key={message}
-                    className="font-mono text-[9px] leading-relaxed text-copper-light"
-                  >
+                  <p key={message} className="font-mono text-2xs leading-relaxed text-copper-light">
                     · {message}
                   </p>
                 ))}
@@ -718,7 +713,7 @@ export function StoichiometryWorkbench() {
                   window.dispatchEvent(new Event("molaris:stoichiometry-updated")),
                 );
               }}
-              className="flex items-center gap-1 font-mono text-[9px] text-muted-foreground hover:text-danger"
+              className="flex items-center gap-1 font-mono text-2xs text-muted-foreground hover:text-danger"
             >
               <Trash2 className="h-3 w-3" />
               {t((d) => d.common.clear).toUpperCase()}
@@ -762,10 +757,10 @@ function ResultCell({
     tone === "copper" ? "text-copper" : tone === "positive" ? "text-positive" : "text-cyan";
   return (
     <div className="border border-border bg-background/65 px-3 py-2">
-      <span className="font-mono text-[8px] tracking-[0.18em] text-muted-foreground/50">
+      <span className="font-mono text-2xs tracking-[0.18em] text-muted-foreground-dim">
         {label}
       </span>
-      <strong className={`mt-1 block font-mono text-[11px] ${toneClass}`}>{value}</strong>
+      <strong className={`mt-1 block font-mono text-xs ${toneClass}`}>{value}</strong>
     </div>
   );
 }

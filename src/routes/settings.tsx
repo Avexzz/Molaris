@@ -47,7 +47,7 @@ function SettingsPage() {
               </button>
             ))}
           </div>
-          <p className="mt-2 text-[10px] text-muted-foreground/60">
+          <p className="mt-2 text-2xs text-muted-foreground-dim">
             {t((d) => d.settings.languageBody)}
           </p>
         </ArcanePanel>
@@ -73,7 +73,7 @@ function SettingsPage() {
               </button>
             ))}
           </div>
-          <p className="mt-2 text-[10px] text-muted-foreground/60">
+          <p className="mt-2 text-2xs text-muted-foreground-dim">
             {t((d) => d.settings.densityBody)}
           </p>
         </ArcanePanel>
@@ -113,14 +113,14 @@ function SettingsPage() {
           variant="ledger"
         >
           <div className="border border-border bg-panel-inner p-2.5">
-            <dl className="grid grid-cols-[100px_1fr] gap-y-1.5 font-mono text-[10px]">
-              <dt className="text-muted-foreground/60">{t((d) => d.settings.build)}</dt>
+            <dl className="grid grid-cols-[100px_1fr] gap-y-1.5 font-mono text-2xs">
+              <dt className="text-muted-foreground-dim">{t((d) => d.settings.build)}</dt>
               <dd className="text-foreground">{t((d) => d.settings.buildValue(APP_VERSION))}</dd>
-              <dt className="text-muted-foreground/60">{t((d) => d.settings.runtime)}</dt>
+              <dt className="text-muted-foreground-dim">{t((d) => d.settings.runtime)}</dt>
               <dd className="text-foreground">{t((d) => d.settings.runtimeValue)}</dd>
-              <dt className="text-muted-foreground/60">{t((d) => d.settings.network)}</dt>
+              <dt className="text-muted-foreground-dim">{t((d) => d.settings.network)}</dt>
               <dd className="text-positive">{t((d) => d.settings.networkValue)}</dd>
-              <dt className="text-muted-foreground/60">{t((d) => d.settings.license)}</dt>
+              <dt className="text-muted-foreground-dim">{t((d) => d.settings.license)}</dt>
               <dd className="text-foreground">{t((d) => d.settings.licenseValue)}</dd>
             </dl>
           </div>
@@ -145,7 +145,7 @@ function Toggle({
     <label className="flex items-start justify-between gap-4">
       <div>
         <div className="text-xs text-foreground">{label}</div>
-        {hint && <div className="mt-0.5 text-[10px] text-muted-foreground/60">{hint}</div>}
+        {hint && <div className="mt-0.5 text-2xs text-muted-foreground-dim">{hint}</div>}
       </div>
       <button
         role="switch"

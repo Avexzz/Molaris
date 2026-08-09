@@ -96,12 +96,12 @@ function LabNotesPage() {
           {/* Search input */}
           <div className="mb-2">
             <div className="relative">
-              <Search className="absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-muted-foreground/40" />
+              <Search className="absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-muted-foreground-dim" />
               <input
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
                 placeholder={t((d) => d.labNotes.searchPlaceholder)}
-                className="w-full border border-border bg-panel-inner py-1.5 pl-7 pr-2 font-mono text-[10px] text-foreground placeholder:text-muted-foreground/40 focus:border-cyan focus:outline-none"
+                className="w-full border border-border bg-panel-inner py-1.5 pl-7 pr-2 font-mono text-2xs text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none"
               />
             </div>
           </div>
@@ -121,12 +121,12 @@ function LabNotesPage() {
                   }`}
                 >
                   <div className="flex items-center gap-2">
-                    <FileText className="h-3 w-3 shrink-0 text-muted-foreground/40" />
+                    <FileText className="h-3 w-3 shrink-0 text-muted-foreground-dim" />
                     <div className="truncate text-xs text-foreground">
                       {n.title || t((d) => d.labNotes.untitled)}
                     </div>
                   </div>
-                  <div className="mt-1 flex items-center justify-between font-mono text-[9px] text-muted-foreground/50">
+                  <div className="mt-1 flex items-center justify-between font-mono text-2xs text-muted-foreground-dim">
                     <span>{timeAgo(n.updatedAt, t)}</span>
                     <ModuleBadge>{n.tag}</ModuleBadge>
                   </div>
@@ -134,12 +134,12 @@ function LabNotesPage() {
               </li>
             ))}
             {filtered.length === 0 && list.length > 0 && (
-              <li className="border border-dashed border-border px-3 py-4 text-center text-[11px] text-muted-foreground">
+              <li className="border border-dashed border-border px-3 py-4 text-center text-xs text-muted-foreground">
                 {t((d) => d.labNotes.noMatches)}
               </li>
             )}
             {list.length === 0 && (
-              <li className="border border-dashed border-border px-3 py-6 text-center text-[11px] text-muted-foreground">
+              <li className="border border-dashed border-border px-3 py-6 text-center text-xs text-muted-foreground">
                 {t((d) => d.labNotes.noNotes)}
               </li>
             )}
@@ -167,7 +167,7 @@ function LabNotesPage() {
                 className="mb-3"
                 fallback={
                   <div className="grid h-12 w-12 place-items-center border border-border bg-panel-elevated">
-                    <FileText className="h-5 w-5 text-muted-foreground/20" />
+                    <FileText className="h-5 w-5 text-muted-foreground-dim" />
                   </div>
                 }
               />
@@ -218,7 +218,7 @@ function NoteEditor({ note, onDelete }: { note: Note; onDelete: () => void }) {
           value={tag}
           onChange={(e) => setTag(e.target.value)}
           placeholder={t((d) => d.labNotes.tagPlaceholder)}
-          className="density-control w-24 border border-border bg-panel-inner px-3 font-mono text-[10px] text-muted-foreground focus:border-cyan focus:outline-none"
+          className="density-control w-24 border border-border bg-panel-inner px-3 font-mono text-2xs text-muted-foreground focus:border-cyan focus:outline-none"
         />
         <PixelButton
           variant="danger"
@@ -242,13 +242,13 @@ function NoteEditor({ note, onDelete }: { note: Note; onDelete: () => void }) {
         <div className="flex items-center justify-between border-b border-border px-3 py-1">
           <div className="flex items-center gap-2">
             <span className="inline-block h-1 w-1 bg-copper" />
-            <span className="font-mono text-[8px] tracking-[0.2em] text-muted-foreground/40">
+            <span className="font-mono text-2xs tracking-[0.18em] text-muted-foreground-dim">
               {t((d) => d.labNotes.researchNotes)}
             </span>
           </div>
           <div className="flex items-center gap-1.5">
             <StatusLamp color="green" size={3} />
-            <span className="font-mono text-[8px] tracking-wider text-muted-foreground/40">
+            <span className="font-mono text-2xs tracking-wider text-muted-foreground-dim">
               {t((d) => d.labNotes.autosaved)}
             </span>
           </div>
@@ -257,12 +257,12 @@ function NoteEditor({ note, onDelete }: { note: Note; onDelete: () => void }) {
           value={body}
           onChange={(e) => setBody(e.target.value)}
           placeholder={t((d) => d.labNotes.bodyPlaceholder)}
-          className="min-h-[280px] w-full bg-transparent px-3 py-2 font-mono text-xs text-foreground placeholder:text-muted-foreground/30 focus:outline-none"
+          className="min-h-[280px] w-full bg-transparent px-3 py-2 font-mono text-xs text-foreground placeholder:text-muted-foreground-dim focus:outline-none"
         />
       </div>
 
       <div className="flex items-center justify-end">
-        <div className="font-mono text-[9px] tracking-widest text-muted-foreground/50">
+        <div className="font-mono text-2xs tracking-widest text-muted-foreground-dim">
           {t((d) => d.labNotes.updated)} · {new Date(note.updatedAt).toLocaleString()}
         </div>
       </div>

@@ -141,7 +141,7 @@ export function DilutionCalculator() {
       >
         <InstrumentScreen label={t((d) => d.dilution.calcEngine)} className="p-4">
           <div className="mb-3">
-            <span className="mb-1 block font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+            <span className="mb-1 block font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
               {t((d) => d.dilution.solveFor)}
             </span>
             <div className="grid grid-cols-4 gap-1.5">
@@ -154,7 +154,7 @@ export function DilutionCalculator() {
                     setResult(null);
                     setError(null);
                   }}
-                  className={`border px-2 py-1.5 font-mono text-[10px] uppercase transition-colors duration-150 ${
+                  className={`border px-2 py-1.5 font-mono text-2xs uppercase transition-colors duration-150 ${
                     target === field
                       ? "border-cyan bg-cyan/10 text-cyan"
                       : "border-border bg-panel-elevated text-muted-foreground hover:text-foreground"
@@ -169,7 +169,7 @@ export function DilutionCalculator() {
           <div className="grid gap-2 sm:grid-cols-2">
             {FIELDS.map((field) => (
               <label key={field} className="block">
-                <span className="mb-1 block font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+                <span className="mb-1 block font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
                   {fieldLabels[field]}
                 </span>
                 <input
@@ -179,7 +179,7 @@ export function DilutionCalculator() {
                   value={values[field]}
                   onChange={(e) => setValues((v) => ({ ...v, [field]: e.target.value }))}
                   placeholder={target === field ? t((d) => d.dilution.unknown) : "0.000"}
-                  className="density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground/30 focus:border-cyan focus:outline-none disabled:opacity-40"
+                  className="density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none disabled:opacity-40"
                 />
               </label>
             ))}
@@ -217,7 +217,7 @@ export function DilutionCalculator() {
             <div className="mt-3">
               <div className="flex items-center gap-1.5">
                 <PixelFlask size={14} className="text-copper/70" />
-                <span className="font-mono text-[8px] tracking-[0.2em] text-muted-foreground/40">
+                <span className="font-mono text-2xs tracking-[0.18em] text-muted-foreground-dim">
                   {t((d) => d.dilution.sampleLabels)}
                 </span>
               </div>
@@ -227,7 +227,7 @@ export function DilutionCalculator() {
                     key={ex.label}
                     type="button"
                     onClick={() => handleExample(ex)}
-                    className="border border-border bg-panel-elevated px-2 py-1 font-mono text-[10px] text-muted-foreground transition-colors hover:border-cyan/30 hover:text-cyan"
+                    className="border border-border bg-panel-elevated px-2 py-1 font-mono text-2xs text-muted-foreground transition-colors hover:border-cyan/30 hover:text-cyan"
                   >
                     {ex.label}
                   </button>
@@ -264,14 +264,14 @@ export function DilutionCalculator() {
             </div>
             <div className="mt-3 border border-border bg-panel-inner">
               <div className="border-b border-border px-3 py-1.5">
-                <span className="font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+                <span className="font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
                   {t((d) => d.dilution.stepsTitle)}
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-4">
                 {FIELDS.map((field) => (
                   <div key={field} className="border border-border/60 bg-background/50 px-2 py-1.5">
-                    <div className="font-mono text-[8px] text-muted-foreground/50">
+                    <div className="font-mono text-2xs text-muted-foreground-dim">
                       {field.toUpperCase()}
                     </div>
                     <div
@@ -299,7 +299,7 @@ export function DilutionCalculator() {
             <button
               type="button"
               onClick={handleClearHistory}
-              className="flex items-center gap-1 text-[10px] text-muted-foreground/50 transition-colors hover:text-danger"
+              className="flex items-center gap-1 text-2xs text-muted-foreground-dim transition-colors hover:text-danger"
             >
               <Trash2 className="h-3 w-3" />
               {t((d) => d.common.clear)}
@@ -308,7 +308,7 @@ export function DilutionCalculator() {
         }
       >
         {history.length === 0 ? (
-          <div className="density-panel grid min-h-[80px] place-items-center text-center text-xs text-muted-foreground/40">
+          <div className="density-panel grid min-h-[80px] place-items-center text-center text-xs text-muted-foreground-dim">
             {t((d) => d.dilution.noCalculations)}
           </div>
         ) : (
@@ -321,7 +321,7 @@ export function DilutionCalculator() {
                 <div className="font-mono text-xs text-foreground">
                   {fieldLabels[item.target]} = {formatNumber(item.value)}
                 </div>
-                <span className="font-mono text-[9px] text-muted-foreground/30">
+                <span className="font-mono text-2xs text-muted-foreground-dim">
                   {item.timestamp}
                 </span>
               </div>

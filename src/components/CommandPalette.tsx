@@ -157,7 +157,7 @@ export function CommandPalette() {
             placeholder={t((d) => d.commandPalette.placeholder)}
             className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
           />
-          <kbd className="font-mono text-[10px] text-muted-foreground">ESC</kbd>
+          <kbd className="font-mono text-2xs text-muted-foreground">ESC</kbd>
         </div>
 
         <ul className="max-h-80 overflow-y-auto py-1">
@@ -180,7 +180,7 @@ export function CommandPalette() {
               >
                 <span>
                   <span className="text-foreground">{c.label}</span>
-                  <span className="ml-2 text-xs text-muted-foreground/70">{c.hint}</span>
+                  <span className="ml-2 text-xs text-muted-foreground">{c.hint}</span>
                 </span>
                 {i === idx && <CornerDownLeft className="h-3.5 w-3.5 text-cyan" />}
               </button>
@@ -188,7 +188,7 @@ export function CommandPalette() {
           ))}
         </ul>
 
-        <footer className="flex items-center justify-between border-t border-border px-3 py-1.5 font-mono text-[9px] text-muted-foreground/60">
+        <footer className="flex items-center justify-between border-t border-border px-3 py-1.5 font-mono text-2xs text-muted-foreground-dim">
           <span>{t((d) => d.commandPalette.footerHint)}</span>
           <span>CTRL+K</span>
         </footer>

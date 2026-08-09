@@ -61,7 +61,7 @@ export function ArcanePanel({
 
       {/* Serial number */}
       {serial && (
-        <div className="pointer-events-none absolute bottom-1 right-2 font-mono text-[7px] tracking-[0.2em] text-muted-foreground/25">
+        <div className="pointer-events-none absolute bottom-1 right-2 font-mono text-2xs tracking-[0.18em] text-muted-foreground-dim">
           {serial}
         </div>
       )}
@@ -76,11 +76,11 @@ export function ArcanePanel({
         >
           <div className="flex items-baseline gap-2">
             {title && (
-              <h3 className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
+              <h3 className="font-mono text-2xs uppercase tracking-[0.18em] text-muted-foreground">
                 {title}
               </h3>
             )}
-            {hint && <span className="font-mono text-[9px] text-muted-foreground/50">{hint}</span>}
+            {hint && <span className="font-mono text-2xs text-muted-foreground-dim">{hint}</span>}
           </div>
           {actions}
         </header>
@@ -107,7 +107,7 @@ export function ModuleBadge({
   };
   return (
     <span
-      className={`inline-block border px-1.5 py-0.5 font-mono text-[9px] tracking-[0.15em] uppercase ${tones[tone]}`}
+      className={`inline-block border px-1.5 py-0.5 font-mono text-2xs tracking-[0.15em] uppercase ${tones[tone]}`}
     >
       {children}
     </span>
@@ -119,7 +119,7 @@ export function SectionDivider({ label }: { label?: string }) {
     <div className="relative flex items-center gap-3 py-2">
       <div className="h-px flex-1 bg-border" />
       {label && (
-        <span className="shrink-0 font-mono text-[9px] tracking-[0.2em] uppercase text-muted-foreground/60">
+        <span className="shrink-0 font-mono text-2xs tracking-[0.18em] uppercase text-muted-foreground-dim">
           {label}
         </span>
       )}
@@ -144,11 +144,11 @@ export function PageHeader({
       style={{ paddingBottom: "var(--density-page-gap)" }}
     >
       <div>
-        <div className="mb-1 flex items-center gap-2 font-mono text-[10px] tracking-[0.3em] text-copper/70">
+        <div className="mb-1 flex items-center gap-2 font-mono text-2xs tracking-[0.18em] text-copper/70">
           <span className="inline-block h-1 w-1 bg-copper" />
           {t((d) => d.app.moduleEyebrow)}
         </div>
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">{title}</h1>
+        <h1 className="font-display text-lg leading-tight text-foreground">{title}</h1>
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{description}</p>
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}

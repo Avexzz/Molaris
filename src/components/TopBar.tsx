@@ -23,7 +23,7 @@ export function TopBar() {
         <div className="flex items-center gap-2">
           <PixelWordmark text="MOLARIS" pixel={2} className="text-foreground" />
           <span className="h-3 w-px bg-border" />
-          <span className="font-mono text-[8px] tracking-[0.12em] text-copper/70">
+          <span className="font-mono text-2xs tracking-[0.12em] text-copper/70">
             v{APP_VERSION}
           </span>
         </div>
@@ -31,7 +31,7 @@ export function TopBar() {
 
       {/* Center: status */}
       <div className="absolute left-1/2 -translate-x-1/2">
-        <div className="flex items-center gap-2 border border-border/40 bg-panel-elevated/60 px-3 py-0.5 font-mono text-[9px] tracking-widest text-muted-foreground/70">
+        <div className="flex items-center gap-2 border border-border/40 bg-panel-elevated/60 px-3 py-0.5 font-mono text-2xs tracking-widest text-muted-foreground">
           <StatusLamp color="green" size={3} />
           <span>{t((d) => d.topbar.local)}</span>
           <span className="text-border">/</span>
@@ -49,7 +49,7 @@ export function TopBar() {
           onClick={() => setLanguage(lang === "en" ? "pt" : "en")}
           title={t((d) => d.topbar.language)}
           aria-label={t((d) => d.topbar.language)}
-          className="flex items-center gap-1 border border-transparent px-1.5 py-1 font-mono text-[9px] tracking-widest text-muted-foreground/60 transition-colors hover:border-border hover:text-cyan"
+          className="flex items-center gap-1 border border-transparent px-1.5 py-1 font-mono text-2xs tracking-widest text-muted-foreground-dim transition-colors hover:border-border hover:text-cyan"
         >
           <Languages className="h-3 w-3" />
           {lang.toUpperCase()}
@@ -57,7 +57,7 @@ export function TopBar() {
 
         <span className="mx-1 h-3 w-px bg-border" />
 
-        <span className="font-mono text-[9px] tracking-widest text-muted-foreground/40">
+        <span className="font-mono text-2xs tracking-widest text-muted-foreground-dim">
           {electron ? t((d) => d.topbar.desktop) : t((d) => d.topbar.web)}
         </span>
 
@@ -101,7 +101,7 @@ function WindowButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className={`grid h-9 w-10 place-items-center text-muted-foreground/50 transition-colors duration-100 hover:text-foreground ${
+      className={`grid h-9 w-10 place-items-center text-muted-foreground-dim transition-colors duration-100 hover:text-foreground ${
         danger ? "hover:bg-danger/70 hover:text-white" : "hover:bg-panel-elevated"
       }`}
     >

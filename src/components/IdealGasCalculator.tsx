@@ -173,7 +173,7 @@ export function IdealGasCalculator() {
       >
         <InstrumentScreen label={t((d) => d.idealGas.calcEngine)} className="p-4">
           <div className="mb-3">
-            <span className="mb-1 block font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+            <span className="mb-1 block font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
               {t((d) => d.idealGas.solveFor)}
             </span>
             <div className="grid grid-cols-4 gap-1.5">
@@ -186,7 +186,7 @@ export function IdealGasCalculator() {
                     setResult(null);
                     setError(null);
                   }}
-                  className={`border px-2 py-1.5 font-mono text-[10px] uppercase transition-colors duration-150 ${
+                  className={`border px-2 py-1.5 font-mono text-2xs uppercase transition-colors duration-150 ${
                     target === field
                       ? "border-cyan bg-cyan/10 text-cyan"
                       : "border-border bg-panel-elevated text-muted-foreground hover:text-foreground"
@@ -200,7 +200,7 @@ export function IdealGasCalculator() {
 
           <div className="grid gap-2 sm:grid-cols-2">
             <label className="block">
-              <span className="mb-1 block font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+              <span className="mb-1 block font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
                 {fieldLabels.p}
               </span>
               <div className="flex gap-1.5">
@@ -211,7 +211,7 @@ export function IdealGasCalculator() {
                   value={values.p}
                   onChange={(e) => setValues((v) => ({ ...v, p: e.target.value }))}
                   placeholder={target === "p" ? t((d) => d.idealGas.unknown) : "0.000"}
-                  className="density-control w-full min-w-0 flex-1 border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground/30 focus:border-cyan focus:outline-none disabled:opacity-40"
+                  className="density-control w-full min-w-0 flex-1 border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none disabled:opacity-40"
                 />
                 <select
                   value={units.pUnit}
@@ -230,7 +230,7 @@ export function IdealGasCalculator() {
             </label>
 
             <label className="block">
-              <span className="mb-1 block font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+              <span className="mb-1 block font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
                 {fieldLabels.v}
               </span>
               <div className="flex gap-1.5">
@@ -241,7 +241,7 @@ export function IdealGasCalculator() {
                   value={values.v}
                   onChange={(e) => setValues((v) => ({ ...v, v: e.target.value }))}
                   placeholder={target === "v" ? t((d) => d.idealGas.unknown) : "0.000"}
-                  className="density-control w-full min-w-0 flex-1 border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground/30 focus:border-cyan focus:outline-none disabled:opacity-40"
+                  className="density-control w-full min-w-0 flex-1 border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none disabled:opacity-40"
                 />
                 <select
                   value={units.vUnit}
@@ -258,7 +258,7 @@ export function IdealGasCalculator() {
             </label>
 
             <label className="block">
-              <span className="mb-1 block font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+              <span className="mb-1 block font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
                 {fieldLabels.n}
               </span>
               <input
@@ -268,12 +268,12 @@ export function IdealGasCalculator() {
                 value={values.n}
                 onChange={(e) => setValues((v) => ({ ...v, n: e.target.value }))}
                 placeholder={target === "n" ? t((d) => d.idealGas.unknown) : "0.000"}
-                className="density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground/30 focus:border-cyan focus:outline-none disabled:opacity-40"
+                className="density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none disabled:opacity-40"
               />
             </label>
 
             <label className="block">
-              <span className="mb-1 block font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+              <span className="mb-1 block font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
                 {fieldLabels.t}
               </span>
               <div className="flex gap-1.5">
@@ -284,7 +284,7 @@ export function IdealGasCalculator() {
                   value={values.t}
                   onChange={(e) => setValues((v) => ({ ...v, t: e.target.value }))}
                   placeholder={target === "t" ? t((d) => d.idealGas.unknown) : "0.000"}
-                  className="density-control w-full min-w-0 flex-1 border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground/30 focus:border-cyan focus:outline-none disabled:opacity-40"
+                  className="density-control w-full min-w-0 flex-1 border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none disabled:opacity-40"
                 />
                 <select
                   value={units.tUnit}
@@ -335,7 +335,7 @@ export function IdealGasCalculator() {
             <div className="mt-3">
               <div className="flex items-center gap-1.5">
                 <PixelThermometer size={14} className="text-copper/70" />
-                <span className="font-mono text-[8px] tracking-[0.2em] text-muted-foreground/40">
+                <span className="font-mono text-2xs tracking-[0.18em] text-muted-foreground-dim">
                   {t((d) => d.idealGas.sampleLabels)}
                 </span>
               </div>
@@ -345,7 +345,7 @@ export function IdealGasCalculator() {
                     key={ex.label}
                     type="button"
                     onClick={() => handleExample(ex)}
-                    className="border border-border bg-panel-elevated px-2 py-1 font-mono text-[10px] text-muted-foreground transition-colors hover:border-cyan/30 hover:text-cyan"
+                    className="border border-border bg-panel-elevated px-2 py-1 font-mono text-2xs text-muted-foreground transition-colors hover:border-cyan/30 hover:text-cyan"
                   >
                     {ex.label}
                   </button>
@@ -385,7 +385,7 @@ export function IdealGasCalculator() {
             </div>
             <div className="mt-3 border border-border bg-panel-inner">
               <div className="border-b border-border px-3 py-1.5">
-                <span className="font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+                <span className="font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
                   {t((d) => d.idealGas.stepsTitle)}
                 </span>
               </div>
@@ -430,7 +430,7 @@ export function IdealGasCalculator() {
             <button
               type="button"
               onClick={handleClearHistory}
-              className="flex items-center gap-1 text-[10px] text-muted-foreground/50 transition-colors hover:text-danger"
+              className="flex items-center gap-1 text-2xs text-muted-foreground-dim transition-colors hover:text-danger"
             >
               <Trash2 className="h-3 w-3" />
               {t((d) => d.common.clear)}
@@ -439,7 +439,7 @@ export function IdealGasCalculator() {
         }
       >
         {history.length === 0 ? (
-          <div className="density-panel grid min-h-[80px] place-items-center text-center text-xs text-muted-foreground/40">
+          <div className="density-panel grid min-h-[80px] place-items-center text-center text-xs text-muted-foreground-dim">
             {t((d) => d.idealGas.noCalculations)}
           </div>
         ) : (
@@ -452,7 +452,7 @@ export function IdealGasCalculator() {
                 <div className="font-mono text-xs text-foreground">
                   {fieldLabels[item.target]} = {formatNumber(item.value)}
                 </div>
-                <span className="font-mono text-[9px] text-muted-foreground/30">
+                <span className="font-mono text-2xs text-muted-foreground-dim">
                   {item.timestamp}
                 </span>
               </div>
@@ -477,9 +477,9 @@ function GasFieldCell({
 }) {
   return (
     <div className="border border-border/60 bg-background/50 px-2 py-1.5">
-      <div className="font-mono text-[8px] text-muted-foreground/50">{label}</div>
+      <div className="font-mono text-2xs text-muted-foreground-dim">{label}</div>
       <div className={`mt-0.5 font-mono text-xs ${active ? "text-cyan" : "text-foreground"}`}>
-        {value} <span className="text-muted-foreground/40">{unit}</span>
+        {value} <span className="text-muted-foreground-dim">{unit}</span>
       </div>
     </div>
   );

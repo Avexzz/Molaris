@@ -27,7 +27,7 @@ export function InstrumentScreen({
 
       {/* Bottom label */}
       {label && (
-        <div className="absolute bottom-1 left-2 font-mono text-[7px] tracking-[0.2em] uppercase text-muted-foreground/30">
+        <div className="absolute bottom-1 left-2 font-mono text-2xs tracking-[0.18em] uppercase text-muted-foreground-dim">
           {label}
         </div>
       )}

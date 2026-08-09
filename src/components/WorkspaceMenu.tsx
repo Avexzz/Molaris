@@ -33,14 +33,14 @@ export function WorkspaceMenu({ collapsed }: { collapsed: boolean }) {
           {!collapsed && (
             <>
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-mono text-[9px] tracking-[0.16em] text-foreground">
+                <span className="block truncate font-mono text-2xs tracking-[0.16em] text-foreground">
                   {t((d) => d.workspaceMenu.localArchive)}
                 </span>
-                <span className="block truncate text-[9px] text-muted-foreground">
+                <span className="block truncate text-2xs text-muted-foreground">
                   {t((d) => d.workspaceMenu.deviceOnlyWorkspace)}
                 </span>
               </span>
-              <span className="font-mono text-[9px] text-copper transition-transform group-data-[state=open]:rotate-90">
+              <span className="font-mono text-2xs text-copper transition-transform group-data-[state=open]:rotate-90">
                 ›
               </span>
             </>
@@ -54,10 +54,10 @@ export function WorkspaceMenu({ collapsed }: { collapsed: boolean }) {
         <div className="mx-2 mb-1 flex items-center gap-2 border border-border bg-panel-inner px-2 py-2">
           <HardDrive className="h-3.5 w-3.5 text-positive" />
           <div>
-            <div className="font-mono text-[9px] tracking-wider text-foreground">
+            <div className="font-mono text-2xs tracking-wider text-foreground">
               {t((d) => d.workspaceMenu.localMode)}
             </div>
-            <div className="text-[9px] text-muted-foreground">
+            <div className="text-2xs text-muted-foreground">
               {t((d) => d.workspaceMenu.localModeDesc)}
             </div>
           </div>
@@ -70,7 +70,7 @@ export function WorkspaceMenu({ collapsed }: { collapsed: boolean }) {
         <DropdownMenuItem onSelect={openCommands}>
           <Command className="h-3.5 w-3.5 text-cyan" />
           {t((d) => d.workspaceMenu.commandPalette)}
-          <kbd className="ml-auto font-mono text-[8px] text-muted-foreground/60">CTRL K</kbd>
+          <kbd className="ml-auto font-mono text-2xs text-muted-foreground-dim">CTRL K</kbd>
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => navigate({ to: "/" })}>
           <Info className="h-3.5 w-3.5" />

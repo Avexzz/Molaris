@@ -173,7 +173,7 @@ function EquationsPage() {
             key={m}
             type="button"
             onClick={() => setMode(m)}
-            className={`px-4 py-1.5 font-mono text-[10px] uppercase tracking-wider transition-colors ${
+            className={`px-4 py-1.5 font-mono text-2xs uppercase tracking-wider transition-colors ${
               mode === m
                 ? "bg-copper/15 text-copper"
                 : "text-muted-foreground hover:text-foreground"
@@ -200,7 +200,7 @@ function EquationsPage() {
               <InstrumentScreen label="EQN-ENGINE" className="p-4">
                 <form onSubmit={handleSubmit}>
                   <label className="block">
-                    <span className="mb-1 block font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+                    <span className="mb-1 block font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
                       {t((d) => d.equations.reactionLabel)}
                     </span>
                     <input
@@ -212,7 +212,7 @@ function EquationsPage() {
                       data-command-target="equation"
                       aria-describedby={error ? "equation-error" : undefined}
                       aria-invalid={!!error}
-                      className="density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground/40 focus:border-cyan focus:outline-none"
+                      className="density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none"
                     />
                   </label>
 
@@ -249,7 +249,7 @@ function EquationsPage() {
                 {/* Examples */}
                 {!result && !error && (
                   <div className="mt-3">
-                    <span className="font-mono text-[8px] tracking-[0.2em] text-muted-foreground/50">
+                    <span className="font-mono text-2xs tracking-[0.18em] text-muted-foreground-dim">
                       {t((d) => d.equations.examplesHeading)}
                     </span>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -258,9 +258,9 @@ function EquationsPage() {
                           key={ex.formula}
                           type="button"
                           onClick={() => handleExample(ex.formula)}
-                          className="border border-border bg-panel-elevated px-2 py-1 font-mono text-[10px] text-muted-foreground transition-colors hover:border-cyan/40 hover:text-cyan"
+                          className="border border-border bg-panel-elevated px-2 py-1 font-mono text-2xs text-muted-foreground transition-colors hover:border-cyan/40 hover:text-cyan"
                         >
-                          {ex.label} <span className="text-muted-foreground/50">{ex.formula}</span>
+                          {ex.label} <span className="text-muted-foreground-dim">{ex.formula}</span>
                         </button>
                       ))}
                     </div>
@@ -275,7 +275,7 @@ function EquationsPage() {
                 <div className="density-panel">
                   {/* Balanced equation */}
                   <div className="mb-3 border border-border bg-panel-inner px-3 py-3">
-                    <span className="font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+                    <span className="font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
                       {t((d) => d.equations.balanced)}
                     </span>
                     <div className="mt-1 flex items-center gap-2 font-mono text-sm">
@@ -283,7 +283,7 @@ function EquationsPage() {
                         const coeff = result.coefficients[i];
                         return (
                           <span key={`r-${i}`} className="flex items-center gap-1">
-                            {i > 0 && <span className="text-muted-foreground/40">+</span>}
+                            {i > 0 && <span className="text-muted-foreground-dim">+</span>}
                             {coeff > 1 && (
                               <span className="font-semibold text-copper">{coeff}</span>
                             )}
@@ -297,7 +297,7 @@ function EquationsPage() {
                         const coeff = result.coefficients[idx];
                         return (
                           <span key={`p-${i}`} className="flex items-center gap-1">
-                            {i > 0 && <span className="text-muted-foreground/40">+</span>}
+                            {i > 0 && <span className="text-muted-foreground-dim">+</span>}
                             {coeff > 1 && (
                               <span className="font-semibold text-copper">{coeff}</span>
                             )}
@@ -313,7 +313,7 @@ function EquationsPage() {
                     <button
                       type="button"
                       onClick={() => handleCopyResult(result)}
-                      className="flex items-center gap-1 border border-border px-2 py-1 font-mono text-[10px] text-muted-foreground transition-colors hover:text-cyan"
+                      className="flex items-center gap-1 border border-border px-2 py-1 font-mono text-2xs text-muted-foreground transition-colors hover:text-cyan"
                     >
                       <Copy className="h-3 w-3" /> {t((d) => d.equations.copyResult)}
                     </button>
@@ -327,7 +327,7 @@ function EquationsPage() {
                   {/* Conservation table */}
                   <div className="border border-border bg-panel-inner">
                     <div className="border-b border-border px-3 py-1.5">
-                      <span className="font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+                      <span className="font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
                         {t((d) => d.equations.elementConservation)}
                       </span>
                     </div>
@@ -335,16 +335,16 @@ function EquationsPage() {
                       <table className="w-full border-collapse text-left">
                         <thead>
                           <tr className="border-b border-border">
-                            <th className="px-3 py-1.5 font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+                            <th className="px-3 py-1.5 font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
                               {t((d) => d.equations.tableElement)}
                             </th>
-                            <th className="px-3 py-1.5 text-right font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+                            <th className="px-3 py-1.5 text-right font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
                               {t((d) => d.equations.tableReactants)}
                             </th>
-                            <th className="px-3 py-1.5 text-right font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+                            <th className="px-3 py-1.5 text-right font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
                               {t((d) => d.equations.tableProducts)}
                             </th>
-                            <th className="px-3 py-1.5 text-right font-mono text-[9px] tracking-[0.15em] text-muted-foreground/60">
+                            <th className="px-3 py-1.5 text-right font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
                               {t((d) => d.equations.tableStatus)}
                             </th>
                           </tr>
@@ -359,19 +359,19 @@ function EquationsPage() {
                                 <td className="px-3 py-1.5 font-mono text-xs font-semibold text-foreground">
                                   {el}
                                 </td>
-                                <td className="px-3 py-1.5 text-right font-mono text-[11px] text-foreground">
+                                <td className="px-3 py-1.5 text-right font-mono text-xs text-foreground">
                                   {left}
                                 </td>
-                                <td className="px-3 py-1.5 text-right font-mono text-[11px] text-foreground">
+                                <td className="px-3 py-1.5 text-right font-mono text-xs text-foreground">
                                   {right}
                                 </td>
                                 <td className="px-3 py-1.5 text-right">
                                   {ok ? (
-                                    <span className="font-mono text-[9px] text-positive">
+                                    <span className="font-mono text-2xs text-positive">
                                       {t((d) => d.equations.statusOk)}
                                     </span>
                                   ) : (
-                                    <span className="font-mono text-[9px] text-danger">
+                                    <span className="font-mono text-2xs text-danger">
                                       {t((d) => d.equations.statusMismatch)}
                                     </span>
                                   )}
@@ -384,11 +384,11 @@ function EquationsPage() {
                     </div>
                     <div className="border-t border-border px-3 py-1.5">
                       {result.isConserved ? (
-                        <span className="font-mono text-[9px] text-positive">
+                        <span className="font-mono text-2xs text-positive">
                           {t((d) => d.equations.allConserved)}
                         </span>
                       ) : (
-                        <span className="font-mono text-[9px] text-danger">
+                        <span className="font-mono text-2xs text-danger">
                           {t((d) => d.equations.conservationFailed)}
                         </span>
                       )}
@@ -409,7 +409,7 @@ function EquationsPage() {
                 <button
                   type="button"
                   onClick={handleClearHistory}
-                  className="flex items-center gap-1 text-[10px] text-muted-foreground/60 transition-colors hover:text-danger"
+                  className="flex items-center gap-1 text-2xs text-muted-foreground-dim transition-colors hover:text-danger"
                 >
                   <Trash2 className="h-3 w-3" />
                   {t((d) => d.equations.clear)}
@@ -418,7 +418,7 @@ function EquationsPage() {
             }
           >
             {history.length === 0 ? (
-              <div className="density-panel grid min-h-[80px] place-items-center text-center text-xs text-muted-foreground/50">
+              <div className="density-panel grid min-h-[80px] place-items-center text-center text-xs text-muted-foreground-dim">
                 {t((d) => d.equations.noEquations)}
               </div>
             ) : (
@@ -430,14 +430,14 @@ function EquationsPage() {
                   >
                     <div className="flex items-center justify-between">
                       <div className="min-w-0 flex-1">
-                        <div className="truncate font-mono text-[10px] text-foreground">
+                        <div className="truncate font-mono text-2xs text-foreground">
                           {item.original}
                         </div>
-                        <div className="mt-0.5 truncate font-mono text-[9px] text-cyan">
+                        <div className="mt-0.5 truncate font-mono text-2xs text-cyan">
                           {item.normalized}
                         </div>
                       </div>
-                      <span className="shrink-0 font-mono text-[9px] text-muted-foreground/40">
+                      <span className="shrink-0 font-mono text-2xs text-muted-foreground-dim">
                         {item.timestamp}
                       </span>
                     </div>
@@ -445,7 +445,7 @@ function EquationsPage() {
                       <button
                         type="button"
                         onClick={() => handleReuse(item.original)}
-                        className="border border-border px-1.5 py-0.5 font-mono text-[8px] text-muted-foreground/60 hover:text-copper"
+                        className="border border-border px-1.5 py-0.5 font-mono text-2xs text-muted-foreground-dim hover:text-copper"
                         title={t((d) => d.equations.reuseEquation)}
                       >
                         {t((d) => d.common.use).toUpperCase()}
@@ -453,7 +453,7 @@ function EquationsPage() {
                       <button
                         type="button"
                         onClick={() => handleDeleteHistory(history.indexOf(item))}
-                        className="border border-border px-1.5 py-0.5 font-mono text-[8px] text-muted-foreground/60 hover:text-danger"
+                        className="border border-border px-1.5 py-0.5 font-mono text-2xs text-muted-foreground-dim hover:text-danger"
                         title={t((d) => d.equations.deleteFromHistory)}
                       >
                         {t((d) => d.common.del).toUpperCase()}

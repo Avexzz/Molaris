@@ -122,7 +122,7 @@ function TimerCard({ timerItem, now }: { timerItem: TimerEntry; now: number }) {
             title={t((d) => d.timers.renameAriaLabel)}
           >
             <span className="truncate text-xs font-medium text-foreground">{timerItem.label}</span>
-            <Pencil className="h-2.5 w-2.5 shrink-0 text-muted-foreground/0 transition-colors group-hover:text-muted-foreground/60" />
+            <Pencil className="h-2.5 w-2.5 shrink-0 text-muted-foreground-dim transition-colors group-hover:text-muted-foreground-dim" />
           </button>
         )}
         <StatusLamp color={running ? "cyan" : "off"} pulse={running} />
@@ -164,8 +164,8 @@ function TimerCard({ timerItem, now }: { timerItem: TimerEntry; now: number }) {
         <div className="flex items-center gap-2">
           <StatusLamp color={running ? "green" : "off"} size={3} />
           <span
-            className={`font-mono text-[9px] tracking-[0.15em] ${
-              running ? "text-positive" : "text-muted-foreground/50"
+            className={`font-mono text-2xs tracking-[0.15em] ${
+              running ? "text-positive" : "text-muted-foreground-dim"
             }`}
           >
             {running ? t((d) => d.timers.running) : t((d) => d.timers.paused)}

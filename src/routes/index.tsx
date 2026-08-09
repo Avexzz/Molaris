@@ -128,11 +128,11 @@ function Overview() {
       {/* Header */}
       <header className="deck-header relative">
         <div>
-          <div className="mb-2 flex items-center gap-2 font-mono text-[8px] tracking-[0.32em] text-copper/80">
+          <div className="mb-2 flex items-center gap-2 font-mono text-2xs tracking-[0.18em] text-copper/80">
             <span className="h-1.5 w-1.5 bg-copper" />
             {t((d) => d.overview.buildLine)} {APP_BUILD_CODE}
           </div>
-          <h1 className="max-w-2xl text-2xl font-semibold tracking-[-0.03em] text-foreground">
+          <h1 className="max-w-2xl font-display text-lg leading-snug text-foreground">
             {t((d) => d.overview.heroTitle)}
           </h1>
           <p className="mt-2 max-w-xl text-xs leading-relaxed text-muted-foreground">
@@ -145,7 +145,7 @@ function Overview() {
           <span className="text-cyan">{t((d) => d.overview.stoichiometryReady)}</span>
           <span className="text-cyan">{t((d) => d.overview.equationsReady)}</span>
           <span className="text-copper">{t((d) => d.overview.periodicData)}</span>
-          <span className="text-muted-foreground/40">{t((d) => d.overview.networkDisabled)}</span>
+          <span className="text-muted-foreground-dim">{t((d) => d.overview.networkDisabled)}</span>
         </div>
       </header>
 
@@ -245,7 +245,7 @@ function Overview() {
         <div className="space-y-4">
           <div className="hero-frame relative overflow-hidden">
             <div className="relative z-10 flex items-center justify-between px-3 pt-3">
-              <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-cyan/80">
+              <span className="font-mono text-2xs uppercase tracking-[0.18em] text-cyan/80">
                 {t((d) => d.overview.reactionCore)}
               </span>
               <StatusLamp color="cyan" size={4} pulse />
@@ -256,7 +256,7 @@ function Overview() {
                 <ReactionCore size={250} />
               </div>
               <TransmutationApparatus size={210} className="relative z-10" />
-              <div className="absolute bottom-2 left-3 font-mono text-[7px] tracking-[0.22em] text-muted-foreground/40">
+              <div className="absolute bottom-2 left-3 font-mono text-2xs tracking-[0.18em] text-muted-foreground-dim">
                 {t((d) => d.overview.specimenStandby)}
               </div>
             </div>
@@ -287,10 +287,10 @@ function Overview() {
                   </>
                 )}
               </div>
-              <div className="mt-2 font-mono text-[9px] tracking-[0.25em] text-violet">
+              <div className="mt-2 font-mono text-2xs tracking-[0.18em] text-violet">
                 {t((d) => d.overview.familiarName)}
               </div>
-              <div className="font-mono text-[7px] tracking-[0.15em] text-muted-foreground/50">
+              <div className="font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
                 {t((d) => d.overview.familiarCaption)}
               </div>
             </div>
@@ -311,8 +311,8 @@ function Overview() {
 function StatusCell({ label, value, tone }: { label: string; value: string; tone?: "positive" }) {
   return (
     <div className="border border-border bg-panel-elevated px-2 py-1.5">
-      <div className="font-mono text-[7px] tracking-[0.2em] text-muted-foreground/40">{label}</div>
-      <div className={`mt-0.5 font-mono text-[9px] ${tone ? "text-positive" : "text-foreground"}`}>
+      <div className="font-mono text-2xs tracking-[0.18em] text-muted-foreground-dim">{label}</div>
+      <div className={`mt-0.5 font-mono text-2xs ${tone ? "text-positive" : "text-foreground"}`}>
         {value}
       </div>
     </div>
@@ -333,8 +333,8 @@ function SystemRow({
     <div className="flex items-center justify-between border-b border-border/50 py-1 last:border-0">
       <div className="flex items-center gap-2">
         <StatusLamp color={status === "ready" ? "cyan" : "off"} size={3} />
-        <span className="font-mono text-[9px] text-muted-foreground/50">{label}</span>
-        <span className="font-mono text-[10px] text-foreground">{value}</span>
+        <span className="font-mono text-2xs text-muted-foreground-dim">{label}</span>
+        <span className="font-mono text-2xs text-foreground">{value}</span>
       </div>
       <ModuleBadge tone={status === "ready" ? "positive" : "planned"}>
         {status === "ready" ? t((d) => d.common.ready) : t((d) => d.common.planned)}
@@ -388,14 +388,12 @@ function ReleaseRow({
   const { t } = useTranslation();
   return (
     <div className="grid grid-cols-[42px_1fr_auto] items-start gap-3 border-b border-border/50 pb-3 last:border-0 last:pb-0">
-      <span
-        className={`font-mono text-[9px] ${current ? "text-cyan" : "text-muted-foreground/50"}`}
-      >
+      <span className={`font-mono text-2xs ${current ? "text-cyan" : "text-muted-foreground-dim"}`}>
         {version}
       </span>
       <div>
         <div className="text-xs font-medium text-foreground">{title}</div>
-        <p className="mt-1 text-[10px] leading-relaxed text-muted-foreground/60">{description}</p>
+        <p className="mt-1 text-2xs leading-relaxed text-muted-foreground-dim">{description}</p>
       </div>
       {current && <ModuleBadge tone="positive">{t((d) => d.overview.current)}</ModuleBadge>}
     </div>
@@ -414,9 +412,9 @@ function PrinciplesPanel() {
       <div className="grid gap-2 sm:grid-cols-2">
         {t((d) => d.overview.principles).map((principle) => (
           <div key={principle.number} className="border border-border bg-panel-inner p-2.5">
-            <span className="font-mono text-[8px] text-copper/60">{principle.number}</span>
+            <span className="font-mono text-2xs text-copper/60">{principle.number}</span>
             <div className="mt-2 text-xs font-medium text-foreground">{principle.title}</div>
-            <p className="mt-1 text-[10px] leading-relaxed text-muted-foreground/60">
+            <p className="mt-1 text-2xs leading-relaxed text-muted-foreground-dim">
               {principle.text}
             </p>
           </div>

@@ -152,13 +152,13 @@ export function WarningBanner({ warning }: { warning: PrepWarning }) {
     >
       <Icon size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
       <div className="min-w-0 space-y-1">
-        <p className="font-mono text-[10px] tracking-wider uppercase">
+        <p className="font-mono text-2xs tracking-wider uppercase">
           {t((d) => d.prep.warnings[warning.code].title)}
         </p>
         <p className="text-xs leading-relaxed text-foreground/80">
           {t((d) => d.prep.warnings[warning.code].body)}
         </p>
-        {detail && <p className="font-mono text-[10px] opacity-70">{detail}</p>}
+        {detail && <p className="font-mono text-2xs opacity-70">{detail}</p>}
       </div>
     </div>
   );
@@ -195,26 +195,26 @@ function StepRow({
           }`}
         />
       )}
-      <span className="mt-0.5 font-mono text-[10px] text-muted-foreground/50 tabular-nums">
+      <span className="mt-0.5 font-mono text-2xs text-muted-foreground-dim tabular-nums">
         {String(step.index + 1).padStart(2, "0")}
       </span>
       <PixelStepIcon
         action={step.action}
         kind={step.glassware?.kind}
         size={18}
-        className="mt-0.5 shrink-0 text-muted-foreground/70"
+        className="mt-0.5 shrink-0 text-muted-foreground"
       />
       <div className="min-w-0 flex-1 space-y-0.5">
         <p className="text-xs text-foreground">
           {t((d) => d.prep.steps[step.action])}
           {step.stage !== undefined && (
-            <span className="ml-2 font-mono text-[10px] text-violet">
+            <span className="ml-2 font-mono text-2xs text-violet">
               {t((d) => d.prep.stage)} {step.stage}
             </span>
           )}
         </p>
         {step.glassware && (
-          <p className="font-mono text-[10px] text-muted-foreground/60">
+          <p className="font-mono text-2xs text-muted-foreground-dim">
             {glasswareName(step.glassware)}
             {step.glassware.class === "A" && ` · ${t((d) => d.prep.glassware.classA)}`}
           </p>
@@ -224,15 +224,15 @@ function StepRow({
         <div className="shrink-0 text-right">
           <p className="font-mono text-sm text-cyan tabular-nums">
             {quantity.approximate && (
-              <span className="mr-1 text-[10px] text-muted-foreground/60">
+              <span className="mr-1 text-2xs text-muted-foreground-dim">
                 {t((d) => d.prep.recipe.approximately)}
               </span>
             )}
             {format(quantity.value)}
-            <span className="ml-1 text-[10px] text-muted-foreground/60">{quantity.unit}</span>
+            <span className="ml-1 text-2xs text-muted-foreground-dim">{quantity.unit}</span>
           </p>
           {quantity.tolerance !== undefined && quantity.tolerance > 0 && (
-            <p className="font-mono text-[10px] text-muted-foreground/50 tabular-nums">
+            <p className="font-mono text-2xs text-muted-foreground-dim tabular-nums">
               ± {format(quantity.tolerance)} {quantity.unit}
             </p>
           )}
@@ -254,19 +254,19 @@ function SerialLadder({ stages }: { stages: SerialStage[] }) {
           key={stage.stage}
           className="flex items-center gap-2 border border-violet/25 bg-violet/5 px-2 py-1.5"
         >
-          <span className="font-mono text-[10px] text-violet">
+          <span className="font-mono text-2xs text-violet">
             {t((d) => d.prep.stage)} {stage.stage}
           </span>
-          <span className="font-mono text-[11px] text-foreground/80 tabular-nums">
+          <span className="font-mono text-xs text-foreground/80 tabular-nums">
             {stage.fromMolarity.toPrecision(3)} → {stage.toMolarity.toPrecision(3)} mol/L
           </span>
-          <span className="ml-auto font-mono text-[10px] text-muted-foreground/60 tabular-nums">
+          <span className="ml-auto font-mono text-2xs text-muted-foreground-dim tabular-nums">
             {volume(stage.transferMl)} mL → {volume(stage.finalVolumeMl)} mL
           </span>
           <PixelGlasswareIcon
             kind={stage.flask.item.kind}
             size={14}
-            className="shrink-0 text-muted-foreground/50"
+            className="shrink-0 text-muted-foreground-dim"
           />
         </li>
       ))}
@@ -302,7 +302,7 @@ export function RecipeCard({ result }: { result: PrepResult }) {
 
       {result.serial && (
         <section className="space-y-1.5">
-          <p className="font-mono text-[10px] tracking-wider text-muted-foreground/60 uppercase">
+          <p className="font-mono text-2xs tracking-wider text-muted-foreground-dim uppercase">
             {t((d) => d.prep.recipe.routes["serial-dilution"])}
           </p>
           <SerialLadder stages={result.serial.stages} />
@@ -310,7 +310,7 @@ export function RecipeCard({ result }: { result: PrepResult }) {
       )}
 
       <section className="space-y-1.5">
-        <p className="font-mono text-[10px] tracking-wider text-muted-foreground/60 uppercase">
+        <p className="font-mono text-2xs tracking-wider text-muted-foreground-dim uppercase">
           {t((d) => d.prep.recipe.procedure)}
         </p>
         <ol className="pl-3">
@@ -326,7 +326,7 @@ export function RecipeCard({ result }: { result: PrepResult }) {
       </section>
 
       <section className="space-y-1.5">
-        <p className="font-mono text-[10px] tracking-wider text-muted-foreground/60 uppercase">
+        <p className="font-mono text-2xs tracking-wider text-muted-foreground-dim uppercase">
           {t((d) => d.prep.recipe.budgetTitle)}
         </p>
         <ul className="space-y-1">
@@ -338,7 +338,7 @@ export function RecipeCard({ result }: { result: PrepResult }) {
                 : 0;
             return (
               <li key={source.label} className="flex items-center gap-2">
-                <span className="w-40 shrink-0 truncate font-mono text-[10px] text-muted-foreground/70">
+                <span className="w-40 shrink-0 truncate font-mono text-2xs text-muted-foreground">
                   {source.label}
                 </span>
                 <span
@@ -346,7 +346,7 @@ export function RecipeCard({ result }: { result: PrepResult }) {
                   className="h-1.5 bg-cyan/60"
                   style={{ width: `${Math.max(2, share * 100)}%` }}
                 />
-                <span className="ml-auto font-mono text-[10px] text-muted-foreground/60 tabular-nums">
+                <span className="ml-auto font-mono text-2xs text-muted-foreground-dim tabular-nums">
                   {formatRelative(source.relative)}
                 </span>
               </li>
@@ -354,7 +354,7 @@ export function RecipeCard({ result }: { result: PrepResult }) {
           })}
         </ul>
         {result.uncertainty.dominantSource && (
-          <p className="font-mono text-[10px] text-muted-foreground/50">
+          <p className="font-mono text-2xs text-muted-foreground-dim">
             {t((d) => d.prep.recipe.dominatedBy)}: {result.uncertainty.dominantSource.label} ·{" "}
             {formatWithUncertainty(
               result.uncertainty.value,
@@ -367,12 +367,12 @@ export function RecipeCard({ result }: { result: PrepResult }) {
 
       {result.assumptions.length > 0 && (
         <section className="space-y-1">
-          <p className="font-mono text-[10px] tracking-wider text-muted-foreground/60 uppercase">
+          <p className="font-mono text-2xs tracking-wider text-muted-foreground-dim uppercase">
             {t((d) => d.prep.recipe.assumptionsTitle)}
           </p>
           <ul className="space-y-0.5">
             {result.assumptions.map((assumption, index) => (
-              <li key={`${assumption.code}-${index}`} className="text-[11px] text-muted-foreground">
+              <li key={`${assumption.code}-${index}`} className="text-xs text-muted-foreground">
                 · {t((d) => d.prep.assumptions[assumption.code])}
               </li>
             ))}

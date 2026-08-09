@@ -19,6 +19,8 @@
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@fontsource/press-start-2p": "5.3.0",
     "@radix-ui/react-dropdown-menu": "^2.1.16",
     "@tailwindcss/vite": "^4.2.1",
     "@tanstack/react-router": "^1.170.16",

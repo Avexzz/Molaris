@@ -7,7 +7,7 @@ function NotFoundComponent() {
   return (
     <div className="grid min-h-[60vh] place-items-center">
       <div className="text-center">
-        <div className="font-mono text-[10px] tracking-[0.3em] text-copper">
+        <div className="font-mono text-2xs tracking-[0.18em] text-copper">
           {t((d) => d.app.notFoundCode)}
         </div>
         <h1 className="mt-2 text-2xl font-semibold text-foreground">
@@ -28,7 +28,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="grid min-h-[60vh] place-items-center">
       <div className="max-w-md text-center">
-        <div className="font-mono text-[10px] tracking-[0.3em] text-danger">
+        <div className="font-mono text-2xs tracking-[0.18em] text-danger">
           {t((d) => d.app.errorCode)}
         </div>
         <h1 className="mt-2 text-xl font-semibold text-foreground">{t((d) => d.app.errorTitle)}</h1>

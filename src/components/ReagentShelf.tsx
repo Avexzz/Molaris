@@ -27,9 +27,9 @@ import { PixelBeaker, PixelVolumetricFlask } from "@/components/pixel/PixelGlass
 /* ------------------------------------------------------------------ styling */
 
 const INPUT =
-  "density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground/30 focus:border-cyan focus:outline-none";
+  "density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan focus:outline-none";
 
-const LABEL = "mb-1 block font-mono text-[10px] tracking-wider text-muted-foreground/70 uppercase";
+const LABEL = "mb-1 block font-mono text-2xs tracking-wider text-muted-foreground uppercase";
 
 const PRIMARY =
   "density-control border border-copper/40 bg-copper/10 px-4 text-xs text-copper hover:bg-copper/20";
@@ -141,7 +141,7 @@ function BottleCard({ reagent, onEdit }: { reagent: Reagent; onEdit: (r: Reagent
         <Icon size={22} className="mt-0.5 shrink-0 text-cyan/70" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-xs font-medium text-foreground">{reagent.name}</p>
-          <p className="font-mono text-[11px] text-cyan/80">{reagent.formula}</p>
+          <p className="font-mono text-xs text-cyan/80">{reagent.formula}</p>
         </div>
         <div className="flex shrink-0 gap-1">
           <button
@@ -170,12 +170,12 @@ function BottleCard({ reagent, onEdit }: { reagent: Reagent; onEdit: (r: Reagent
       {/* fill level */}
       <div className="mb-2">
         <div className="flex items-baseline justify-between">
-          <span className="font-mono text-[9px] tracking-wider text-muted-foreground/60 uppercase">
+          <span className="font-mono text-2xs tracking-wider text-muted-foreground-dim uppercase">
             {t((d) => d.inventory.remaining)}
           </span>
           <span className="font-mono text-sm text-foreground tabular-nums">
             {trim(reagent.quantity, 2)}
-            <span className="ml-1 text-[10px] text-muted-foreground/60">{reagent.unit}</span>
+            <span className="ml-1 text-2xs text-muted-foreground-dim">{reagent.unit}</span>
           </span>
         </div>
         <div className="mt-1 h-1.5 w-full border border-border bg-panel-inner">
@@ -187,7 +187,7 @@ function BottleCard({ reagent, onEdit }: { reagent: Reagent; onEdit: (r: Reagent
         </div>
       </div>
 
-      <dl className="mb-2 space-y-0.5 font-mono text-[10px] text-muted-foreground/70">
+      <dl className="mb-2 space-y-0.5 font-mono text-2xs text-muted-foreground">
         <div className="flex justify-between gap-2">
           <dt>{t((d) => d.inventory.lot)}</dt>
           <dd className="truncate text-foreground/70">{reagent.lot || "—"}</dd>
@@ -234,10 +234,10 @@ function BottleCard({ reagent, onEdit }: { reagent: Reagent; onEdit: (r: Reagent
             return <Badge size={12} className="mt-0.5 shrink-0" aria-hidden="true" />;
           })()}
           <div className="min-w-0">
-            <p className="font-mono text-[9px] tracking-wider uppercase">
+            <p className="font-mono text-2xs tracking-wider uppercase">
               {t((d) => d.inventory.warnings[worst.code].title)}
             </p>
-            {detail(worst) && <p className="font-mono text-[9px] opacity-70">{detail(worst)}</p>}
+            {detail(worst) && <p className="font-mono text-2xs opacity-70">{detail(worst)}</p>}
           </div>
         </div>
       )}
@@ -414,7 +414,7 @@ function BottleForm({
               onChange={(event) => set("formula", event.target.value)}
               placeholder={t((d) => d.inventory.form.formulaPlaceholder)}
             />
-            <p className="mt-1 font-mono text-[10px] text-muted-foreground/50">
+            <p className="mt-1 font-mono text-2xs text-muted-foreground-dim">
               {t((d) => d.inventory.form.formulaHint)}
             </p>
           </div>
@@ -634,7 +634,7 @@ export function ReagentShelf() {
           <div className="grid min-h-[160px] place-items-center border border-dashed border-border bg-panel-inner/50 text-center">
             <div>
               <p className="text-xs text-muted-foreground">{t((d) => d.inventory.empty)}</p>
-              <p className="mt-1 font-mono text-[10px] text-muted-foreground/50">
+              <p className="mt-1 font-mono text-2xs text-muted-foreground-dim">
                 {t((d) => d.inventory.emptyHint)}
               </p>
             </div>
