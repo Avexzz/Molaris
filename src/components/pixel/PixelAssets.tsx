@@ -94,11 +94,34 @@ export function PixelSpark({ size = 16, className = "" }: PixelIconProps) {
   );
 }
 
+/**
+ * GLIM's states. The familiar is not decoration — it reads the bench and
+ * changes face: it narrows its eyes at a hazard, waits while an engine runs,
+ * and celebrates a sealed record.
+ */
+export type FamiliarMood = "idle" | "thinking" | "alert" | "pleased" | "hazard";
+
+const AURA: Record<FamiliarMood, string> = {
+  idle: "var(--violet)",
+  thinking: "var(--cyan)",
+  alert: "var(--copper)",
+  pleased: "var(--cyan)",
+  hazard: "var(--danger)",
+};
+
 export function PixelFamiliar({
   size = 48,
   className = "",
   reduced = false,
-}: PixelIconProps & { reduced?: boolean }) {
+  mood = "idle",
+}: PixelIconProps & { reduced?: boolean; mood?: FamiliarMood }) {
+  const aura = AURA[mood];
+  const gradientId = `familiar-glow-${mood}`;
+  const ink = "#0a1018";
+  // A worried familiar keeps its rune motes lit in the colour of the worry.
+  const mote =
+    mood === "hazard" ? "var(--danger)" : mood === "alert" ? "var(--copper-light)" : "var(--cyan)";
+
   return (
     <svg
       aria-hidden="true"
@@ -109,21 +132,21 @@ export function PixelFamiliar({
       style={crispStyle}
     >
       <defs>
-        <radialGradient id="familiar-glow" cx="50%" cy="45%" r="55%">
-          <stop offset="0%" stopColor="var(--violet)" stopOpacity="0.45" />
-          <stop offset="100%" stopColor="var(--violet)" stopOpacity="0" />
+        <radialGradient id={gradientId} cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stopColor={aura} stopOpacity="0.45" />
+          <stop offset="100%" stopColor={aura} stopOpacity="0" />
         </radialGradient>
       </defs>
       <circle
         cx="9"
         cy="8"
         r="8.5"
-        fill="url(#familiar-glow)"
+        fill={`url(#${gradientId})`}
         className={reduced ? "" : "sparkle"}
-        style={{ animationDuration: "5s" }}
+        style={{ animationDuration: mood === "idle" ? "5s" : "2.4s" }}
       />
       <ellipse cx="9" cy="15.3" rx="5" ry="1.1" fill="#000" opacity="0.22" />
-      <g className={reduced ? "" : "familiar-bob"}>
+      <g className={reduced || mood === "hazard" ? "" : "familiar-bob"}>
         {/* Body — a round, friendly blob */}
         <g fill="var(--violet)">
           <rect x="7" y="1" width="4" height="1" />
@@ -138,25 +161,139 @@ export function PixelFamiliar({
         <rect x="8" y="0" width="2" height="1" fill="var(--copper-light)" />
         {/* Shine */}
         <rect x="4" y="3" width="2" height="2" fill="var(--cyan)" opacity="0.4" />
-        {/* Eyes, with a glossy highlight */}
-        <g className={reduced ? "" : "blink"}>
-          <rect x="5" y="6" width="2" height="2" fill="#0a1018" />
-          <rect x="11" y="6" width="2" height="2" fill="#0a1018" />
-          <rect x="5" y="6" width="1" height="1" fill="#eef6f5" opacity="0.9" />
-          <rect x="11" y="6" width="1" height="1" fill="#eef6f5" opacity="0.9" />
-        </g>
+        <FamiliarFace mood={mood} reduced={reduced} ink={ink} />
         {/* Blush */}
         <rect x="3" y="8" width="1" height="1" fill="var(--copper-light)" opacity="0.75" />
         <rect x="14" y="8" width="1" height="1" fill="var(--copper-light)" opacity="0.75" />
-        {/* Content little smile */}
-        <rect x="8" y="9" width="2" height="1" fill="#0a1018" />
         {/* Alchemical collar with two rune motes */}
         <rect x="3" y="11" width="12" height="1" fill="var(--copper)" opacity="0.9" />
-        <rect x="5" y="11" width="1" height="1" fill="var(--cyan)" />
-        <rect x="12" y="11" width="1" height="1" fill="var(--cyan)" />
+        <rect x="5" y="11" width="1" height="1" fill={mote} />
+        <rect x="12" y="11" width="1" height="1" fill={mote} />
       </g>
+      <FamiliarAccent mood={mood} reduced={reduced} />
     </svg>
   );
+}
+
+/** Eyes and mouth, the two things that carry the whole performance. */
+function FamiliarFace({
+  mood,
+  reduced,
+  ink,
+}: {
+  mood: FamiliarMood;
+  reduced: boolean;
+  ink: string;
+}) {
+  if (mood === "pleased") {
+    return (
+      <g fill={ink}>
+        {/* Eyes closed in an arc, the way a content thing squints */}
+        <rect x="4" y="7" width="1" height="1" />
+        <rect x="5" y="6" width="1" height="1" />
+        <rect x="6" y="7" width="1" height="1" />
+        <rect x="11" y="7" width="1" height="1" />
+        <rect x="12" y="6" width="1" height="1" />
+        <rect x="13" y="7" width="1" height="1" />
+        {/* Wide smile */}
+        <rect x="6" y="9" width="1" height="1" />
+        <rect x="7" y="10" width="4" height="1" />
+        <rect x="11" y="9" width="1" height="1" />
+      </g>
+    );
+  }
+
+  if (mood === "hazard") {
+    return (
+      <g fill={ink}>
+        {/* Narrowed to slits, brows drawn down */}
+        <rect x="4" y="6" width="3" height="1" opacity="0.55" />
+        <rect x="11" y="6" width="3" height="1" opacity="0.55" />
+        <rect x="5" y="7" width="2" height="1" />
+        <rect x="11" y="7" width="2" height="1" />
+        {/* Frown */}
+        <rect x="6" y="10" width="1" height="1" />
+        <rect x="7" y="9" width="4" height="1" />
+        <rect x="11" y="10" width="1" height="1" />
+      </g>
+    );
+  }
+
+  if (mood === "alert") {
+    return (
+      <g fill={ink}>
+        {/* Eyes wide, an extra row taller than resting */}
+        <rect x="5" y="5" width="2" height="3" />
+        <rect x="11" y="5" width="2" height="3" />
+        <rect x="5" y="5" width="1" height="1" fill="#eef6f5" opacity="0.9" />
+        <rect x="11" y="5" width="1" height="1" fill="#eef6f5" opacity="0.9" />
+        {/* Mouth open */}
+        <rect x="8" y="9" width="2" height="2" />
+      </g>
+    );
+  }
+
+  if (mood === "thinking") {
+    return (
+      <g fill={ink}>
+        {/* Pupils drifted up and away, the classic look of working it out */}
+        <rect x="5" y="6" width="2" height="2" />
+        <rect x="11" y="6" width="2" height="2" />
+        <rect x="6" y="6" width="1" height="1" fill="#eef6f5" opacity="0.9" />
+        <rect x="12" y="6" width="1" height="1" fill="#eef6f5" opacity="0.9" />
+        <rect x="8" y="10" width="1" height="1" />
+      </g>
+    );
+  }
+
+  return (
+    <>
+      <g className={reduced ? "" : "blink"}>
+        <rect x="5" y="6" width="2" height="2" fill={ink} />
+        <rect x="11" y="6" width="2" height="2" fill={ink} />
+        <rect x="5" y="6" width="1" height="1" fill="#eef6f5" opacity="0.9" />
+        <rect x="11" y="6" width="1" height="1" fill="#eef6f5" opacity="0.9" />
+      </g>
+      <rect x="8" y="9" width="2" height="1" fill={ink} />
+    </>
+  );
+}
+
+/** The mote, spark or bang that floats beside the familiar. */
+function FamiliarAccent({ mood, reduced }: { mood: FamiliarMood; reduced: boolean }) {
+  const pulse = reduced ? "" : "sparkle";
+
+  if (mood === "thinking") {
+    return (
+      <g className={pulse} style={{ animationDuration: "1.6s" }}>
+        <rect x="15" y="2" width="2" height="2" fill="var(--cyan)" opacity="0.85" />
+        <rect x="14" y="5" width="1" height="1" fill="var(--cyan)" opacity="0.6" />
+      </g>
+    );
+  }
+
+  if (mood === "pleased") {
+    return (
+      <g className={pulse} style={{ animationDuration: "1.2s" }} fill="var(--cyan)">
+        <rect x="1" y="2" width="1" height="1" />
+        <rect x="16" y="3" width="1" height="1" />
+        <rect x="15" y="1" width="1" height="1" opacity="0.7" />
+      </g>
+    );
+  }
+
+  if (mood === "alert" || mood === "hazard") {
+    const tone = mood === "hazard" ? "var(--danger)" : "var(--copper-light)";
+    return (
+      <g className={pulse} style={{ animationDuration: "0.9s" }} fill={tone}>
+        {/* An exclamation, drawn as pixels */}
+        <rect x="16" y="1" width="1" height="3" />
+        <rect x="16" y="5" width="1" height="1" />
+      </g>
+    );
+  }
+
+  return null;
 }
 
 // Hand-drawn 5x7 bitmap font, just enough glyphs for the MOLARIS wordmark.

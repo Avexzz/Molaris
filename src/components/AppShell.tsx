@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from "react";
 import { TopBar } from "./TopBar";
 import { Sidebar } from "./Sidebar";
 import { CommandPalette } from "./CommandPalette";
+import { BootSequence } from "./BootSequence";
 import { usePreferences } from "@/lib/preferences";
 import { probeAssets } from "@/lib/visual-assets";
 
@@ -34,6 +35,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </main>
       </div>
       <CommandPalette />
+      <BootSequence />
     </div>
   );
 }

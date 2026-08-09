@@ -12,8 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CalculatorsRouteImport } from './routes/calculators'
 import { Route as EquationsRouteImport } from './routes/equations'
+import { Route as InventoryRouteImport } from './routes/inventory'
 import { Route as LabNotesRouteImport } from './routes/lab-notes'
 import { Route as PeriodicTableRouteImport } from './routes/periodic-table'
+import { Route as PrepRouteImport } from './routes/prep'
+import { Route as RecordsRouteImport } from './routes/records'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TimersRouteImport } from './routes/timers'
 
@@ -32,6 +35,11 @@ const EquationsRoute = EquationsRouteImport.update({
   path: '/equations',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InventoryRoute = InventoryRouteImport.update({
+  id: '/inventory',
+  path: '/inventory',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LabNotesRoute = LabNotesRouteImport.update({
   id: '/lab-notes',
   path: '/lab-notes',
@@ -40,6 +48,16 @@ const LabNotesRoute = LabNotesRouteImport.update({
 const PeriodicTableRoute = PeriodicTableRouteImport.update({
   id: '/periodic-table',
   path: '/periodic-table',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrepRoute = PrepRouteImport.update({
+  id: '/prep',
+  path: '/prep',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecordsRoute = RecordsRouteImport.update({
+  id: '/records',
+  path: '/records',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRoute = SettingsRouteImport.update({
@@ -57,8 +75,11 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/calculators': typeof CalculatorsRoute
   '/equations': typeof EquationsRoute
+  '/inventory': typeof InventoryRoute
   '/lab-notes': typeof LabNotesRoute
   '/periodic-table': typeof PeriodicTableRoute
+  '/prep': typeof PrepRoute
+  '/records': typeof RecordsRoute
   '/settings': typeof SettingsRoute
   '/timers': typeof TimersRoute
 }
@@ -66,8 +87,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/calculators': typeof CalculatorsRoute
   '/equations': typeof EquationsRoute
+  '/inventory': typeof InventoryRoute
   '/lab-notes': typeof LabNotesRoute
   '/periodic-table': typeof PeriodicTableRoute
+  '/prep': typeof PrepRoute
+  '/records': typeof RecordsRoute
   '/settings': typeof SettingsRoute
   '/timers': typeof TimersRoute
 }
@@ -76,8 +100,11 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/calculators': typeof CalculatorsRoute
   '/equations': typeof EquationsRoute
+  '/inventory': typeof InventoryRoute
   '/lab-notes': typeof LabNotesRoute
   '/periodic-table': typeof PeriodicTableRoute
+  '/prep': typeof PrepRoute
+  '/records': typeof RecordsRoute
   '/settings': typeof SettingsRoute
   '/timers': typeof TimersRoute
 }
@@ -87,8 +114,11 @@ export interface FileRouteTypes {
     | '/'
     | '/calculators'
     | '/equations'
+    | '/inventory'
     | '/lab-notes'
     | '/periodic-table'
+    | '/prep'
+    | '/records'
     | '/settings'
     | '/timers'
   fileRoutesByTo: FileRoutesByTo
@@ -96,8 +126,11 @@ export interface FileRouteTypes {
     | '/'
     | '/calculators'
     | '/equations'
+    | '/inventory'
     | '/lab-notes'
     | '/periodic-table'
+    | '/prep'
+    | '/records'
     | '/settings'
     | '/timers'
   id:
@@ -105,8 +138,11 @@ export interface FileRouteTypes {
     | '/'
     | '/calculators'
     | '/equations'
+    | '/inventory'
     | '/lab-notes'
     | '/periodic-table'
+    | '/prep'
+    | '/records'
     | '/settings'
     | '/timers'
   fileRoutesById: FileRoutesById
@@ -115,8 +151,11 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CalculatorsRoute: typeof CalculatorsRoute
   EquationsRoute: typeof EquationsRoute
+  InventoryRoute: typeof InventoryRoute
   LabNotesRoute: typeof LabNotesRoute
   PeriodicTableRoute: typeof PeriodicTableRoute
+  PrepRoute: typeof PrepRoute
+  RecordsRoute: typeof RecordsRoute
   SettingsRoute: typeof SettingsRoute
   TimersRoute: typeof TimersRoute
 }
@@ -144,6 +183,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EquationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/inventory': {
+      id: '/inventory'
+      path: '/inventory'
+      fullPath: '/inventory'
+      preLoaderRoute: typeof InventoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lab-notes': {
       id: '/lab-notes'
       path: '/lab-notes'
@@ -156,6 +202,20 @@ declare module '@tanstack/react-router' {
       path: '/periodic-table'
       fullPath: '/periodic-table'
       preLoaderRoute: typeof PeriodicTableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prep': {
+      id: '/prep'
+      path: '/prep'
+      fullPath: '/prep'
+      preLoaderRoute: typeof PrepRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/records': {
+      id: '/records'
+      path: '/records'
+      fullPath: '/records'
+      preLoaderRoute: typeof RecordsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
@@ -179,8 +239,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CalculatorsRoute: CalculatorsRoute,
   EquationsRoute: EquationsRoute,
+  InventoryRoute: InventoryRoute,
   LabNotesRoute: LabNotesRoute,
   PeriodicTableRoute: PeriodicTableRoute,
+  PrepRoute: PrepRoute,
+  RecordsRoute: RecordsRoute,
   SettingsRoute: SettingsRoute,
   TimersRoute: TimersRoute,
 }

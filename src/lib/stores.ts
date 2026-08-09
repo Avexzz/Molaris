@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 
 const isBrowser = typeof window !== "undefined";
 
-function makeStore<T>(key: string, initial: T) {
+export function makeStore<T>(key: string, initial: T) {
   const listeners = new Set<(v: T) => void>();
   let state: T | null = null;
 

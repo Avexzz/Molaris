@@ -2,6 +2,93 @@
 
 All notable public changes to Molaris are recorded here.
 
+## 0.7.0 — Prep Deck & Sealed Records
+
+The release where Molaris stops being a set of calculators and becomes a bench
+workflow: `TARGET → RECIPE → EXECUTION → SEALED RECORD`.
+
+### Engines
+
+- Added `src/lib/chemistry/concentration.ts` — converts molarity, % m/m, % v/v, ppm,
+  ppb, normality and molality into mol/L, reporting each premise it had to assume
+  (density of the solution, density of the solute, the aqueous default of 1 g/mL,
+  the equivalents used) instead of hiding it. HCl 37% m/m at d = 1.19 g/mL resolves
+  to 12.077 mol/L.
+- Added `src/lib/chemistry/glassware.ts` — a Class A catalogue with real tolerances:
+  volumetric flasks (10–2000 mL), volumetric pipettes (1–50 mL), burettes, graduated
+  cylinders and micropipettes. `selectFlask` and `selectTransferDevice` pick the right
+  vessel or refuse a volume that cannot be delivered honestly.
+- Added `src/lib/chemistry/uncertainty.ts` — root-sum-of-squares propagation over the
+  tolerances of the glassware and balance actually used, so a preparation reports a
+  true `0.1000 ± 0.0003 mol/L` (5 mL Class A pipette into a 500 mL Class A flask)
+  derived from instruments rather than a digit count. Each source also carries its
+  share of the combined variance, which the UI draws as a budget bar: you can see
+  which instrument dominates the error.
+- Added `src/lib/chemistry/prep.ts` — the solution-preparation engine. From a solid it
+  computes `m = C · V · MM / purity` (250 mL of 0.5 M NaOH from a 97% reagent → 5.1543 g),
+  using the **hydrate** molar mass when the bottle is a hydrate while keeping the moles on
+  the anhydrous basis (100 mL of 0.1 M CuSO₄ from the pentahydrate → 2.4968 g). From a
+  stock it converts the label into mol/L and reuses `solveDilution`. When the volume to
+  transfer is not pipettable it switches to a serial-dilution route rather than asking
+  for 0.04 mL.
+- Added `src/lib/chemistry/ghs.ts` — a local hazard dataset for common bench reagents:
+  GHS pictograms, condensed H/P statements, and the traits the engine acts on
+  (hygroscopic, deliquescent, efflorescent, light-sensitive, volatile, oxidizer, toxic,
+  strongly exothermic, requires standardization). No network, no API — a versioned data
+  file, in the spirit of `src/data/elements.ts`.
+- 18 preparation warnings, each with severity: acid-into-water ordering, exotherms,
+  hygroscopy, below-minimum-weighable mass, non-standard flask, inexact transfer,
+  hydrate basis, purity correction, and high propagated uncertainty.
+
+### Inventory
+
+- Added `src/lib/inventory.ts` (`molaris.inventory.v1`) — a persisted reagent shelf.
+  Picking a bottle pre-fills purity, density and stock concentration; sealing a
+  preparation draws the bottle down by what was actually used.
+- The shelf raises its own warnings: expired lot, expiring soon, insufficient stock,
+  low stock, a bottle open too long, and a missing expiry date.
+- Added `src/routes/inventory.tsx` and `ReagentShelf.tsx` — a grid of bottles with
+  visual fill level, expiry badges and GHS pictograms drawn in the house pixel style.
+
+### Sealed records
+
+- Added `src/lib/bench-record.ts` (`molaris.records.v1`) — every sealed preparation
+  becomes an immutable record: inputs, result, engine versions, timestamp, lot
+  consumed, and a **SHA-256 digest** of the canonicalized payload via `crypto.subtle`.
+  Canonicalization sorts keys recursively, drops `undefined` and rejects non-finite
+  numbers, so the same preparation always hashes the same way.
+- Added `src/routes/records.tsx` and `RecordsLedger.tsx` — the sealed ledger, with
+  re-verification against the stored digest, export to Markdown and JSON, and import.
+  A record whose contents no longer match its seal is shown as broken, not silently
+  accepted.
+
+### Prep Deck
+
+- Added `src/routes/prep.tsx` and `PrepDeck.tsx` — target, source and recipe in three
+  instrument panels, plus `RecipeCard.tsx`: every step illustrated with its glassware
+  sprite, its tolerance, and a risk band when a warning applies.
+
+### Pixel art
+
+- **GLIM now reacts.** The lab familiar gained five states — `idle`, `thinking`,
+  `alert`, `pleased`, `hazard` — with eyes, mouth, aura colour and accents changing.
+  It goes to hazard when you build an acid dilution and is pleased when the record
+  seals. A character instead of an ornament, with an `aria-live` caption so the
+  reaction is not purely visual.
+- Added pixel glassware sprites (volumetric flask, pipette, burette, beaker,
+  graduated cylinder, spatula, watch glass) and the nine GHS pictograms drawn in the
+  house `crispEdges` style.
+- Added a CRT boot sequence on the desktop build: scanlines, `MOLARIS BENCH OS`, and
+  the engines reporting in. Desktop only, once per launch, and skipped entirely under
+  Reduce Motion.
+
+### Elsewhere
+
+- Full EN/PT translation of every new module — the project still has no loose string
+  in a component.
+- The Overview hero now states the thesis instead of counting instruments.
+- Updated version to 0.7.0.
+
 ## 0.6.0 — Ionic Equations & a Living Lab
 
 - Extended the molecular equation balancer to accept charged species (`Fe^2+`, `SO4^2-`,

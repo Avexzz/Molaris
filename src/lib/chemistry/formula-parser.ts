@@ -7,6 +7,17 @@ const MAX_GROUP_DEPTH = 20;
 const MAX_MULTIPLIER = 999;
 const MAX_COEFFICIENT = 999;
 
+/**
+ * Non-ASCII characters the tokenizer knows how to normalize: unicode sub- and
+ * superscript digits, and the hydrate separators. Everything else outside
+ * ASCII is rejected up front as unsupported notation.
+ *
+ * The separators matter for round-tripping: `calculateMolarMass` emits "·" in
+ * `normalizedFormula`, so without them a normalized hydrate could not be fed
+ * back into the parser.
+ */
+const SUPPORTED_NON_ASCII = /[₀-₉²³¹⁰-⁹·•⋅]/g;
+
 function tokenValue(t: Token): string | number {
   if (t.type === "element") return t.value;
   if (t.type === "number") return t.value;
@@ -203,10 +214,9 @@ export function parseFormula(input: string): ParseResult {
     throw new Error(`Formula exceeds maximum length of ${MAX_FORMULA_LENGTH} characters`);
   }
 
-  if (
-    /[\u0080-\uffff]/.test(trimmed) &&
-    !/[\u2080-\u2089\u00B2\u00B3\u00B9\u2070-\u2079]/.test(trimmed)
-  ) {
+  // Reject only the non-ASCII the tokenizer cannot make sense of, so that a
+  // normalized hydrate ("CuSO4\u00b75H2O") parses as readily as the typed form.
+  if (/[\u0080-\uffff]/.test(trimmed.replace(SUPPORTED_NON_ASCII, ""))) {
     throw new Error("Isotopic notation is not yet supported");
   }
   if (/^\^/.test(trimmed) || /\^/.test(trimmed)) {

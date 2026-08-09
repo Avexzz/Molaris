@@ -1,6 +1,16 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Atom, Beaker, FlaskConical, NotebookPen, Sigma, Thermometer, Timer } from "lucide-react";
+import {
+  Atom,
+  Beaker,
+  Boxes,
+  FlaskConical,
+  NotebookPen,
+  ShieldCheck,
+  Sigma,
+  Thermometer,
+  Timer,
+} from "lucide-react";
 import { ArcanePanel, ModuleBadge, SectionDivider } from "@/components/ArcanePanel";
 import { ModuleStack } from "@/components/ModuleStack";
 import { ReactionCore } from "@/components/ReactionCore";
@@ -75,6 +85,19 @@ function Overview() {
       status: "active" as const,
     },
     { name: toolNames.timers, formula: "reaction clock", icon: Timer, status: "active" as const },
+    {
+      name: toolNames.prep,
+      formula: "target → recipe",
+      icon: FlaskConical,
+      status: "active" as const,
+    },
+    { name: toolNames.inventory, formula: "shelf state", icon: Boxes, status: "active" as const },
+    {
+      name: toolNames.records,
+      formula: "SHA-256 seal",
+      icon: ShieldCheck,
+      status: "active" as const,
+    },
   ];
 
   const toolRoutes: Record<string, string> = {
@@ -86,6 +109,9 @@ function Overview() {
     [toolNames.equations]: "/equations",
     [toolNames.labNotes]: "/lab-notes",
     [toolNames.timers]: "/timers",
+    [toolNames.prep]: "/prep",
+    [toolNames.inventory]: "/inventory",
+    [toolNames.records]: "/records",
   };
 
   const openTool = (name: string) => {
@@ -195,6 +221,21 @@ function Overview() {
                 label={t((d) => d.overview.engineLabel)}
                 status="ready"
                 value={t((d) => d.overview.redoxEngine)}
+              />
+              <SystemRow
+                label={t((d) => d.overview.engineLabel)}
+                status="ready"
+                value={t((d) => d.overview.prepEngine)}
+              />
+              <SystemRow
+                label={t((d) => d.overview.engineLabel)}
+                status="ready"
+                value={t((d) => d.overview.uncertaintyEngine)}
+              />
+              <SystemRow
+                label={t((d) => d.overview.engineLabel)}
+                status="ready"
+                value={t((d) => d.overview.sealEngine)}
               />
             </div>
           </ArcanePanel>
