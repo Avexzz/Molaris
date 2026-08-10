@@ -201,6 +201,12 @@ export const en = {
         description:
           "Target to recipe: concentration conversion, Class A glassware with propagated uncertainty, a reagent shelf that is drawn down on use, and SHA-256 sealed bench records.",
       },
+      {
+        version: "0.8.0",
+        title: "The experiment spine",
+        description:
+          "A run to hang the workflow on: forward-only stages, an append-only event log, notes and sealed records held by reference — plus real pixel fonts and visible keyboard focus.",
+      },
     ],
     principles: [
       { number: "01", title: "Local first", text: "No account, cloud or remote database." },

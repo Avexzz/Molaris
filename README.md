@@ -12,8 +12,8 @@
   <a href="https://github.com/Avexzz/Molaris/actions/workflows/quality.yml">
     <img src="https://github.com/Avexzz/Molaris/actions/workflows/quality.yml/badge.svg" alt="Molaris quality checks" />
   </a>
-  <img src="https://img.shields.io/badge/version-0.7.0-c78657?style=flat-square" alt="Molaris version 0.7.0" />
-  <img src="https://img.shields.io/badge/tests-285-64e6df?style=flat-square" alt="285 deterministic chemistry tests" />
+  <img src="https://img.shields.io/badge/version-0.8.0-c78657?style=flat-square" alt="Molaris version 0.8.0" />
+  <img src="https://img.shields.io/badge/tests-308-64e6df?style=flat-square" alt="308 deterministic chemistry tests" />
   <img src="https://img.shields.io/badge/runtime-Electron-8b78c6?style=flat-square" alt="Electron desktop application" />
   <img src="https://img.shields.io/badge/data-local_only-66c59a?style=flat-square" alt="Local-only offline data" />
   <img src="https://img.shields.io/badge/languages-EN_%2F_PT-d8c7a7?style=flat-square" alt="English and Portuguese interface" />
@@ -23,6 +23,8 @@
   <a href="#the-problem">The problem</a>
   ·
   <a href="#the-prep-deck">Prep Deck</a>
+  ·
+  <a href="#the-experiment">Experiment</a>
   ·
   <a href="#chemistry-instruments">Instruments</a>
   ·
@@ -98,10 +100,37 @@ canonicalized payload. The bottle is drawn down by exactly what was used. The
 ledger re-verifies any record against its stored seal and marks a broken one as
 broken. Export to Markdown or JSON; re-import and the hash still has to match.
 
+## The experiment
+
+Everything above is a calculator: numbers in, answer out, answer gone when you
+navigate away. That is fine for a molar mass and useless for what a bench
+actually produces — a run, with an objective declared before the first weighing
+and a trail behind it.
+
+An experiment carries a stage that only moves forward:
+
+```text
+PLANNED  ─▶  PREP  ─▶  RUNNING  ─▶  REVIEW  ─▶  SEALED
+```
+
+and an append-only event log beneath it. Stage changes, observations you type at
+the bench, reagents added, notes filed, records sealed — each one timestamped,
+in order, never edited.
+
+Artefacts are held by **reference**, not copied. A lab note linked to a run is
+still the note: edit it later and the run reads the new text. A sealed record
+attached to a run stays frozen because sealing froze it, not because the run
+hid it. Sealing a preparation on the Prep Deck files it against whichever run is
+active, so nothing is recorded twice.
+
+Once a run reaches `sealed` it is history: every editing control disables, and
+the elapsed clock stops at the moment of sealing rather than counting forever.
+
 ## Chemistry instruments
 
 | Instrument                     | What it solves                  | Notable capabilities                                                                                                        |
 | ------------------------------ | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| **Experiment log**             | A run from objective to seal    | Forward-only stages, append-only event log, live elapsed clock, notes and sealed records held by reference                  |
 | **Prep Deck**                  | Target solution → procedure     | Concentration conversion, Class A glassware selection, propagated uncertainty, 18 safety warnings, serial-dilution fallback |
 | **Reagent shelf**              | What is actually in the lab     | Purity, density, lot, expiry, stock concentration, GHS pictograms, drawn down when a preparation is sealed                  |
 | **Sealed ledger**              | Traceability                    | SHA-256 digest over a canonicalized payload, re-verification, Markdown and JSON export and import                           |
@@ -129,15 +158,21 @@ The desktop build opens with a CRT boot sequence — scanlines, `MOLARIS BENCH O
 the engines reporting in. Desktop only, once per launch, and skipped entirely
 under Reduce Motion.
 
-## Current release — 0.7.0
+## Current release — 0.8.0
 
-Molaris stops being a set of calculators and becomes a bench workflow. New in
-this release: the concentration, glassware, uncertainty, preparation and GHS
-engines; a persisted reagent inventory; SHA-256 sealed bench records; the Prep
-Deck, shelf and ledger interfaces; reactive GLIM, pixel glassware, the nine GHS
-pictograms and the CRT boot sequence.
+0.7.0 gave the bench a workflow. 0.8.0 gives it a **run** to hang that workflow
+on: an experiment with forward-only stages (`planned → prep → running → review →
+sealed`), an append-only event log, and notes and sealed records held by
+reference rather than copied — a note edited later still reads correctly from the
+run, and a sealed record stays frozen because sealing froze it. Sealing a
+preparation files it against the active run automatically.
 
-The suite contains **285 deterministic tests**, executed on every push and pull
+The release also ships the visual identity properly: real pixel fonts bundled
+from npm instead of a CSS stack hoping something was installed, a six-step type
+scale, deduped design tokens, and keyboard focus that is visible again on every
+control.
+
+The suite contains **308 deterministic tests**, executed on every push and pull
 request through GitHub Actions. Anchor cases are verifiable by hand: HCl 37% m/m
 at d = 1.19 → 12.077 M; solid NaOH at 97% for 250 mL of 0.5 M → 5.1543 g;
 CuSO₄·5H₂O for 100 mL of 0.1 M → 2.4968 g.
@@ -231,11 +266,11 @@ browser's `localStorage`. The application does not require authentication, a
 remote database, telemetry, cloud synchronization or an external API.
 
 All chemistry engines are deterministic: the same inputs always produce the same
-result, verified by 285 automated tests.
+result, verified by 308 automated tests.
 
 ## Roadmap
 
-**Phase 2 — v0.8.0 "Simulation Deck"**
+**Phase 2 — v0.9.0 "Simulation Deck"**
 
 - Titration engine: pH curves solved by charge + mass balance for any
   acid-base pair, with automatic indicator suggestion
@@ -268,6 +303,14 @@ iônicas, estequiometria com reagente limitante e rendimento, diluição, lei do
 gases ideais, reações redox e tabela periódica completa. A interface está
 disponível em português e inglês, e todos os dados permanecem armazenados
 localmente no computador.
+
+A partir da versão 0.8.0 existe também o **registro de experimento**: um
+experimento com etapas que só avançam (planejado → preparo → em curso → revisão
+→ selado) e um registro de eventos só de acréscimo. As notas de laboratório e os
+registros selados ficam presos ao experimento por referência, não por cópia — uma
+nota editada depois continua sendo lida corretamente pelo experimento, e um
+registro selado permanece congelado porque o selo o congelou. Selar um preparo na
+bancada o arquiva automaticamente no experimento ativo.
 
 ## License
 

@@ -211,6 +211,12 @@ export const pt: Dictionary = {
         description:
           "Do alvo à receita: conversão de concentração, vidraria Classe A com incerteza propagada, uma prateleira de reagentes que é descontada ao usar, e registros de bancada selados com SHA-256.",
       },
+      {
+        version: "0.8.0",
+        title: "A espinha do experimento",
+        description:
+          "Um experimento para sustentar o fluxo: etapas que só avançam, um registro de eventos só de acréscimo, notas e registros selados guardados por referência — mais fontes pixel de verdade e foco de teclado visível.",
+      },
     ],
     principles: [
       {

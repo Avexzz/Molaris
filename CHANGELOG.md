@@ -2,6 +2,85 @@
 
 All notable public changes to Molaris are recorded here.
 
+## 0.8.0 — The Experiment Spine & a Real Typeface
+
+0.7.0 gave the bench a workflow. This release gives it a **run** to hang that
+workflow on, and finally ships the visual identity with actual fonts instead of
+a CSS stack hoping something pixel-ish was installed.
+
+### Experiment tracking (M-04)
+
+- Added `src/lib/experiment.ts` (`molaris.experiments.v1`) — a run with a
+  forward-only stage (`planned → prep → running → review → sealed`), an
+  append-only event log, and references out to the artefacts other modules own.
+  References, not copies: a note edited later still reads correctly from the run,
+  and a sealed record stays frozen because sealing froze it, not because this
+  module hid it. Everything is pure except the store; `now` is a parameter rather
+  than a `Date.now()` call, so a log can be replayed and tested.
+- Event ids carry a per-session counter. Two events logged inside the same
+  millisecond — a stage change that also files a note — would otherwise collide,
+  and React would drop one of them from the timeline.
+- `sealed` is terminal. `advanceStage` returns the same run rather than clamping
+  silently, so a caller that keeps advancing does not fill the log with no-ops.
+- Elapsed time counts from the moment the run first reached `running` (a draft
+  that sat in `planned` for a week did not run for a week) and freezes at
+  `closedAt` once sealed.
+- Added `src/routes/experiment.tsx` and `ExperimentDeck.tsx` — identity, stage
+  rail, live clock, reagent chips, timeline and artefacts. Every editing control
+  disables once the run is sealed.
+- Sealing a preparation on the Prep Deck now files the record against the active
+  run, so the operator does not record the same thing twice.
+- Lab Notes gained a link-to-run action. It hides when there is no run: a control
+  that can never do anything is worse than no control.
+- 17 tests over the stage rail, elapsed time and the event log.
+
+### Visual identity
+
+- Real fonts, loaded from npm via `@fontsource` and bundled: Press Start 2P for
+  display, JetBrains Mono for body and data. The pixel look no longer depends on
+  what the operator happens to have installed.
+- Rebuilt the type scale into six deliberate steps and raised the body size —
+  the interface was rendering long reagent names at a size that dared you to
+  read them.
+- Reduced texture: scanlines and noise pulled back to where they read as
+  atmosphere rather than interference, and the radius contradictions removed so a
+  pixel corner is a pixel corner everywhere.
+- Deduped the design tokens. Several colours existed twice under different names
+  and had already begun to drift apart.
+- Fixed text contrast throughout; the dimmest muted tone was failing against the
+  panel background.
+
+### Accessibility
+
+- Keyboard focus is visible again on every interactive control — it had been
+  suppressed globally by a reset and never restored.
+- Added a skip link to the main content.
+- The Command Palette was missing four routes that had shipped without it
+  (Experiment, Prep Deck, Inventory, Sealed Records).
+
+### Fixes
+
+- The asset probe reported success on any HTTP response, so a server returning an
+  HTML error page counted as a loaded sprite. It now checks the content type, and
+  the phantom PNG entries it had been masking are gone.
+- Swapped the hand-rolled icon set for `lucide-react`, which the project already
+  depended on.
+- The experiment timeline scrolled a sentinel into view on mount, which walks
+  every scrollable ancestor and slid the page header under the top bar.
+- `ArcanePanel`'s serial number sits inside the padding band, so a panel whose
+  content reached its bottom edge crowded the serial. The band is reserved now.
+- Prep Deck and Experiment Deck columns size to their own content instead of
+  stretching to match the tallest neighbour, which had been leaving ~100px of
+  empty panel under the shorter one.
+- Dropped the vestigial flat `Experiment` type from `stores.ts`. It had no
+  consumers, and its storage key was singular, so old data is ignored rather than
+  misread by the new module.
+
+### Elsewhere
+
+- Full EN/PT translation of M-04 — still no loose string in a component.
+- Updated version to 0.8.0.
+
 ## 0.7.0 — Prep Deck & Sealed Records
 
 The release where Molaris stops being a set of calculators and becomes a bench
