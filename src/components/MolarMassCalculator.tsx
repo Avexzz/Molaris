@@ -4,6 +4,7 @@ import { InstrumentScreen } from "./InstrumentScreen";
 import { ArcanePanel } from "./ArcanePanel";
 import { calculateMolarMass, type MolarMassResult } from "@/lib/chemistry/molar-mass";
 import { useTranslation } from "@/lib/i18n";
+import { useLocalStorage } from "@/lib/hooks/useLocalStorage";
 
 type HistoryItem = {
   formula: string;
@@ -16,67 +17,48 @@ type HistoryItem = {
 const HISTORY_KEY = "molaris.molarMass.history.v1";
 const MAX_HISTORY = 12;
 
-function loadHistory(): HistoryItem[] {
-  try {
-    const raw = localStorage.getItem(HISTORY_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.slice(0, MAX_HISTORY);
-  } catch {
-    return [];
-  }
-}
-
-function saveHistory(items: HistoryItem[]): void {
-  try {
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(items));
-  } catch {
-    // noop
-  }
-}
-
 export function MolarMassCalculator() {
   const { t } = useTranslation();
   const [formula, setFormula] = useState("");
   const [result, setResult] = useState<MolarMassResult | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [history, setHistory] = useState<HistoryItem[]>(loadHistory);
+  const [history, setHistory] = useLocalStorage<HistoryItem[]>(HISTORY_KEY, []);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
 
-  const calculate = useCallback((value: string) => {
-    const trimmed = value.trim();
-    if (!trimmed) {
-      setResult(null);
-      setError(null);
-      return;
-    }
-    try {
-      const r = calculateMolarMass(trimmed);
-      setResult(r);
-      setError(null);
+  const calculate = useCallback(
+    (value: string) => {
+      const trimmed = value.trim();
+      if (!trimmed) {
+        setResult(null);
+        setError(null);
+        return;
+      }
+      try {
+        const r = calculateMolarMass(trimmed);
+        setResult(r);
+        setError(null);
 
-      const item: HistoryItem = {
-        formula: trimmed,
-        normalizedFormula: r.normalizedFormula,
-        result: r,
-        timestamp: new Date().toLocaleString(),
-        hasReferenceWarning: r.warnings.length > 0,
-      };
-      setHistory((prev) => {
-        const next = [item, ...prev.filter((h) => h.formula !== trimmed)].slice(0, MAX_HISTORY);
-        saveHistory(next);
-        return next;
-      });
-    } catch (e) {
-      setResult(null);
-      setError(e instanceof Error ? e.message : "Unknown error");
-    }
-  }, []);
+        const item: HistoryItem = {
+          formula: trimmed,
+          normalizedFormula: r.normalizedFormula,
+          result: r,
+          timestamp: new Date().toLocaleString(),
+          hasReferenceWarning: r.warnings.length > 0,
+        };
+        setHistory((prev) => {
+          return [item, ...prev.filter((h) => h.formula !== trimmed)].slice(0, MAX_HISTORY);
+        });
+      } catch (e) {
+        setResult(null);
+        setError(e instanceof Error ? e.message : "Unknown error");
+      }
+    },
+    [setHistory],
+  );
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -102,16 +84,13 @@ export function MolarMassCalculator() {
 
   const handleDeleteHistory = (idx: number) => {
     setHistory((prev) => {
-      const next = prev.filter((_, i) => i !== idx);
-      saveHistory(next);
-      return next;
+      return prev.filter((_, i) => i !== idx);
     });
   };
 
   const handleClearHistory = () => {
     if (window.confirm(t((d) => d.molarMass.clearAllConfirm))) {
       setHistory([]);
-      saveHistory([]);
     }
   };
 

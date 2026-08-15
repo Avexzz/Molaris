@@ -4,6 +4,7 @@ import { InstrumentScreen } from "./InstrumentScreen";
 import { ArcanePanel } from "./ArcanePanel";
 import { PixelFlask } from "./pixel/PixelAssets";
 import { useTranslation } from "@/lib/i18n";
+import { useLocalStorage } from "@/lib/hooks/useLocalStorage";
 import { solveDilution, type DilutionResult, type DilutionTarget } from "@/lib/chemistry/dilution";
 import {
   minSignificantFigures,
@@ -23,25 +24,6 @@ const HISTORY_KEY = "molaris.dilution.history.v1";
 const MAX_HISTORY = 12;
 const FIELDS: DilutionTarget[] = ["c1", "v1", "c2", "v2"];
 
-function loadHistory(): HistoryItem[] {
-  try {
-    const raw = localStorage.getItem(HISTORY_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.slice(0, MAX_HISTORY) : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveHistory(items: HistoryItem[]): void {
-  try {
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(items));
-  } catch {
-    /* noop */
-  }
-}
-
 function formatNumber(value: number): string {
   if (!Number.isFinite(value)) return "—";
   const magnitude = Math.abs(value);
@@ -57,7 +39,7 @@ export function DilutionCalculator() {
   const [values, setValues] = useState<FieldValues>({ c1: "", v1: "", c2: "", v2: "" });
   const [result, setResult] = useState<DilutionResult | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [history, setHistory] = useState<HistoryItem[]>(loadHistory);
+  const [history, setHistory] = useLocalStorage<HistoryItem[]>(HISTORY_KEY, []);
 
   const fieldLabels: Record<DilutionTarget, string> = {
     c1: t((d) => d.dilution.concentration1),
@@ -98,9 +80,7 @@ export function DilutionCalculator() {
       timestamp: new Date().toLocaleString(),
     };
     setHistory((prev) => {
-      const next = [item, ...prev].slice(0, MAX_HISTORY);
-      saveHistory(next);
-      return next;
+      return [item, ...prev].slice(0, MAX_HISTORY);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [target, values]);
@@ -127,7 +107,6 @@ export function DilutionCalculator() {
   const handleClearHistory = () => {
     if (window.confirm(t((d) => d.dilution.clearAllConfirm))) {
       setHistory([]);
-      saveHistory([]);
     }
   };
 
