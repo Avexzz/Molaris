@@ -157,6 +157,9 @@ export function DilutionCalculator() {
                   disabled={target === field}
                   value={values[field]}
                   onChange={(e) => setValues((v) => ({ ...v, [field]: e.target.value }))}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") handleClear();
+                  }}
                   placeholder={target === field ? t((d) => d.dilution.unknown) : "0.000"}
                   className="density-control w-full border border-border bg-panel-inner px-3 font-mono text-sm text-foreground placeholder:text-muted-foreground-dim focus:border-cyan disabled:opacity-40"
                 />
@@ -195,7 +198,7 @@ export function DilutionCalculator() {
           {!result && !error && (
             <div className="mt-3">
               <div className="flex items-center gap-1.5">
-                <PixelFlask size={14} className="text-copper/70" />
+                <PixelFlask size={14} className="text-copper/70" animated />
                 <span className="font-mono text-2xs tracking-[0.18em] text-muted-foreground-dim">
                   {t((d) => d.dilution.sampleLabels)}
                 </span>
@@ -218,54 +221,59 @@ export function DilutionCalculator() {
       </ArcanePanel>
 
       {result && (
-        <ArcanePanel
-          title={t((d) => d.dilution.resultLabel)}
-          hint={fieldLabels[result.target]}
-          variant="monitor"
-          serial="DL-002"
-        >
-          <div className="density-panel">
-            <div className="yield-readout">
-              <span>{fieldLabels[result.target].toUpperCase()}</span>
-              <strong>{formatNumber(result.value)}</strong>
-              {(() => {
-                const sigFigs = minSignificantFigures(
-                  FIELDS.filter((f) => f !== result.target).map((f) => values[f]),
-                );
-                return sigFigs > 0 ? (
-                  <em>
-                    {t((d) => d.common.measuredPrecision)} ·{" "}
-                    {formatSignificantFigures(result.value, sigFigs)} (
-                    {t((d) => d.common.sigFigs(sigFigs))})
-                  </em>
-                ) : null;
-              })()}
-            </div>
-            <div className="mt-3 border border-border bg-panel-inner">
-              <div className="border-b border-border px-3 py-1.5">
-                <span className="font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
-                  {t((d) => d.dilution.stepsTitle)}
-                </span>
+        <div className="fade-in">
+          <ArcanePanel
+            title={t((d) => d.dilution.resultLabel)}
+            hint={fieldLabels[result.target]}
+            variant="monitor"
+            serial="DL-002"
+          >
+            <div className="density-panel">
+              <div className="yield-readout">
+                <span>{fieldLabels[result.target].toUpperCase()}</span>
+                <strong>{formatNumber(result.value)}</strong>
+                {(() => {
+                  const sigFigs = minSignificantFigures(
+                    FIELDS.filter((f) => f !== result.target).map((f) => values[f]),
+                  );
+                  return sigFigs > 0 ? (
+                    <em>
+                      {t((d) => d.common.measuredPrecision)} ·{" "}
+                      {formatSignificantFigures(result.value, sigFigs)} (
+                      {t((d) => d.common.sigFigs(sigFigs))})
+                    </em>
+                  ) : null;
+                })()}
               </div>
-              <div className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-4">
-                {FIELDS.map((field) => (
-                  <div key={field} className="border border-border/60 bg-background/50 px-2 py-1.5">
-                    <div className="font-mono text-2xs text-muted-foreground-dim">
-                      {field.toUpperCase()}
-                    </div>
+              <div className="mt-3 border border-border bg-panel-inner">
+                <div className="border-b border-border px-3 py-1.5">
+                  <span className="font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
+                    {t((d) => d.dilution.stepsTitle)}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-4">
+                  {FIELDS.map((field) => (
                     <div
-                      className={`mt-0.5 font-mono text-xs ${
-                        field === result.target ? "text-cyan" : "text-foreground"
-                      }`}
+                      key={field}
+                      className="border border-border/60 bg-background/50 px-2 py-1.5"
                     >
-                      {formatNumber(result[field])}
+                      <div className="font-mono text-2xs text-muted-foreground-dim">
+                        {field.toUpperCase()}
+                      </div>
+                      <div
+                        className={`mt-0.5 font-mono text-xs ${
+                          field === result.target ? "text-cyan" : "text-foreground"
+                        }`}
+                      >
+                        {formatNumber(result[field])}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
-        </ArcanePanel>
+          </ArcanePanel>
+        </div>
       )}
 
       <ArcanePanel

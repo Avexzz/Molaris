@@ -455,6 +455,49 @@
   animation: bubble 3s steps(4) infinite;
 }
 
+@keyframes liquid-bubble {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+}
+.liquid-bubble-anim {
+  animation: liquid-bubble 1.2s steps(2) infinite;
+}
+
+@keyframes thermometer-fill {
+  0%,
+  100% {
+    transform: scaleY(0.7);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+.thermometer-fill-anim {
+  animation: thermometer-fill 2s steps(4) infinite;
+  transform-origin: 50% 12px;
+}
+
+@keyframes hover-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+.hover-bob-anim {
+  animation: hover-bob 2.8s steps(4) infinite;
+}
+
 @keyframes sparkle {
   0%,
   90%,

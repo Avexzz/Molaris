@@ -23,6 +23,7 @@ export function MolarMassCalculator() {
   const [result, setResult] = useState<MolarMassResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [history, setHistory] = useLocalStorage<HistoryItem[]>(HISTORY_KEY, []);
+  const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -94,9 +95,11 @@ export function MolarMassCalculator() {
     }
   };
 
-  const handleCopyResult = (r: MolarMassResult) => {
+  const handleCopyResult = (r: MolarMassResult, idx: number) => {
     const text = `${r.normalizedFormula}: ${r.totalMass.toFixed(4)} g/mol`;
     navigator.clipboard?.writeText(text);
+    setCopiedIdx(idx);
+    setTimeout(() => setCopiedIdx(null), 2000);
   };
 
   return (
@@ -125,6 +128,9 @@ export function MolarMassCalculator() {
                   ref={inputRef}
                   value={formula}
                   onChange={(e) => setFormula(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") handleClear();
+                  }}
                   placeholder={t((d) => d.molarMass.placeholder)}
                   className="flex-1 bg-transparent font-mono text-lg text-foreground placeholder:text-muted-foreground-dim"
                   aria-label="Chemical formula"
@@ -199,117 +205,122 @@ export function MolarMassCalculator() {
 
       {/* Result details */}
       {result && (
-        <ArcanePanel
-          title={t((d) => d.molarMass.composition)}
-          hint={result.normalizedFormula}
-          variant="instrument"
-          serial="CP-001"
-        >
-          <div className="density-panel">
-            {/* Normalized formula */}
-            <div className="mb-3 border border-border bg-[#060A0F] px-3 py-2">
-              <span className="font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
-                {t((d) => d.molarMass.normalized)}
-              </span>
-              <div className="mt-0.5 font-mono text-sm text-cyan">{result.normalizedFormula}</div>
-            </div>
-
-            {/* Warnings */}
-            {result.warnings.map((w, i) => (
-              <div
-                key={i}
-                className="mb-2 flex items-start gap-2 border border-copper-light/30 bg-copper-light/5 px-3 py-1.5 text-2xs text-copper-light"
-                role="status"
-                aria-live="polite"
-              >
-                <Atom className="mt-0.5 h-3 w-3 shrink-0" />
-                <span>{w}</span>
+        <div className="fade-in">
+          <ArcanePanel
+            title={t((d) => d.molarMass.composition)}
+            hint={result.normalizedFormula}
+            variant="instrument"
+            serial="CP-001"
+          >
+            <div className="density-panel">
+              {/* Normalized formula */}
+              <div className="mb-3 border border-border bg-[#060A0F] px-3 py-2">
+                <span className="font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim">
+                  {t((d) => d.molarMass.normalized)}
+                </span>
+                <div className="mt-0.5 font-mono text-sm text-cyan">{result.normalizedFormula}</div>
               </div>
-            ))}
 
-            {/* Composition table with mass bars */}
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left">
-                <thead>
-                  <tr className="border-b border-border">
-                    <th className="font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim px-2 py-1.5">
-                      {t((d) => d.molarMass.tableElement)}
-                    </th>
-                    <th className="font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim px-2 py-1.5 text-right">
-                      {t((d) => d.molarMass.tableMass)}
-                    </th>
-                    <th className="font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim px-2 py-1.5 text-right">
-                      {t((d) => d.molarMass.tableCount)}
-                    </th>
-                    <th className="font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim px-2 py-1.5 text-right">
-                      {t((d) => d.molarMass.tableSubtotal)}
-                    </th>
-                    <th className="font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim px-2 py-1.5 text-right">
-                      {t((d) => d.molarMass.tableMassPercent)}
-                    </th>
-                    <th className="w-20 px-2 py-1.5"></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {result.composition.map((item) => (
-                    <tr key={item.symbol} className="border-b border-border/30">
-                      <td className="px-2 py-1.5">
-                        <span className="font-mono text-xs font-semibold text-foreground">
-                          {item.symbol}
-                        </span>
-                        <span className="ml-1.5 text-2xs text-muted-foreground-dim">
-                          {item.name}
-                        </span>
-                        {item.usesReferenceMass && (
-                          <span className="ml-1 inline-block border border-copper-light/30 px-1 font-mono text-2xs text-copper-light">
-                            {t((d) => d.molarMass.reference)}
-                          </span>
-                        )}
-                      </td>
-                      <td className="px-2 py-1.5 text-right font-mono text-xs text-foreground">
-                        {item.atomicMass.toFixed(4)}
-                      </td>
-                      <td className="px-2 py-1.5 text-right font-mono text-xs text-foreground">
-                        {item.atomCount}
-                      </td>
-                      <td className="px-2 py-1.5 text-right font-mono text-xs text-foreground">
-                        {item.subtotal.toFixed(4)}
-                      </td>
-                      <td className="px-2 py-1.5 text-right font-mono text-xs text-foreground">
-                        {item.massPercentage.toFixed(2)}%
-                      </td>
-                      <td className="px-2 py-1.5">
-                        <div className="mass-bar">
-                          <div
-                            className="mass-bar-fill"
-                            style={{ width: `${item.massPercentage}%` }}
-                          />
-                        </div>
-                      </td>
+              {/* Warnings */}
+              {result.warnings.map((w, i) => (
+                <div
+                  key={i}
+                  className="mb-2 flex items-start gap-2 border border-copper-light/30 bg-copper-light/5 px-3 py-1.5 text-2xs text-copper-light"
+                  role="status"
+                  aria-live="polite"
+                >
+                  <Atom className="mt-0.5 h-3 w-3 shrink-0" />
+                  <span>{w}</span>
+                </div>
+              ))}
+
+              {/* Composition table with mass bars */}
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-left">
+                  <thead>
+                    <tr className="border-b border-border">
+                      <th className="font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim px-2 py-1.5">
+                        {t((d) => d.molarMass.tableElement)}
+                      </th>
+                      <th className="font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim px-2 py-1.5 text-right">
+                        {t((d) => d.molarMass.tableMass)}
+                      </th>
+                      <th className="font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim px-2 py-1.5 text-right">
+                        {t((d) => d.molarMass.tableCount)}
+                      </th>
+                      <th className="font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim px-2 py-1.5 text-right">
+                        {t((d) => d.molarMass.tableSubtotal)}
+                      </th>
+                      <th className="font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim px-2 py-1.5 text-right">
+                        {t((d) => d.molarMass.tableMassPercent)}
+                      </th>
+                      <th className="w-20 px-2 py-1.5"></th>
                     </tr>
-                  ))}
-                </tbody>
-                <tfoot>
-                  <tr className="border-t-2 border-copper/20">
-                    <td
-                      colSpan={3}
-                      className="px-2 py-1.5 font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim"
-                    >
-                      {t((d) => d.molarMass.total)}
-                    </td>
-                    <td className="px-2 py-1.5 text-right font-mono text-xs font-semibold text-cyan">
-                      {result.totalMass.toFixed(4)}
-                    </td>
-                    <td className="px-2 py-1.5 text-right font-mono text-xs text-foreground">
-                      {result.composition.reduce((sum, c) => sum + c.massPercentage, 0).toFixed(2)}%
-                    </td>
-                    <td className="px-2 py-1.5"></td>
-                  </tr>
-                </tfoot>
-              </table>
+                  </thead>
+                  <tbody>
+                    {result.composition.map((item) => (
+                      <tr key={item.symbol} className="border-b border-border/30">
+                        <td className="px-2 py-1.5">
+                          <span className="font-mono text-xs font-semibold text-foreground">
+                            {item.symbol}
+                          </span>
+                          <span className="ml-1.5 text-2xs text-muted-foreground-dim">
+                            {item.name}
+                          </span>
+                          {item.usesReferenceMass && (
+                            <span className="ml-1 inline-block border border-copper-light/30 px-1 font-mono text-2xs text-copper-light">
+                              {t((d) => d.molarMass.reference)}
+                            </span>
+                          )}
+                        </td>
+                        <td className="px-2 py-1.5 text-right font-mono text-xs text-foreground">
+                          {item.atomicMass.toFixed(4)}
+                        </td>
+                        <td className="px-2 py-1.5 text-right font-mono text-xs text-foreground">
+                          {item.atomCount}
+                        </td>
+                        <td className="px-2 py-1.5 text-right font-mono text-xs text-foreground">
+                          {item.subtotal.toFixed(4)}
+                        </td>
+                        <td className="px-2 py-1.5 text-right font-mono text-xs text-foreground">
+                          {item.massPercentage.toFixed(2)}%
+                        </td>
+                        <td className="px-2 py-1.5">
+                          <div className="mass-bar">
+                            <div
+                              className="mass-bar-fill"
+                              style={{ width: `${item.massPercentage}%` }}
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tfoot>
+                    <tr className="border-t-2 border-copper/20">
+                      <td
+                        colSpan={3}
+                        className="px-2 py-1.5 font-mono text-2xs tracking-[0.15em] text-muted-foreground-dim"
+                      >
+                        {t((d) => d.molarMass.total)}
+                      </td>
+                      <td className="px-2 py-1.5 text-right font-mono text-xs font-semibold text-cyan">
+                        {result.totalMass.toFixed(4)}
+                      </td>
+                      <td className="px-2 py-1.5 text-right font-mono text-xs text-foreground">
+                        {result.composition
+                          .reduce((sum, c) => sum + c.massPercentage, 0)
+                          .toFixed(2)}
+                        %
+                      </td>
+                      <td className="px-2 py-1.5"></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
             </div>
-          </div>
-        </ArcanePanel>
+          </ArcanePanel>
+        </div>
       )}
 
       {/* History as tape register */}
@@ -360,11 +371,15 @@ export function MolarMassCalculator() {
                 </span>
                 <button
                   type="button"
-                  onClick={() => handleCopyResult(item.result)}
-                  className="shrink-0 border border-border/50 px-1.5 py-0.5 font-mono text-2xs text-muted-foreground-dim opacity-0 transition-opacity group-hover:opacity-100 hover:text-cyan"
+                  onClick={() => handleCopyResult(item.result, idx)}
+                  className={`shrink-0 border border-border/50 px-1.5 py-0.5 font-mono text-2xs transition-opacity ${
+                    copiedIdx === idx
+                      ? "text-cyan opacity-100"
+                      : "text-muted-foreground-dim opacity-0 group-hover:opacity-100 hover:text-cyan"
+                  }`}
                   title={t((d) => d.common.copyResult)}
                 >
-                  {t((d) => d.common.copy).toUpperCase()}
+                  {copiedIdx === idx ? "COPIED" : t((d) => d.common.copy).toUpperCase()}
                 </button>
                 <button
                   type="button"

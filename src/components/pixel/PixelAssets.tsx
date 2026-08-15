@@ -7,7 +7,11 @@ type PixelIconProps = {
 
 const crispStyle = { shapeRendering: "crispEdges" } as CSSProperties;
 
-export function PixelFlask({ size = 32, className = "" }: PixelIconProps) {
+export function PixelFlask({
+  size = 32,
+  className = "",
+  animated = false,
+}: PixelIconProps & { animated?: boolean }) {
   return (
     <svg
       aria-hidden="true"
@@ -18,7 +22,9 @@ export function PixelFlask({ size = 32, className = "" }: PixelIconProps) {
       style={crispStyle}
     >
       <path fill="currentColor" d="M6 1h4v1H9v4l4 6v2H3v-2l4-6V2H6V1Zm2 2v4l-2 3h4L8 7V3Z" />
-      <path fill="var(--cyan)" d="M5 11h6v2H5zM6 9h1v1H6zm3-1h1v1H9z" />
+      <g className={animated ? "liquid-bubble-anim" : ""}>
+        <path fill="var(--cyan)" d="M5 11h6v2H5zM6 9h1v1H6zm3-1h1v1H9z" />
+      </g>
       <path fill="var(--copper)" d="M4 14h8v1H4z" />
     </svg>
   );
@@ -41,11 +47,15 @@ export function PixelBalance({ size = 32, className = "" }: PixelIconProps) {
   );
 }
 
-export function PixelMolecule({ size = 32, className = "" }: PixelIconProps) {
+export function PixelMolecule({
+  size = 32,
+  className = "",
+  animated = false,
+}: PixelIconProps & { animated?: boolean }) {
   return (
     <svg
       aria-hidden="true"
-      className={className}
+      className={`${className} ${animated ? "hover-bob-anim" : ""}`}
       width={size}
       height={size}
       viewBox="0 0 16 16"
@@ -58,7 +68,11 @@ export function PixelMolecule({ size = 32, className = "" }: PixelIconProps) {
   );
 }
 
-export function PixelThermometer({ size = 32, className = "" }: PixelIconProps) {
+export function PixelThermometer({
+  size = 32,
+  className = "",
+  animated = false,
+}: PixelIconProps & { animated?: boolean }) {
   return (
     <svg
       aria-hidden="true"
@@ -72,7 +86,9 @@ export function PixelThermometer({ size = 32, className = "" }: PixelIconProps) 
         fill="currentColor"
         d="M6 1h4v8.17a3 3 0 1 1-4 0V1Zm1 1v6.59l-.35.28a2 2 0 1 0 2.7 0L9 8.59V2H7Z"
       />
-      <path fill="var(--danger)" d="M7 9v3.17a1.5 1.5 0 1 0 2 0V9H7Z" />
+      <g className={animated ? "thermometer-fill-anim" : ""}>
+        <path fill="var(--danger)" d="M7 9v3.17a1.5 1.5 0 1 0 2 0V9H7Z" />
+      </g>
       <path fill="var(--cyan)" d="M7 3h2v1H7zm0 2h2v1H7z" />
     </svg>
   );
